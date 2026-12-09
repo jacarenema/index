@@ -364,6 +364,7 @@ img.pessoa__foto { width: 128px; height: 128px; padding: 0; border: 3px solid va
 /* ===== Rodapé ===== */
 .rodape { padding: 24px 0; background: #0b1a11; color: #a3aea6; font-size: .9rem; text-align: center; }
 .rodape p { margin: 4px 0; }
+.rodape__link { color: #a5d6a7; }
 
 /* ===== Celular / tablet ===== */
 @media (max-width: 900px) {
