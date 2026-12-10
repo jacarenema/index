@@ -21,7 +21,7 @@ var CONFIG_PADRAO = [
   ['inicio_semestre', '', 'Opcional. Vazio = usa o início do semestre que vem no arquivo url_ocupacao. Preencha (AAAA-MM-DD) só para mudar.'],
   ['fim_semestre', '', 'Opcional. Vazio = usa o fim do semestre que vem no arquivo url_ocupacao. Preencha (AAAA-MM-DD) só para mudar.'],
   ['dominio_email', 'ifes.edu.br', 'Só aceita e-mails deste domínio. Vazio = aceita qualquer e-mail.'],
-  ['antecedencia_max_dias', '60', 'Quantos dias à frente se pode reservar.'],
+  ['antecedencia_max_dias', '90', 'Quantos dias à frente se pode reservar.'],
   ['duracao_max_min', '300', 'Duração máxima de uma reserva, em minutos.'],
   ['max_reservas_ativas', '10', 'Máximo de reservas futuras ativas por e-mail.'],
   ['email_copia', '', 'E-mail que recebe cópia de cada reserva e cancelamento (opcional).'],
@@ -173,7 +173,7 @@ function validar_(d, cfg) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.data) || somaDias_(d.data, 0) !== d.data) return 'Data inválida.';
   var hoje = hojeSP_();
   if (d.data < hoje) return 'Não é possível reservar uma data que já passou.';
-  var max = parseInt(cfg.antecedencia_max_dias, 10) || 60;
+  var max = parseInt(cfg.antecedencia_max_dias, 10) || 90;
   if (d.data > somaDias_(hoje, max)) return 'Só é possível reservar com até ' + max + ' dias de antecedência.';
   if (!cfg.inicio_semestre || !cfg.fim_semestre) return 'Período do semestre não definido. Avise o responsável pelas reservas.';
   if (d.data < cfg.inicio_semestre || d.data > cfg.fim_semestre)
