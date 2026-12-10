@@ -158,7 +158,7 @@ ul.sug li{margin-bottom:8px;line-height:1.45}
         <li>A busca de salas livres usa a ocupação extraída do PDF de salas, considerando o horário real de cada aula (Ensino Médio e demais cursos). Uma sala só aparece livre se nenhuma aula encostar no intervalo escolhido.</li>
         <li>A ocupação foi conferida com os PDFs de professores e de turmas.</li>
         <li>A Sala 200 (CAE) e o Lab. 302 não têm aulas no horário e por isso aparecem sempre livres.</li>
-        <li><b>Reservas</b>: só para datas a partir de hoje, de segunda a sábado. A reserva é confirmada na hora se a sala estiver livre (sem aula fixa e sem outra reserva) e você recebe um e-mail com o link para cancelar. Nome e finalidade da reserva ficam visíveis nesta página.</li>
+        <li><b>Reservas</b>: só para datas do semestre 2027/1 (01/02/2027 a 17/07/2027), a partir de hoje, de segunda a sábado. A reserva é confirmada na hora se a sala estiver livre (sem aula fixa e sem outra reserva) e você recebe um e-mail com o link para cancelar. Nome e finalidade da reserva ficam visíveis nesta página.</li>
         <li>O horário pode mudar em versões seguintes. Em caso de dúvida, vale o horário oficial.</li>
       </ul>
     </div>
@@ -211,6 +211,7 @@ const showSala=viewer('sa', SAL, h=>h.nome, h=>{
 
 // ---- salas livres e reservas ----
 const API=(typeof window.RESERVAS_API==='string'&&/^https:\/\//.test(window.RESERVAS_API))?window.RESERVAS_API:'';
+const PERIODO={"semestre": "2027/1", "inicio": "2027-02-01", "fim": "2027-07-17"}; // semestre em que se pode reservar
 const DIAS7=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 const TEMPOS=[420,475,530,585,605,640,660,695,715,750,770,780,835,890,945,1000,1055,1110,1165,1220,1275];
 const ATALHOS=[['Manhã (7:00–12:30)',420,750],['Tarde (13:00–18:30)',780,1110],['Noite (18:30–21:15)',1110,1275],
@@ -224,7 +225,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const hojeISO=()=>iso(new Date());
 const br=s=>s.split('-').reverse().join('/');
 const diaSem=s=>{const [y,m,d]=s.split('-').map(Number); return new Date(Date.UTC(y,m-1,d)).getUTCDay();};
-(function(){ const d=new Date(); if(d.getDay()===0) d.setDate(d.getDate()+1); lvData.value=iso(d); lvData.min=hojeISO(); })();
+(function(){ const d=new Date(); if(d.getDay()===0) d.setDate(d.getDate()+1); lvData.value=iso(d); })();
 const at=document.getElementById('lvAtalhos');
 ATALHOS.forEach(([l,a,b])=>{const bt=document.createElement('button'); bt.type='button'; bt.textContent=l; bt.title=`${hm(a)}–${hm(b)}`; bt.onclick=()=>{lvIni.value=a; lvFim.value=b; consulta();}; bt.dataset.a=a; bt.dataset.b=b; at.appendChild(bt);});
 
@@ -264,11 +265,13 @@ function consulta(){
   const livres=[], ocup=[];
   alvo.forEach(r=>{ const e=evs(r); const conf=e.filter(x=>x.i<b && a<x.f).sort((x,y)=>x.i-y.i); (conf.length?ocup:livres).push([r,conf,e]); });
   msg.textContent=`${DIAS7[ds]}, ${br(data)}, ${hm(a)} às ${hm(b)}: ${livres.length} livre(s) e ${ocup.length} ocupada(s).`;
-  const podeReservar = API && st && st.estado==='ok' && !passado && ds!==0;
+  const foraSem = !PERIODO.inicio || data<PERIODO.inicio || data>PERIODO.fim;
+  const podeReservar = API && st && st.estado==='ok' && !passado && ds!==0 && !foraSem;
   if(API){
     if(st.estado==='carregando'){ aviso.hidden=false; aviso.textContent='Consultando as reservas deste dia…'; }
     else if(st.estado==='erro'){ aviso.hidden=false; aviso.textContent='Não foi possível consultar as reservas agora. A lista abaixo considera só as aulas fixas, e a reserva fica indisponível até a conexão voltar.'; }
     else if(passado){ aviso.hidden=false; aviso.textContent='Data no passado: só consulta, sem reserva.'; }
+    else if(foraSem){ aviso.hidden=false; aviso.textContent=`Fora do semestre ${PERIODO.semestre}: reservas só de ${br(PERIODO.inicio)} a ${br(PERIODO.fim)}. A consulta abaixo mostra as aulas fixas do horário.`; }
     else if(ds===0){ aviso.hidden=false; aviso.textContent='Não há reservas aos domingos.'; }
   }
   document.getElementById('lvTitLivre').textContent=`Livres (${livres.length})`;

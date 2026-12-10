@@ -18,8 +18,8 @@ CABECALHO.forEach(function (c, i) { COL[c] = i; });
 
 var CONFIG_PADRAO = [
   ['url_ocupacao', 'https://jacarenema.github.io/index/horarios/2027-1/ocupacao.json', 'Arquivo com as aulas fixas do semestre (muda a cada semestre).'],
-  ['inicio_semestre', '', 'Primeiro dia em que se pode reservar (AAAA-MM-DD). Vazio = sem limite.'],
-  ['fim_semestre', '', 'Último dia em que se pode reservar (AAAA-MM-DD). Vazio = sem limite.'],
+  ['inicio_semestre', '', 'Opcional. Vazio = usa o início do semestre que vem no arquivo url_ocupacao. Preencha (AAAA-MM-DD) só para mudar.'],
+  ['fim_semestre', '', 'Opcional. Vazio = usa o fim do semestre que vem no arquivo url_ocupacao. Preencha (AAAA-MM-DD) só para mudar.'],
   ['dominio_email', 'ifes.edu.br', 'Só aceita e-mails deste domínio. Vazio = aceita qualquer e-mail.'],
   ['antecedencia_max_dias', '60', 'Quantos dias à frente se pode reservar.'],
   ['duracao_max_min', '300', 'Duração máxima de uma reserva, em minutos.'],
@@ -175,8 +175,9 @@ function validar_(d, cfg) {
   if (d.data < hoje) return 'Não é possível reservar uma data que já passou.';
   var max = parseInt(cfg.antecedencia_max_dias, 10) || 60;
   if (d.data > somaDias_(hoje, max)) return 'Só é possível reservar com até ' + max + ' dias de antecedência.';
-  if (cfg.inicio_semestre && d.data < cfg.inicio_semestre) return 'Reservas a partir de ' + dataBR_(cfg.inicio_semestre) + '.';
-  if (cfg.fim_semestre && d.data > cfg.fim_semestre) return 'Reservas só até ' + dataBR_(cfg.fim_semestre) + '.';
+  if (!cfg.inicio_semestre || !cfg.fim_semestre) return 'Período do semestre não definido. Avise o responsável pelas reservas.';
+  if (d.data < cfg.inicio_semestre || d.data > cfg.fim_semestre)
+    return 'Reservas só para o semestre ' + (cfg.semestre || '') + ', de ' + dataBR_(cfg.inicio_semestre) + ' a ' + dataBR_(cfg.fim_semestre) + '.';
   if (diaDaSemana_(d.data) === 0) return 'Não há reservas aos domingos.';
   if (!(d.inicio >= 420 && d.fim <= 1320 && d.inicio < d.fim)) return 'Horário inválido (das 7:00 às 22:00).';
   if (d.inicio % 5 || d.fim % 5) return 'Horário inválido.';
@@ -196,12 +197,15 @@ function reservar_(entrada) {
     finalidade: limpa_(entrada.finalidade, 200)
   };
   var cfg = config_();
-  var erro = validar_(d, cfg);
-  if (erro) return { ok: false, erro: erro };
-
   var ocup;
   try { ocup = ocupacao_(cfg.url_ocupacao); }
   catch (e) { return { ok: false, erro: e.message }; }
+  var per = ocup.periodo || {};
+  cfg.semestre = ocup.semestre || '';
+  cfg.inicio_semestre = cfg.inicio_semestre || per.inicio || '';
+  cfg.fim_semestre = cfg.fim_semestre || per.fim || '';
+  var erro = validar_(d, cfg);
+  if (erro) return { ok: false, erro: erro };
   var sala = null;
   for (var i = 0; i < ocup.salas.length; i++) if (ocup.salas[i].cod === d.sala) sala = ocup.salas[i];
   if (!sala) return { ok: false, erro: 'Sala desconhecida.' };
