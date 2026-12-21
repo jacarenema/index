@@ -145,3 +145,6 @@ button.imprimir{background:#2f7d4f}
 
 .pagina blockquote, blockquote{margin:.7em .2em;padding:.6em .9em;border-left:3px solid #8a5a2b;background:#efe3c8;font-style:italic}
 blockquote strong{font-style:normal}
+
+figure.ilu img{width:100%;max-height:none;border-radius:4px}
+figure.diag img{max-height:420px}
