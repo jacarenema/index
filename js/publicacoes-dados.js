@@ -1,0 +1,112 @@
+/*
+  PUBLICAÇÕES DO GRUPO JACARENEMA
+  ================================
+  Para incluir um trabalho novo, copie um bloco { ... } e preencha os campos.
+
+  tipo:     "periodico"   artigo em revista
+            "anais"       trabalho em anais de evento
+            "capitulo"    capítulo de livro
+            "academico"   tese, dissertação ou outro trabalho acadêmico
+            "manuscrito"  artigo ainda não publicado (preprint / manuscrito)
+  autores:  "Sobrenome, Iniciais" — na ordem do artigo. Use "et al." no fim se a lista for incompleta.
+  titulo:   pode usar <sub> e <sup> para fórmulas químicas.
+  doi:      só o código, sem "https://doi.org/".
+  pdf:      caminho do arquivo dentro da pasta artigos/ (ex.: "artigos/meu-artigo.pdf"). Deixe "" se não houver.
+  link:     endereço alternativo (arXiv, Zenodo, repositório) quando não houver DOI.
+  temas:    palavras-chave curtas, usadas como marcadores.
+  resumo:   opcional; aparece no botão "Resumo".
+*/
+window.PUBLICACOES = [
+  {
+    tipo: "anais",
+    ano: 2016,
+    autores: ["Paganini, É. R.", "Bolzan, M. S."],
+    titulo: "Ensinando Física através da gamificação",
+    veiculo: "Blucher Physics Proceedings",
+    volume: "3", numero: "1", paginas: "16-20",
+    editora: "Editora Blucher",
+    doi: "10.5151/phypro-vii-efa-004",
+    temas: ["Ensino de Física", "Gamificação"]
+  },
+  {
+    tipo: "anais",
+    ano: 2016,
+    autores: ["Bolzan, M. S."],
+    titulo: "Susceptibilidade magnética e a distribuição de tamanhos das junções intergranulares em supercondutores policristalinos Hg,Re-1223",
+    veiculo: "Blucher Physics Proceedings",
+    volume: "3", numero: "1", paginas: "69-72",
+    editora: "Editora Blucher",
+    doi: "10.5151/phypro-vii-efa-018",
+    temas: ["Supercondutividade", "Junções intergranulares"]
+  },
+  {
+    tipo: "periodico",
+    ano: 2015,
+    autores: ["Passos, C. A. C.", "Bolzan, M. S.", "Orlando, M. T. D.", "Capucho, I. M.", "Abilio, V. T.", "Machado, L. C.", "Passamai Jr., J. L."],
+    titulo: "Performance of a polycrystalline SmBaCuO superconducting fault current limiter",
+    veiculo: "Journal of Superconductivity and Novel Magnetism",
+    volume: "28", numero: "10", paginas: "2945-2952",
+    editora: "Springer",
+    doi: "10.1007/s10948-015-3141-3",
+    temas: ["Supercondutividade", "Limitador de corrente"]
+  },
+  {
+    tipo: "periodico",
+    ano: 2015,
+    autores: ["Bolzan, M. S.", "Orlando, M. T. D.", "Passos, C. A. C."],
+    titulo: "Critical current model for polycrystalline compounds with an intrinsic solid solution of two mixed superconductor phases",
+    veiculo: "Journal of Superconductivity and Novel Magnetism",
+    volume: "28", numero: "7", paginas: "1875-1880",
+    editora: "Springer",
+    doi: "10.1007/s10948-015-3042-5",
+    temas: ["Supercondutividade", "Corrente crítica", "Modelagem"]
+  },
+  {
+    tipo: "periodico",
+    ano: 2014,
+    autores: ["Passos, C. A. C.", "Rocha, J. R.", "Bolzan, M. S."],
+    titulo: "Effects of oxygen doping on the transport properties of Hg<sub>0.82</sub>Re<sub>0.18</sub>Ba<sub>2</sub>Ca<sub>2</sub>Cu<sub>3</sub>O<sub>8+δ</sub> superconducting polycrystals",
+    veiculo: "Advanced Materials Research",
+    volume: "975", numero: "", paginas: "95-100",
+    editora: "Trans Tech Publications",
+    doi: "10.4028/www.scientific.net/AMR.975.95",
+    temas: ["Supercondutividade", "Propriedades de transporte"]
+  },
+  {
+    tipo: "capitulo",
+    ano: 2012,
+    autores: ["Passos, C. A. C.", "Bolzan, M. S.", "Orlando, M. T. D.", "Belich Jr., H.", "Passamai Jr., J. L.", "et al."],
+    titulo: "A description of the transport critical current behavior of polycrystalline superconductors under the applied magnetic field",
+    veiculo: "Superconductors – Materials, Properties and Applications",
+    volume: "", numero: "", paginas: "",
+    editora: "InTech",
+    doi: "10.5772/50429",
+    temas: ["Supercondutividade", "Corrente crítica"]
+  },
+  {
+    tipo: "academico",
+    ano: 2010,
+    autores: ["Bolzan, M. S."],
+    titulo: "Modelagem computacional da corrente crítica em supercondutores policristalinos do tipo HgRe-1223",
+    veiculo: "",
+    volume: "", numero: "", paginas: "",
+    editora: "",
+    doi: "",
+    temas: ["Supercondutividade", "Modelagem computacional"]
+  }
+
+  /* Exemplo de manuscrito não publicado (apague as barras e asteriscos para usar):
+  ,{
+    tipo: "manuscrito",
+    ano: 2026,
+    autores: ["Bolzan, M. S."],
+    titulo: "Título do manuscrito",
+    veiculo: "Manuscrito não revisado por pares",
+    doi: "",
+    pdf: "artigos/titulo-do-manuscrito.pdf",
+    link: "",
+    temas: ["IA para ciência"],
+    resumo: "Resumo do trabalho."
+  }
+  */
+];

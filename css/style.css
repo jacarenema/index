@@ -386,3 +386,107 @@ img.pessoa__foto { width: 128px; height: 128px; padding: 0; border: 3px solid va
   .lab__dados { grid-template-columns: 1fr; }
   .projetos li { flex-direction: column; gap: 8px; }
 }
+
+/* ===== Página de Publicações ===== */
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.menu a[aria-current="page"] { color: var(--verde); font-weight: 600; }
+
+.pub-topo { padding: clamp(48px, 8vw, 88px) 0 clamp(36px, 5vw, 56px); background: var(--hero-fundo); color: #fff; }
+.pub-topo .rotulo { color: #a5d6a7; }
+.pub-topo h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); color: #fff; margin-bottom: .3em; }
+.pub-topo__texto { max-width: 62ch; font-size: 1.08rem; opacity: .92; margin: 0; }
+.pub-perfis { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.pub-perfis a {
+  padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4);
+  color: #fff; text-decoration: none; font-size: .9rem; font-weight: 500;
+}
+.pub-perfis a:hover { background: rgba(255,255,255,.12); }
+.pub-numeros { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.pub-numeros li {
+  min-width: 128px; padding: 12px 16px; border-radius: 12px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+}
+.pub-numeros strong { display: block; font-family: Fraunces, Georgia, serif; font-size: 1.6rem; color: #c8e6c9; line-height: 1.1; }
+.pub-numeros span { font-size: .82rem; opacity: .85; }
+
+.pub-lista-secao { padding-top: 40px; }
+.pub-ferramentas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+.pub-busca { flex: 1 1 320px; max-width: 520px; }
+.pub-busca input {
+  width: 100%; box-sizing: border-box; padding: 12px 16px; font: inherit; font-size: .98rem;
+  border: 1px solid var(--borda); border-radius: 10px; background: var(--cartao); color: var(--texto);
+}
+.pub-busca input:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
+.pub-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.pub-filtro {
+  font: inherit; font-size: .88rem; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--borda); background: var(--cartao); color: var(--texto-suave);
+}
+.pub-filtro[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: var(--etiqueta-texto); font-weight: 600; }
+.pub-contagem { color: var(--texto-suave); font-size: .88rem; margin: 18px 0 0; }
+
+.pub-ano { display: grid; grid-template-columns: 110px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--borda); }
+.pub-ano__titulo { font-size: 1.9rem; color: var(--verde); margin: 0; position: sticky; top: 84px; align-self: start; }
+.pub-ano__itens { display: grid; gap: 16px; }
+
+.pub {
+  padding: 20px 22px; border: 1px solid var(--borda); border-left: 4px solid var(--sim);
+  border-radius: var(--raio); background: var(--cartao); box-shadow: var(--sombra);
+}
+.pub--anais { border-left-color: var(--verde); }
+.pub--capitulo { border-left-color: #f9a825; }
+.pub--academico { border-left-color: var(--texto-suave); }
+.pub--manuscrito { border-left-color: var(--genius); border-style: dashed solid dashed solid; border-left-style: solid; }
+.pub__cab { display: flex; justify-content: space-between; gap: 12px; font-size: .76rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--texto-suave); }
+.pub__titulo { font-family: Fraunces, Georgia, serif; font-size: 1.14rem; line-height: 1.35; margin: 8px 0 6px; }
+.pub__titulo a { color: var(--texto); text-decoration: none; }
+.pub__titulo a:hover { color: var(--verde); text-decoration: underline; }
+.pub__autores { margin: 0; color: var(--texto); font-size: .95rem; }
+.pub__autores strong { color: var(--verde); }
+.pub__veiculo { margin: 4px 0 0; color: var(--texto-suave); font-size: .92rem; }
+.pub__temas { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pub__temas li { font-size: .76rem; padding: 2px 9px; border-radius: 999px; background: var(--verde-claro); color: var(--verde-escuro); }
+.pub__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.pub-acao {
+  font: inherit; font-size: .84rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--borda); background: transparent; color: var(--verde); text-decoration: none;
+}
+.pub-acao:hover { border-color: var(--verde); background: var(--verde-claro); }
+.pub__doi { margin-left: auto; font-size: .78rem; color: var(--texto-suave); font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.pub__resumo { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--borda); color: var(--texto-suave); font-size: .94rem; }
+.pub-vazio { color: var(--texto-suave); font-style: italic; padding: 20px 0; }
+
+.pub-manuscritos { margin-top: 56px; }
+.pub-manuscritos h2 { margin-bottom: .4em; }
+.pub-aviso {
+  max-width: 72ch; padding: 12px 16px; border-radius: 10px; font-size: .92rem;
+  background: color-mix(in srgb, var(--genius) 10%, var(--cartao)); border: 1px solid color-mix(in srgb, var(--genius) 35%, var(--borda));
+}
+#pub-manuscritos-lista { display: grid; gap: 16px; margin-top: 18px; }
+
+.pub-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  padding: 10px 18px; border-radius: 10px; background: #10251a; color: #e7ece8; font-size: .9rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: opacity .2s, transform .2s; z-index: 20;
+}
+.pub-toast--ver { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 760px) {
+  .pub-ano { grid-template-columns: 1fr; gap: 10px; }
+  .pub-ano__titulo { position: static; font-size: 1.5rem; }
+  .pub { padding: 16px; }
+  .pub__doi { margin-left: 0; width: 100%; }
+  .pub-numeros li { min-width: 0; flex: 1 1 40%; }
+}
+
+/* Menu com 9 itens: vira botão ☰ antes de faltar espaço */
+@media (max-width: 1060px) {
+  .menu-botao { display: block; }
+  .menu {
+    display: none; position: absolute; top: 68px; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 8px 16px 16px;
+    background: var(--fundo); border-bottom: 1px solid var(--borda);
+  }
+  .menu--aberto { display: flex; }
+  .menu a { padding: 10px 0; border-bottom: 1px solid var(--borda); }
+}
