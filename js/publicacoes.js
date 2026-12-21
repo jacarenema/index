@@ -8,7 +8,8 @@
     anais:      { rotulo: 'Trabalho em anais',   plural: 'Anais',      bib: 'inproceedings' },
     capitulo:   { rotulo: 'Capítulo de livro',   plural: 'Capítulos',  bib: 'incollection' },
     academico:  { rotulo: 'Trabalho acadêmico',  plural: 'Acadêmicos', bib: 'misc' },
-    manuscrito: { rotulo: 'Manuscrito',          plural: 'Manuscritos', bib: 'unpublished' }
+    manuscrito: { rotulo: 'Manuscrito',          plural: 'Manuscritos', bib: 'unpublished' },
+    material:   { rotulo: 'Material didático',   plural: 'Materiais',   bib: 'misc' }
   };
 
   const $ = (id) => document.getElementById(id);
@@ -35,6 +36,8 @@
       ref = `${autores}. ${titulo}. In: ${p.veiculo}. ${p.editora ? p.editora + ', ' : ''}${p.ano}.`;
     } else if (p.tipo === 'manuscrito') {
       ref = `${autores}. ${titulo}. ${p.ano}. Manuscrito não publicado.`;
+    } else if (p.tipo === 'material') {
+      ref = `${autores}. ${titulo}. ${p.veiculo ? p.veiculo + '. ' : ''}${p.editora ? p.editora + ', ' : ''}${p.ano}.`;
     } else if (p.veiculo) {
       ref = `${autores}. ${titulo}. ${p.veiculo}, ${v.concat(String(p.ano)).join(', ')}.`;
     } else {
@@ -63,6 +66,7 @@
     if (p.doi) campos.push(['doi', p.doi]);
     if (!p.doi && p.link) campos.push(['url', p.link]);
     if (p.tipo === 'manuscrito') campos.push(['note', 'Manuscrito não publicado']);
+    if (p.tipo === 'material') campos.push(['note', p.veiculo || 'Material didático']);
     const tipo = (TIPOS[p.tipo] || TIPOS.academico).bib;
     return `@${tipo}{${chave},\n` + campos.map(([k, v]) => `  ${k} = {${v}}`).join(',\n') + '\n}';
   }
@@ -100,6 +104,12 @@
 
   function cartao(p) {
     const art = el('article', 'pub pub--' + p.tipo);
+    if (p.capa) {
+      const fig = document.createElement('a'); fig.className = 'pub__capa'; fig.href = p.link || p.capa;
+      fig.target = '_blank'; fig.rel = 'noopener';
+      const im = document.createElement('img'); im.src = p.capa; im.alt = 'Capa: ' + textoPuro(p.titulo); im.loading = 'lazy';
+      fig.appendChild(im); art.appendChild(fig); art.classList.add('pub--com-capa');
+    }
     const cab = el('div', 'pub__cab');
     cab.appendChild(el('span', 'pub__tipo', (TIPOS[p.tipo] || TIPOS.academico).rotulo));
     cab.appendChild(el('span', 'pub__ano', String(p.ano)));
@@ -142,7 +152,8 @@
     const acoes = el('div', 'pub__acoes');
     if (p.doi) acoes.appendChild(linkAcao('DOI', 'https://doi.org/' + p.doi));
     if (p.pdf) acoes.appendChild(linkAcao('PDF', p.pdf));
-    if (p.link) acoes.appendChild(linkAcao('Acessar', p.link));
+    if (p.link) acoes.appendChild(linkAcao(p.rotuloLink || 'Acessar', p.link));
+    (p.arquivos || []).forEach(([rotulo, href]) => acoes.appendChild(linkAcao(rotulo, href)));
     acoes.appendChild(botao('Citar (ABNT)', () => copiar(abnt(p), 'Citação ABNT copiada')));
     acoes.appendChild(botao('BibTeX', () => copiar(bibtex(p), 'BibTeX copiado')));
     let resumo;
@@ -158,7 +169,8 @@
   }
 
   // ---------- Filtros, busca e números ----------
-  const publicados = dados.filter((p) => p.tipo !== 'manuscrito').sort((a, b) => b.ano - a.ano);
+  const publicados = dados.filter((p) => p.tipo !== 'manuscrito' && p.tipo !== 'material').sort((a, b) => b.ano - a.ano);
+  const materiais = dados.filter((p) => p.tipo === 'material').sort((a, b) => b.ano - a.ano);
   const manuscritos = dados.filter((p) => p.tipo === 'manuscrito').sort((a, b) => b.ano - a.ano);
   let filtro = 'todos';
 
@@ -174,6 +186,7 @@
       [conta('anais') + conta('capitulo'), 'em anais e livros'],
       [manuscritos.length, 'manuscritos']
     ];
+    if (materiais.length) itens.push([materiais.length, materiais.length > 1 ? 'materiais didáticos' : 'material didático']);
     if (anos.length) itens.push([Math.min(...anos) + '–' + Math.max(...anos), 'período']);
     itens.forEach(([n, r]) => { const li = el('li'); li.appendChild(el('strong', null, String(n))); li.appendChild(el('span', null, r)); ul.appendChild(li); });
   }
@@ -215,6 +228,15 @@
     });
     if (!visiveis.length) lista.appendChild(el('p', 'pub-vazio', 'Nenhuma publicação encontrada para essa busca.'));
     $('pub-contagem').textContent = `${visiveis.length} de ${publicados.length} publicações`;
+
+    const mt = $('pub-materiais-lista');
+    if (mt) {
+      mt.innerHTML = '';
+      const vis = materiais.filter(passa);
+      vis.forEach((p) => mt.appendChild(cartao(p)));
+      $('materiais').hidden = !materiais.length;
+      if (materiais.length && !vis.length) mt.appendChild(el('p', 'pub-vazio', 'Nenhum material encontrado para essa busca.'));
+    }
 
     const ms = $('pub-manuscritos-lista'); ms.innerHTML = '';
     const mVis = manuscritos.filter(passa);
