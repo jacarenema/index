@@ -456,6 +456,15 @@ img.pessoa__foto { width: 128px; height: 128px; padding: 0; border: 3px solid va
 .pub__resumo { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--borda); color: var(--texto-suave); font-size: .94rem; }
 .pub-vazio { color: var(--texto-suave); font-style: italic; padding: 20px 0; }
 
+.pub-materiais { margin: 28px 0 8px; }
+.pub-materiais h2 { margin-bottom: .3em; }
+.pub-materiais__texto { color: var(--texto-suave); margin: 0 0 16px; max-width: 72ch; }
+#pub-materiais-lista { display: grid; gap: 16px; }
+.pub--material { border-left-color: #b8692e; }
+.pub--com-capa { display: grid; grid-template-columns: 150px 1fr; column-gap: 22px; }
+.pub--com-capa > :not(.pub__capa) { grid-column: 2; }
+.pub__capa { grid-column: 1; grid-row: 1 / span 8; align-self: start; }
+.pub__capa img { width: 150px; height: auto; border-radius: 8px; box-shadow: var(--sombra); display: block; }
 .pub-manuscritos { margin-top: 56px; }
 .pub-manuscritos h2 { margin-bottom: .4em; }
 .pub-aviso {
@@ -476,6 +485,10 @@ img.pessoa__foto { width: 128px; height: 128px; padding: 0; border: 3px solid va
   .pub-ano__titulo { position: static; font-size: 1.5rem; }
   .pub { padding: 16px; }
   .pub__doi { margin-left: 0; width: 100%; }
+  .pub--com-capa { grid-template-columns: 1fr; }
+  .pub--com-capa > :not(.pub__capa) { grid-column: 1; }
+  .pub__capa { grid-row: auto; margin-bottom: 12px; }
+  .pub__capa img { width: 120px; }
   .pub-numeros li { min-width: 0; flex: 1 1 40%; }
 }
 

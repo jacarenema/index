@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>A Máquina: Correntes do Tempo · livro-jogo</title>
+<meta name="claude:search" content="Livro-jogo digital de eletricidade para o Ensino Médio. O leitor viaja de 2189 para Nova York em 1890, escolhe caminhos, resolve desafios de Lei de Ohm e a ficha de jogo se preenche sozinha. Visual de livro aberto com ilustrações em nanquim e aquarela, estilo aventura solo ou RPG em livro."/>
+<link rel="stylesheet" href="estilo.css"/>
+<link rel="icon" href="figs/ornamento.png"/>
+<style>.site-link{color:#e9d9b8;font-size:.85rem;margin-left:.6rem;text-decoration:none;border-bottom:1px dotted #e9d9b8}@media print{.site-link{display:none}}</style>
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="m1">A MÁQUINA</span><span class="m2">Correntes do Tempo</span></div>
+  <nav>
+    <button id="bVoltar" title="Desfazer a última escolha">↶ Voltar</button>
+    <button id="bRegras">Regras</button>
+    <button id="bImprimir" title="Imprimir a ficha preenchida">Imprimir ficha</button>
+    <button id="bFicha" class="so-movel">Ficha</button>
+    <button id="bNovo">Nova viagem</button>
+    <a class="site-link" href="../publicacoes.html#materiais" title="Voltar ao site do grupo Jacarenema">Jacarenema</a>
+  </nav>
+</header>
+
+<main class="livro">
+  <article class="pagina esquerda" id="pagina">
+    <div class="cabeca" id="cabeca"></div>
+    <div class="conteudo" id="conteudo"></div>
+    <div class="rodape" id="rodape"></div>
+  </article>
+  <aside class="pagina direita" id="ficha">
+    <h2>FICHA DE VIAJANTE</h2>
+    <div class="sub">Origem: 2189 · Destino: casa</div>
+    <div class="linha"><div class="cx g2"><div class="rot">VIAJANTE</div><div id="fNome" class="val"></div></div>
+      <div class="cx"><div class="rot">CARGO</div><div id="fCargo" class="val">—</div></div></div>
+    <div class="linha">
+      <div class="cx" id="cxDinheiro"><div class="rot">DINHEIRO</div><div class="val grande">US$ <span id="fDinheiro"></span></div><div class="mini">salário <span id="fSalario">0</span>/dia · despesas <span id="fDespesa">0</span>/dia</div></div>
+      <div class="cx" id="cxMerito"><div class="rot">MÉRITO</div><div class="val grande" id="fMerito"></div></div>
+      <div class="cx" id="cxDia"><div class="rot">DIA</div><div class="val grande" id="fDia"></div></div>
+    </div>
+    <div class="linha"><div class="cx" id="cxSorte"><div class="rot">SORTE</div><div class="bolas" id="fSorte"></div></div></div>
+    <div class="linha"><div class="cx" id="cxCarga"><div class="rot">CARGA DE ÍRIS</div><div class="barra"><div id="fCarga"></div><span id="fCargaTxt"></span></div></div></div>
+    <div class="linha"><div class="cx" id="cxComp"><div class="rot">COMPONENTES DA MÁQUINA</div><ol class="comp" id="fComp">
+      <li>Regulador de Corrente</li><li>Bobina de Sincronia</li><li>Matriz de Indicadores</li><li>Célula de Carga</li><li>Fusível Temporal</li></ol></div></div>
+    <div class="linha"><div class="cx" id="cxChaves"><div class="rot">PALAVRAS-CHAVE</div><div id="fChaves" class="chaves"></div></div></div>
+    <div class="linha"><div class="cx"><div class="rot">DIÁRIO DE BORDO</div><div id="fTrilha" class="trilha"></div></div></div>
+  </aside>
+</main>
+
+<div class="modal" id="modalInicio">
+  <div class="cartao">
+    <img class="capa-mini" src="figs/capa_web.jpg" alt="Capa: a Máquina caída numa rua de Nova York em 1890"/>
+    <p>Você é um jovem cientista do ano 2189. Suas escolhas, sua sorte e o que você sabe de eletricidade vão decidir se você volta para casa.</p>
+    <label>Seu nome de viajante<input id="iNome" maxlength="30" placeholder="ex.: Ada"/></label>
+    <div class="dados" id="dadosIni">
+      <div><span class="rot">DINHEIRO</span><b id="dDin">?</b><small>2 dados + 30</small></div>
+      <div><span class="rot">MÉRITO</span><b id="dMer">?</b><small>1 dado + 4</small></div>
+      <div><span class="rot">SORTE</span><b id="dSor">?</b><small>1 dado + 2</small></div>
+    </div>
+    <button id="bRolar" class="grande">🎲 Rolar os dados</button>
+    <button id="bComecar" class="grande" disabled>Começar a viagem</button>
+    <p class="mini">Seu progresso fica salvo neste navegador.</p>
+  </div>
+</div>
+
+<div class="modal" id="modalRegras" hidden>
+  <div class="cartao texto">
+    <h2>Como jogar</h2>
+    <p>Leia a seção e escolha o que fazer. A ficha ao lado se atualiza sozinha.</p>
+    <p><b>⚡ Desafios:</b> calcule e digite só o número da resposta. Acertou, a história segue; errou, há consequências.</p>
+    <p><b>ÍRIS</b> pode ajudar, mas cada consulta gasta 10% da CARGA.</p>
+    <p><b>Sorte:</b> nos testes de sorte você rola o dado e gasta um uso.</p>
+    <p><b>Fim do dia:</b> você recebe o salário, paga as despesas e o DIA avança. Dinheiro negativo encerra a viagem.</p>
+    <p><b>Missões de investigação:</b> opcionais e individuais. Leia o documento, responda, some os números das respostas e digite o total.</p>
+    <h3>Fórmulas</h3><p>1ª Lei de Ohm: <b>U = R · i</b></p>
+    <h3>Código de cores</h3>
+    <table class="cores"><tr><td style="background:#111;color:#fff">preto 0 · ×1</td><td style="background:#7a4a1e;color:#fff">marrom 1 · ×10</td><td style="background:#d22;color:#fff">vermelho 2 · ×100</td><td style="background:#f08a1c">laranja 3 · ×1 000</td></tr>
+    <tr><td style="background:#f5d816">amarelo 4 · ×10⁴</td><td style="background:#2a9d3a;color:#fff">verde 5 · ×10⁵</td><td style="background:#2456c8;color:#fff">azul 6 · ×10⁶</td><td style="background:#7d3cb5;color:#fff">violeta 7</td></tr>
+    <tr><td style="background:#888;color:#fff">cinza 8</td><td style="background:#fff">branco 9</td><td style="background:#c9a227">dourado ×0,1 · 5%</td><td style="background:#c0c0c0">prata ×0,01 · 10%</td></tr></table>
+    <h3>Cargos</h3><p>Aprendiz (mérito até 7) US$ 8 · Técnico (8–11) US$ 12 · Engenheiro (12–15) US$ 18 · Inventor-associado (16+) US$ 25 por dia.</p>
+    <button class="grande" id="bFecharRegras">Voltar ao livro</button>
+  </div>
+</div>
+<div id="toasts"></div>
+<section id="impressao" aria-hidden="true"></section>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -8,6 +8,8 @@
             "capitulo"    capítulo de livro
             "academico"   tese, dissertação ou outro trabalho acadêmico
             "manuscrito"  artigo ainda não publicado (preprint / manuscrito)
+            "material"    material didático / produto educacional (aparece em "Materiais desenvolvidos")
+  capa:     (material) imagem da capa; arquivos: lista de ["Rótulo", "caminho"] para downloads; rotuloLink: texto do botão do link.
   autores:  "Sobrenome, Iniciais" — na ordem do artigo. Use "et al." no fim se a lista for incompleta.
   titulo:   pode usar <sub> e <sup> para fórmulas químicas.
   doi:      só o código, sem "https://doi.org/".
@@ -17,6 +19,23 @@
   resumo:   opcional; aparece no botão "Resumo".
 */
 window.PUBLICACOES = [
+  {
+    tipo: "material",
+    ano: 2026,
+    autores: ["Paganini, É. R.", "Bolzan, M. S."],
+    titulo: "A Máquina: Correntes do Tempo. Um livro-jogo de eletricidade",
+    veiculo: "Livro-jogo para o Ensino Médio (versões web, impressa e e-book)",
+    editora: "Grupo Jacarenema/Ifes",
+    doi: "",
+    capa: "a-maquina/capa.jpg",
+    link: "a-maquina/",
+    rotuloLink: "Jogar online",
+    arquivos: [["Livro (PDF)", "a-maquina/baixar/A-Maquina-Correntes-do-Tempo.pdf"],
+               ["E-book (EPUB)", "a-maquina/baixar/A-Maquina-Correntes-do-Tempo.epub"],
+               ["Guia do professor", "a-maquina/baixar/A-Maquina-Guia-do-Professor.pdf"]],
+    temas: ["Ensino de Física", "Gamificação", "Eletrodinâmica", "Livro-jogo"],
+    resumo: "Um cientista de 2189 cai em Nova York, em 1890, no meio da Guerra das Correntes entre Edison e Westinghouse. Para voltar para casa, o estudante precisa consertar cinco componentes da máquina do tempo resolvendo problemas de Lei de Ohm, resistividade, associação de resistores, potência, energia e segurança elétrica. São 183 seções, 14 desafios, 3 missões de investigação individuais e 4 finais. A versão online preenche a ficha do jogador automaticamente e permite imprimi-la no fim."
+  },
   {
     tipo: "anais",
     ano: 2016,
