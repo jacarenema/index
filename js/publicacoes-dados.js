@@ -32,7 +32,8 @@ window.PUBLICACOES = [
     rotuloLink: "Jogar online",
     arquivos: [["Livro (PDF)", "a-maquina/baixar/A-Maquina-Correntes-do-Tempo.pdf"],
                ["E-book (EPUB)", "a-maquina/baixar/A-Maquina-Correntes-do-Tempo.epub"],
-               ["Guia do professor", "a-maquina/baixar/A-Maquina-Guia-do-Professor.pdf"]],
+               ["Guia do professor", "a-maquina/baixar/A-Maquina-Guia-do-Professor.pdf"],
+               ["Calculadora de notas (professor)", "a-maquina/calculadora.html"]],
     temas: ["Ensino de Física", "Gamificação", "Eletrodinâmica", "Livro-jogo"],
     resumo: "Um cientista de 2189 cai em Nova York, em 1890, no meio da Guerra das Correntes entre Edison e Westinghouse. Para voltar para casa, o estudante precisa consertar cinco componentes da máquina do tempo resolvendo problemas de Lei de Ohm, resistividade, associação de resistores, potência, energia e segurança elétrica. São 183 seções, 14 desafios, 3 missões de investigação individuais e 4 finais. A versão online preenche a ficha do jogador automaticamente e permite imprimi-la no fim."
   },

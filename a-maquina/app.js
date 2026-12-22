@@ -145,6 +145,41 @@ function atualizarFicha() {
 }
 
 function esc(t) { return String(t).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch])); }
+// avaliação automática (só na ficha impressa da versão online; rubrica do Guia do Professor)
+function avaliacao() {
+  const nrm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const tr = E.trilha || [], AC = new Set((E.acertos || []).map(nrm)), ER = new Set((E.erros || []).map(nrm));
+  const dicaDe = {};
+  for (const s of Object.values(L.secoes)) if (s.tipo === 'dica') { const m = s.html.match(/data-go="(\d+)"/); if (m && tr.includes(s.n)) dicaDe[+m[1]] = true; }
+  const des = [];
+  for (const s of Object.values(L.secoes)) {
+    const m = s.html.match(/class="resposta" data-nome="([^"]+)"/); if (!m) continue;
+    const k = nrm(m[1]); if (!AC.has(k) && !ER.has(k)) continue;
+    des.push({n: s.n, nome: m[1], bonus: s.tipo === 'acerto', ok: AC.has(k) && !ER.has(k), dica: !!dicaDe[s.n], pos: tr.indexOf(s.n)});
+  }
+  des.sort((a, b) => a.pos - b.pos);
+  const mis = Object.values(L.secoes).filter(s => s.missao).sort((a, b) => a.n - b.n)
+    .map((s, i) => ({nome: 'Missão ' + (i + 1), apareceu: tr.includes(s.n), cumpriu: s.missao.some(x => tr.includes(x))}))
+    .map(m => ({...m, apareceu: m.apareceu || m.cumpriu}));
+  const pr = des.filter(d => !d.bonus), a = pr.filter(d => d.ok).length, n = pr.length;
+  const mo = mis.filter(m => m.apareceu).length, mc = mis.filter(m => m.cumpriu).length, bon = des.filter(d => d.bonus && d.ok).length;
+  const f = x => x.toFixed(2).replace('.', ',');
+  if (!n) return '<h2>Avaliação</h2><p>Nenhum desafio resolvido ainda.</p>';
+  const D = a / n, M = mo ? mc / mo : D, nd = 7 * D, auto = nd + M;
+  const cap = t => t.charAt(0) + t.slice(1).replace(/ (De|Do|Da) /g, m => m.toLowerCase());
+  return `<h2>Avaliação</h2>
+    <table class="aval"><tr><th>Desafio</th><th>Resultado</th><th>Dica da ÍRIS</th></tr>
+    ${des.map(d => `<tr><td>${esc(cap(d.nome))}${d.bonus ? ' (bônus)' : ''}</td><td>${d.ok ? 'acertou' : 'errou'}</td><td>${d.dica ? 'usou' : '—'}</td></tr>`).join('')}</table>
+    <p><b>Missões de investigação:</b> ${mo ? mis.filter(m => m.apareceu).map(m => m.nome + (m.cumpriu ? ' cumprida' : ' não cumprida')).join('; ') : 'nenhuma apareceu neste caminho'}.</p>
+    <table class="aval">
+      <tr><td>Desafios: ${a} acertos em ${n} × 7</td><td>${f(nd)}</td></tr>
+      <tr><td>Missões: ${mo ? `${mc} de ${mo} × 1` : 'vale a taxa dos desafios'}</td><td>${f(M)}</td></tr>
+      <tr><th>Parte automática</th><th>${f(auto)} de 8</th></tr>
+      <tr><td>Reflexão escrita (professor)</td><td>______ de 2</td></tr>
+      <tr><td>Bônus: ${bon} × 0,25 (opcional)</td><td>${f(0.25 * bon)}</td></tr>
+      <tr><th>Nota final</th><th>______ de 10</th></tr></table>
+    <p class="obs">Nota calculada pela rubrica do Guia do Professor. Dicas não tiram ponto. ${n < 7 ? 'Partida incompleta: a nota vale só para os desafios feitos até aqui.' : ''}</p>`;
+}
 function imprimir() {
   const sec = L.secoes[E.atual];
   const fim = sec.tipo === 'fim' ? 'Fim de jogo na seção ' + sec.n : sec.tipo === 'continua' ? 'Chegou ao fim da seção ' + sec.n : 'Em andamento, seção ' + sec.n;
@@ -163,6 +198,7 @@ function imprimir() {
     <h2>Desafios ⚡</h2>
     <p><b>Acertados:</b> ${(E.acertos || []).map(esc).join(', ') || 'nenhum'}</p>
     <p><b>Com erro:</b> ${(E.erros || []).map(esc).join(', ') || 'nenhum'}</p>
+    ${avaliacao()}
     <h2>Palavras-chave</h2><p>${E.chaves.map(esc).join(', ') || 'nenhuma'}</p>
     <h2>Caminho percorrido (${E.trilha.length} seções)</h2><p class="trilha-imp">${E.trilha.join(' → ')}</p>
     <p class="ass">Turma: ______________________  Professor(a): ______________________</p>`;

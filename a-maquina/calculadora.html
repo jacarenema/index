@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Máquina · Calculadora de notas para o professor</title>
+<link rel="icon" href="figs/ornamento.png"/>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#1d1d1d;line-height:1.45;background:#fbf8f1}
+  h1{font-size:1.4rem;margin-bottom:.2rem;color:#0d2747} h2{font-size:1.1rem;margin-top:1.8rem;color:#8a4b1c;border-bottom:1px solid #d8c3a0;padding-bottom:3px}
+  p.sub{color:#555;margin-top:0}
+  textarea{width:100%;min-height:170px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px;border:1px solid #bbb;border-radius:6px;color:#111;background:#fff;box-sizing:border-box}
+  button{font:inherit;padding:8px 16px;border-radius:6px;border:1px solid #1f5f8b;background:#1f5f8b;color:#fff;cursor:pointer;margin:2px 4px 2px 0}
+  button.sec{background:#fff;color:#1f5f8b}
+  table{border-collapse:collapse;width:100%;margin-top:8px;font-size:.93rem;background:#fff}
+  th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#f1e4c8}
+  select,input[type=number],input[type=text]{font:inherit;padding:3px 6px;color:#111;background:#fff;border:1px solid #bbb;border-radius:4px}
+  input[type=number]{width:4.5em}
+  .nota{font-weight:700;color:#1f5f8b}
+  .incerta{background:#fff6e5}
+  .aviso{background:#fff6e5;border-left:4px solid #c0732b;padding:8px 12px;margin-top:10px}
+  .muted{color:#666;font-size:.9rem}
+  .abas button{background:#fff;color:#1f5f8b}.abas button.ativa{background:#1f5f8b;color:#fff}
+  @media print{button,textarea,.noprint,.abas{display:none!important} body{background:#fff}}
+</style>
+</head>
+<body>
+<h1>A Máquina: Correntes do Tempo · Calculadora de notas</h1>
+<p class="sub">Para o professor. Calcula a nota de 10 pela rubrica do Guia do Professor: desafios (7), missões (1), reflexão escrita (2) e bônus opcional. Tudo é calculado nesta página: nenhum dado dos alunos é enviado para a internet.</p>
+
+<div class="abas noprint"><button id="aTurma" class="ativa">Turma (fichas da versão online)</button><button id="aManual">Um aluno (ficha em papel ou manual)</button></div>
+
+<section id="sTurma">
+<h2>1. Cole as fichas</h2>
+<p class="muted">No fim do jogo online, o aluno imprime a Ficha de Viajante (ou salva em PDF). Copie o texto de uma ou de várias fichas e cole tudo aqui, uma depois da outra.</p>
+<textarea id="fichas" placeholder="A MÁQUINA · Ficha de Viajante&#10;Viajante  Ana  Situação  Fim de jogo na seção 168&#10;...&#10;Acertados: O Indicador, O Código de Cores, ...&#10;Com erro: ...&#10;Palavras-chave&#10;...&#10;Caminho percorrido (82 seções)&#10;1 → 15 → 12 → ..."></textarea>
+<p><button id="ler">Calcular a turma</button> <button class="sec" id="limpar">Limpar</button></p>
+<h2>2. Notas</h2>
+<p class="muted">Digite a nota da reflexão escrita (0 a 2) de cada aluno. A nota final atualiza na hora. Linhas em amarelo estão na faixa de incerteza (5 a 7): confira a reflexão antes de fechar.</p>
+<div id="tabTurma" class="muted">Nenhuma ficha lida ainda.</div>
+<p class="noprint"><button class="sec" id="csv">Baixar planilha (CSV)</button> <button class="sec" onclick="window.print()">Imprimir</button></p>
+</section>
+
+<section id="sManual" hidden>
+<h2>Desafios</h2>
+<p class="muted">Marque só os desafios que apareceram no caminho do aluno. Uma partida completa tem 7 ou 8 desafios principais.</p>
+<table id="tDes"><thead><tr><th>Desafio</th><th>Conteúdo</th><th>Situação</th></tr></thead><tbody></tbody></table>
+<h2>Missões de investigação</h2>
+<table id="tMis"><thead><tr><th>Missão</th><th>Situação</th></tr></thead><tbody></tbody></table>
+<h2>Reflexão escrita (0 a 2)</h2>
+<p><input type="number" id="refl" min="0" max="2" step="0.25" value="0"></p>
+<h2>Nota</h2>
+<div id="saida" class="muted">Marque os desafios acima.</div>
+</section>
+
+<script>
+'use strict';
+const DES = [
+  ['O Indicador','1ª Lei de Ohm'],['O Código de Cores','Código de cores'],
+  ['A Bobina de Westinghouse','1ª Lei de Ohm (rota Westinghouse)'],['O Reostato de Edison','1ª Lei de Ohm (rota Edison)'],
+  ['A Bobina de Latimer','2ª Lei de Ohm (rota Edison)'],['A Vitrine','Associação em paralelo (rota Edison)'],
+  ['O Fio de Ferro','2ª Lei de Ohm (rota Westinghouse)'],['O Salão','Associação em paralelo (rota Westinghouse)'],
+  ['A Casa de Máquinas','Potência e energia (rota Westinghouse)'],['A Pearl Street','Potência e energia (rota Edison)'],
+  ['O Fusível Temporal','Potência e segurança'],['A Calibração Final','Associação mista'],
+  ['Tensão Dobrada','Bônus'],['O Fusível','Bônus']
+];
+const BONUS = new Set(['Tensão Dobrada','O Fusível']);
+const MIS = [['Missão 1: Os fios de Nova York',52,'HISTORIADOR'],['Missão 2: Os inventores esquecidos',80,'MEMÓRIA'],['Missão 3: Contínua ou alternada?',89,'TRANSFORMADOR']];
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const $ = s => document.querySelector(s);
+const f2 = x => x.toFixed(2).replace('.',',');
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// nota a partir de contagens
+function nota({a,e,mo,mc,bon,r}){
+  const D = a/(a+e), M = mo ? mc/mo : D;
+  const nd = 7*D, nm = M, nb = 0.25*bon;
+  return {nd, nm, nb, auto: nd+nm, total: Math.min(10, nd+nm+r+nb)};
+}
+
+// ---------- turma ----------
+function lista(txt, rot){ const m = norm(txt).match(new RegExp(norm(rot)+'\\s*:?\\s*([^\\n]*)')); return m ? m[1].split(',').map(s=>s.trim()).filter(Boolean) : []; }
+function lerFicha(txt){
+  const nome = (txt.match(/Viajante\s*:?\s*\t?\s*([^\t\n]+?)\s*(?:\t|Situa[cç][aã]o|\n)/) || [,'(sem nome)'])[1].trim();
+  const ac = new Set(lista(txt,'Acertados')), er = new Set(lista(txt,'Com erro'));
+  let a=0,e=0,bon=0;
+  for (const [n] of DES){ const k = norm(n);
+    const errou = er.has(k), acertou = ac.has(k) && !errou;
+    if (BONUS.has(n)) { if (acertou) bon++; } else { if (acertou) a++; if (errou) e++; } }
+  const nt = norm(txt), cam = (nt.split('caminho percorrido')[1]||'').match(/\d+/g)||[];
+  const sec = new Set(cam.slice(1).map(Number));
+  let mo=0, mc=0;
+  for (const [,s,k] of MIS){ const feita = nt.includes(norm(k)); if (feita || sec.has(s)) { mo++; if (feita) mc++; } }
+  const sit = (txt.match(/(Fim de jogo na seção \d+|Em andamento, seção \d+|Chegou ao fim da seção \d+)/)||[,''])[1];
+  return {nome, a, e, mo, mc, bon, r: 0, sit};
+}
+let turma = [];
+function lerTurma(){
+  const t = $('#fichas').value; if (!t.trim()) return;
+  const partes = t.split(/A M[ÁA]QUINA\s*·?\s*Ficha de Viajante/i).filter(p => /Acertados/i.test(p));
+  turma = (partes.length ? partes : [t]).map(lerFicha).filter(x => x.a + x.e > 0);
+  desenharTurma();
+}
+function desenharTurma(){
+  if (!turma.length) { $('#tabTurma').innerHTML = '<span class="muted">Nenhuma ficha com desafios encontrada. Confira se o texto tem as linhas "Acertados" e "Com erro".</span>'; return; }
+  let h = '<table><tr><th>#</th><th>Aluno</th><th>Situação</th><th>Desafios</th><th>Missões</th><th>Parte automática (de 8)</th><th>Reflexão (0 a 2)</th><th>Bônus</th><th>Nota final</th></tr>';
+  turma.forEach((x,i) => { const n = nota(x); const inc = n.total>=5 && n.total<7;
+    h += `<tr class="${inc?'incerta':''}"><td>${i+1}</td><td><input type="text" data-nome="${i}" value="${esc(x.nome)}" size="14"></td><td class="muted">${esc(x.sit)}${x.a+x.e<7?' · <b>incompleta</b>':''}</td>
+      <td>${x.a} de ${x.a+x.e}</td><td>${x.mo?`${x.mc} de ${x.mo}`:'nenhuma'}</td><td>${f2(n.auto)}</td>
+      <td><input type="number" min="0" max="2" step="0.25" value="${x.r}" data-r="${i}"></td><td>${f2(n.nb)}</td><td class="nota" id="nf${i}">${f2(n.total)}</td></tr>`; });
+  h += '</table>';
+  $('#tabTurma').innerHTML = h;
+  document.querySelectorAll('input[data-r]').forEach(el => el.addEventListener('input', () => {
+    const i = +el.dataset.r; let r = parseFloat(el.value); if (isNaN(r)) r = 0; turma[i].r = Math.max(0, Math.min(2, r));
+    const n = nota(turma[i]); $('#nf'+i).textContent = f2(n.total); el.closest('tr').className = (n.total>=5&&n.total<7)?'incerta':''; }));
+  document.querySelectorAll('input[data-nome]').forEach(el => el.addEventListener('input', () => { turma[+el.dataset.nome].nome = el.value; }));
+}
+function baixarCSV(){
+  if (!turma.length) return;
+  const q = s => '"' + String(s).replace(/"/g,'""') + '"';
+  const linhas = [['aluno','situacao','desafios_acertos','desafios_apareceram','missoes_cumpridas','missoes_apareceram','parte_automatica_8','reflexao_2','bonus','nota_final_10'].join(';')];
+  turma.forEach(x => { const n = nota(x); linhas.push([q(x.nome), q(x.sit), x.a, x.a+x.e, x.mc, x.mo, f2(n.auto), f2(x.r), f2(n.nb), f2(n.total)].join(';')); });
+  const blob = new Blob(['\ufeff' + linhas.join('\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'notas-a-maquina.csv'; a.click();
+}
+
+// ---------- manual ----------
+function montarManual(){
+  $('#tDes tbody').innerHTML = DES.map(([n,c],i)=>`<tr><td>${n}${BONUS.has(n)?' <span class="muted">(bônus)</span>':''}</td><td>${c}</td><td>
+    <select data-i="${i}"><option value="">não apareceu</option><option value="a">acertou</option><option value="e">errou</option></select></td></tr>`).join('');
+  $('#tMis tbody').innerHTML = MIS.map(([n],i)=>`<tr><td>${n}</td><td>
+    <select data-m="${i}"><option value="">não apareceu</option><option value="c">cumpriu</option><option value="n">apareceu e não cumpriu</option></select></td></tr>`).join('');
+  document.querySelectorAll('#sManual select,#refl').forEach(el=>el.addEventListener('input',calcManual));
+}
+function calcManual(){
+  let a=0,e=0,bon=0,mo=0,mc=0;
+  DES.forEach(([n],i)=>{ const v=document.querySelector(`select[data-i="${i}"]`).value;
+    if(BONUS.has(n)){ if(v==='a') bon++; } else { if(v==='a') a++; if(v==='e') e++; } });
+  MIS.forEach((m,i)=>{ const v=document.querySelector(`select[data-m="${i}"]`).value; if(v){mo++; if(v==='c') mc++;} });
+  if(a+e===0){ $('#saida').innerHTML='<span class="muted">Marque os desafios acima.</span>'; return; }
+  let r=parseFloat($('#refl').value); if(isNaN(r)) r=0; r=Math.max(0,Math.min(2,r));
+  const n = nota({a,e,mo,mc,bon,r});
+  let h=`<p class="nota" style="font-size:2rem;margin:.2em 0">${f2(n.total)} / 10</p>
+  <table><tr><th>Parte</th><th>Conta</th><th>Pontos</th></tr>
+  <tr><td>Desafios</td><td>${a} acertos em ${a+e} desafios × 7</td><td>${f2(n.nd)}</td></tr>
+  <tr><td>Missões</td><td>${mo?`${mc} cumpridas de ${mo} × 1`:'nenhuma apareceu: vale a taxa dos desafios'}</td><td>${f2(n.nm)}</td></tr>
+  <tr><td>Reflexão</td><td>professor</td><td>${f2(r)}</td></tr>
+  <tr><td>Bônus</td><td>${bon} × 0,25</td><td>${f2(n.nb)}</td></tr></table>`;
+  if(a+e<7) h+=`<div class="aviso">Só ${a+e} desafios principais marcados. Uma partida completa tem 7 ou 8.</div>`;
+  if(n.total>=5 && n.total<7) h+=`<div class="aviso">Nota na faixa de incerteza (5 a 7): com poucos desafios, o acaso pode mover a nota em cerca de 1 ponto. Use a reflexão para decidir.</div>`;
+  $('#saida').innerHTML=h;
+}
+
+$('#ler').onclick = lerTurma; $('#csv').onclick = baixarCSV;
+$('#limpar').onclick = () => { $('#fichas').value=''; turma=[]; $('#tabTurma').innerHTML='<span class="muted">Nenhuma ficha lida ainda.</span>'; };
+$('#aTurma').onclick = () => { $('#sTurma').hidden=false; $('#sManual').hidden=true; $('#aTurma').className='ativa'; $('#aManual').className=''; };
+$('#aManual').onclick = () => { $('#sTurma').hidden=true; $('#sManual').hidden=false; $('#aManual').className='ativa'; $('#aTurma').className=''; };
+montarManual();
+</script>
+</body>
+</html>

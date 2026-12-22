@@ -141,6 +141,9 @@ button.imprimir{background:#2f7d4f}
   #impressao .comp{list-style:none;padding:0;columns:2}
   #impressao .trilha-imp{font-size:10pt;line-height:1.4}
   #impressao .ass{margin-top:24px}
+  #impressao table.aval th{width:auto}
+  #impressao table.aval td:last-child,#impressao table.aval th:last-child{text-align:right;white-space:nowrap}
+  #impressao .obs{font-size:10pt;color:#333}
 }
 
 .pagina blockquote, blockquote{margin:.7em .2em;padding:.6em .9em;border-left:3px solid #8a5a2b;background:#efe3c8;font-style:italic}
