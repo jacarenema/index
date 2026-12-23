@@ -3,6 +3,7 @@
   ================================
   Para incluir um trabalho novo, copie um bloco { ... } e preencha os campos.
 
+  id:       código único da obra (minúsculas, números e hífens), usado no contador de acessos. Não mude depois.
   tipo:     "periodico"   artigo em revista
             "anais"       trabalho em anais de evento
             "capitulo"    capítulo de livro
@@ -20,6 +21,7 @@
 */
 window.PUBLICACOES = [
   {
+    id: "a-ultima-casa-acesa",
     tipo: "material",
     ano: 2026,
     autores: ["Bolzan, M. S."],
@@ -34,6 +36,7 @@ window.PUBLICACOES = [
     resumo: "Faz quarenta e três anos que o mundo se apagou, e quase ninguém sabe ler. Quem joga aprendeu as letras em segredo e foge com um pedaço de livro, enquanto alguém de capa cinza segue os seus passos. Para devolver a luz às vilas, precisa reunir cinco cadernos e resolver problemas de energia, indução eletromagnética, transmissão elétrica, refrigeração e equilíbrio químico. São 332 seções, 20 desafios, 6 missões, combates com dados e 6 finais. A ficha se preenche sozinha."
   },
   {
+    id: "a-maquina",
     tipo: "material",
     ano: 2026,
     autores: ["Paganini, É. R.", "Bolzan, M. S."],
@@ -52,6 +55,7 @@ window.PUBLICACOES = [
     resumo: "Um cientista de 2189 cai em Nova York, em 1890, no meio da Guerra das Correntes entre Edison e Westinghouse. Para voltar para casa, o estudante precisa consertar cinco componentes da máquina do tempo resolvendo problemas de Lei de Ohm, resistividade, associação de resistores, potência, energia e segurança elétrica. São 183 seções, 14 desafios, 3 missões de investigação individuais e 4 finais. A versão online preenche a ficha do jogador automaticamente e permite imprimi-la no fim."
   },
   {
+    id: "ensinando-fisica-gamificacao-2016",
     tipo: "anais",
     ano: 2016,
     autores: ["Paganini, É. R.", "Bolzan, M. S."],
@@ -63,6 +67,7 @@ window.PUBLICACOES = [
     temas: ["Ensino de Física", "Gamificação"]
   },
   {
+    id: "susceptibilidade-juncoes-2016",
     tipo: "anais",
     ano: 2016,
     autores: ["Bolzan, M. S."],
@@ -74,6 +79,7 @@ window.PUBLICACOES = [
     temas: ["Supercondutividade", "Junções intergranulares"]
   },
   {
+    id: "smbacuo-fault-current-limiter-2015",
     tipo: "periodico",
     ano: 2015,
     autores: ["Passos, C. A. C.", "Bolzan, M. S.", "Orlando, M. T. D.", "Capucho, I. M.", "Abilio, V. T.", "Machado, L. C.", "Passamai Jr., J. L."],
@@ -85,6 +91,7 @@ window.PUBLICACOES = [
     temas: ["Supercondutividade", "Limitador de corrente"]
   },
   {
+    id: "critical-current-model-2015",
     tipo: "periodico",
     ano: 2015,
     autores: ["Bolzan, M. S.", "Orlando, M. T. D.", "Passos, C. A. C."],
@@ -96,6 +103,7 @@ window.PUBLICACOES = [
     temas: ["Supercondutividade", "Corrente crítica", "Modelagem"]
   },
   {
+    id: "oxygen-doping-hgre-2014",
     tipo: "periodico",
     ano: 2014,
     autores: ["Passos, C. A. C.", "Rocha, J. R.", "Bolzan, M. S."],
@@ -107,6 +115,7 @@ window.PUBLICACOES = [
     temas: ["Supercondutividade", "Propriedades de transporte"]
   },
   {
+    id: "transport-critical-current-2012",
     tipo: "capitulo",
     ano: 2012,
     autores: ["Passos, C. A. C.", "Bolzan, M. S.", "Orlando, M. T. D.", "Belich Jr., H.", "Passamai Jr., J. L.", "et al."],
@@ -118,6 +127,7 @@ window.PUBLICACOES = [
     temas: ["Supercondutividade", "Corrente crítica"]
   },
   {
+    id: "modelagem-corrente-critica-2010",
     tipo: "academico",
     ano: 2010,
     autores: ["Bolzan, M. S."],
@@ -131,6 +141,7 @@ window.PUBLICACOES = [
 
   /* Exemplo de manuscrito não publicado (apague as barras e asteriscos para usar):
   ,{
+    id: "titulo-do-manuscrito-2026",
     tipo: "manuscrito",
     ano: 2026,
     autores: ["Bolzan, M. S."],
