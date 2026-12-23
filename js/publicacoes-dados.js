@@ -22,6 +22,20 @@ window.PUBLICACOES = [
   {
     tipo: "material",
     ano: 2026,
+    autores: ["Bolzan, M. S."],
+    titulo: "A Última Casa Acesa. Um livro-jogo sobre o que o mundo esqueceu",
+    veiculo: "Livro-jogo de Física e Química para o Ensino Médio (versão online)",
+    editora: "Grupo Jacarenema/Ifes",
+    doi: "",
+    capa: "a-ultima-casa-acesa/figs/capa.jpg",
+    link: "a-ultima-casa-acesa/",
+    rotuloLink: "Jogar online",
+    temas: ["Ensino de Física", "Ensino de Química", "Gamificação", "Livro-jogo"],
+    resumo: "Faz quarenta e três anos que o mundo se apagou, e quase ninguém sabe ler. Quem joga aprendeu as letras em segredo e foge com um pedaço de livro, enquanto alguém de capa cinza segue os seus passos. Para devolver a luz às vilas, precisa reunir cinco cadernos e resolver problemas de energia, indução eletromagnética, transmissão elétrica, refrigeração e equilíbrio químico. São 332 seções, 20 desafios, 6 missões, combates com dados e 6 finais. A ficha se preenche sozinha."
+  },
+  {
+    tipo: "material",
+    ano: 2026,
     autores: ["Paganini, É. R.", "Bolzan, M. S."],
     titulo: "A Máquina: Correntes do Tempo. Um livro-jogo de eletricidade",
     veiculo: "Livro-jogo para o Ensino Médio (versões web, impressa e e-book)",
