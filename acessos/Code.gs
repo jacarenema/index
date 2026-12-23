@@ -1,10 +1,14 @@
 /**
  * Contador de acessos das publicações – Grupo JACARENEMA
- * Script ligado a uma planilha Google (Extensões > Apps Script).
+ * Os números ficam numa planilha Google (ver LEIAME.md).
  *
  * Guarda só a soma por dia: data, publicação, tipo de ação e quantidade.
  * Nenhum dado de quem acessou (IP, nome, e-mail) é registrado.
  */
+
+// Código da planilha (trecho do endereço entre /d/ e /edit).
+// Pode ficar vazio se o script foi criado pelo menu Extensões da própria planilha.
+var PLANILHA_ID = '';
 
 var TZ = 'America/Sao_Paulo';
 var ABA = 'Acessos';
@@ -12,9 +16,13 @@ var CABECALHO = ['data', 'publicacao', 'acao', 'quantidade'];
 var ACOES = ['acesso', 'download', 'citacao'];
 var MAX_LINHAS_POR_DIA = 300; // proteção contra envio de códigos inventados
 
+function planilha_() {
+  return PLANILHA_ID ? SpreadsheetApp.openById(PLANILHA_ID) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 /* Rode uma vez pelo editor (botão Executar). */
 function configurar() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = planilha_();
   var aba = ss.getSheetByName(ABA) || ss.insertSheet(ABA);
   if (aba.getLastRow() === 0) {
     aba.getRange('A:C').setNumberFormat('@');
@@ -62,7 +70,7 @@ function data_(v) {
 }
 
 function aba_() {
-  var aba = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ABA);
+  var aba = planilha_().getSheetByName(ABA);
   if (!aba) throw new Error('Rode a função configurar() primeiro.');
   return aba;
 }
