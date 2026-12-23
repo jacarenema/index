@@ -503,3 +503,36 @@ img.pessoa__foto { width: 128px; height: 128px; padding: 0; border: 3px solid va
   .menu--aberto { display: flex; }
   .menu a { padding: 10px 0; border-bottom: 1px solid var(--borda); }
 }
+
+/* ===== Contador e estatísticas de acesso ===== */
+.pub__dir { display: flex; gap: 14px; }
+.pub__acessos { font-weight: 400; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.est-voltar { color: inherit; text-decoration: none; }
+.est-voltar:hover { text-decoration: underline; }
+.est-estado { color: var(--texto-suave); padding: 20px 0; }
+.est-rolagem { overflow-x: auto; }
+.est-tabela { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.est-tabela th, .est-tabela td { padding: 12px 10px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+.est-tabela thead th { color: var(--texto-suave); font-size: .82rem; font-weight: 600; text-align: right; vertical-align: bottom; }
+.est-tabela th:first-child { text-align: left; padding-left: 0; }
+.est-tabela tbody th { font-weight: 500; width: 65%; }
+.est-tabela td { text-align: right; font-variant-numeric: tabular-nums; }
+.est-zero { color: var(--texto-suave); }
+.est-ano { margin-left: 8px; color: var(--texto-suave); font-weight: 400; font-size: .85rem; }
+.est-barra { display: block; height: 6px; border-radius: 3px; background: var(--verde); }
+.est-tabela .est-barra { margin-top: 8px; }
+.est-h2 { margin-top: 56px; }
+.est-meses { list-style: none; margin: 0; padding: 0; max-width: 640px; }
+.est-meses li { display: grid; grid-template-columns: 76px 1fr 56px; gap: 12px; align-items: center; padding: 6px 0; font-size: .92rem; }
+.est-meses .est-barra { height: 14px; }
+.est-mes { color: var(--texto-suave); }
+.est-valor { text-align: right; font-variant-numeric: tabular-nums; }
+.est-nota { margin-top: 48px; padding-top: 8px; border-top: 1px solid var(--borda); color: var(--texto-suave); font-size: .92rem; }
+.est-nota p { max-width: 72ch; margin: 0; }
+@media (max-width: 760px) {
+  .est-tabela { font-size: .88rem; table-layout: fixed; }
+  .est-tabela th, .est-tabela td { padding: 10px 3px; }
+  .est-tabela thead th { font-size: .68rem; width: 18%; }
+  .est-tabela thead th:first-child { width: 46%; }
+  .est-titulo { overflow-wrap: anywhere; }
+}

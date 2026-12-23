@@ -98,8 +98,27 @@
     const b = el('button', 'pub-acao' + (classe ? ' ' + classe : ''), rotulo);
     b.type = 'button'; b.addEventListener('click', acao); return b;
   }
-  function linkAcao(rotulo, href) {
-    const a = el('a', 'pub-acao', rotulo); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a;
+  function linkAcao(rotulo, href, p, acao) {
+    const a = el('a', 'pub-acao', rotulo); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    contarClique(a, p, acao || 'acesso'); return a;
+  }
+
+  // ---------- Contador de acessos ----------
+  let totais = null; // { id: { acesso, download, citacao } }
+  function pintarContador(e, p) {
+    const t = (totais && totais[p.id]) || {};
+    const parte = (n, um, varios) => n ? `${n.toLocaleString('pt-BR')} ${n === 1 ? um : varios}` : '';
+    e.textContent = [parte(t.acesso, 'acesso', 'acessos'), parte(t.download, 'download', 'downloads')].filter(Boolean).join(' · ');
+  }
+  function contar(p, acao) {
+    if (!Acessos.registrar(p.id, acao) || !totais) return;
+    const t = totais[p.id] || (totais[p.id] = {});
+    t[acao] = (t[acao] || 0) + 1;
+    document.querySelectorAll('.pub__acessos').forEach((e) => { if (e.dataset.id === p.id) pintarContador(e, p); });
+  }
+  function contarClique(a, p, acao) {
+    a.addEventListener('click', () => contar(p, acao));
+    a.addEventListener('auxclick', (ev) => { if (ev.button === 1) contar(p, acao); }); // botão do meio
   }
 
   function cartao(p) {
@@ -108,16 +127,21 @@
       const fig = document.createElement('a'); fig.className = 'pub__capa'; fig.href = p.link || p.capa;
       fig.target = '_blank'; fig.rel = 'noopener';
       const im = document.createElement('img'); im.src = p.capa; im.alt = 'Capa: ' + textoPuro(p.titulo); im.loading = 'lazy';
+      contarClique(fig, p, 'acesso');
       fig.appendChild(im); art.appendChild(fig); art.classList.add('pub--com-capa');
     }
     const cab = el('div', 'pub__cab');
     cab.appendChild(el('span', 'pub__tipo', (TIPOS[p.tipo] || TIPOS.academico).rotulo));
-    cab.appendChild(el('span', 'pub__ano', String(p.ano)));
+    const dir = el('span', 'pub__dir');
+    const ac = el('span', 'pub__acessos'); ac.dataset.id = p.id || ''; pintarContador(ac, p);
+    dir.appendChild(ac);
+    dir.appendChild(el('span', 'pub__ano', String(p.ano)));
+    cab.appendChild(dir);
     art.appendChild(cab);
 
     const h = el('h3', 'pub__titulo');
     const destino = p.doi ? 'https://doi.org/' + p.doi : (p.link || p.pdf || '');
-    if (destino) { const a = document.createElement('a'); a.href = destino; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = p.titulo; h.appendChild(a); }
+    if (destino) { const a = document.createElement('a'); a.href = destino; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = p.titulo; contarClique(a, p, !p.doi && !p.link ? 'download' : 'acesso'); h.appendChild(a); }
     else h.innerHTML = p.titulo;
     art.appendChild(h);
 
@@ -150,12 +174,12 @@
     }
 
     const acoes = el('div', 'pub__acoes');
-    if (p.doi) acoes.appendChild(linkAcao('DOI', 'https://doi.org/' + p.doi));
-    if (p.pdf) acoes.appendChild(linkAcao('PDF', p.pdf));
-    if (p.link) acoes.appendChild(linkAcao(p.rotuloLink || 'Acessar', p.link));
-    (p.arquivos || []).forEach(([rotulo, href]) => acoes.appendChild(linkAcao(rotulo, href)));
-    acoes.appendChild(botao('Citar (ABNT)', () => copiar(abnt(p), 'Citação ABNT copiada')));
-    acoes.appendChild(botao('BibTeX', () => copiar(bibtex(p), 'BibTeX copiado')));
+    if (p.doi) acoes.appendChild(linkAcao('DOI', 'https://doi.org/' + p.doi, p));
+    if (p.pdf) acoes.appendChild(linkAcao('PDF', p.pdf, p, 'download'));
+    if (p.link) acoes.appendChild(linkAcao(p.rotuloLink || 'Acessar', p.link, p));
+    (p.arquivos || []).forEach(([rotulo, href]) => acoes.appendChild(linkAcao(rotulo, href, p, /\.html?$/i.test(href) ? 'acesso' : 'download')));
+    acoes.appendChild(botao('Citar (ABNT)', () => { copiar(abnt(p), 'Citação ABNT copiada'); contar(p, 'citacao'); }));
+    acoes.appendChild(botao('BibTeX', () => { copiar(bibtex(p), 'BibTeX copiado'); contar(p, 'citacao'); }));
     let resumo;
     if (p.resumo) {
       resumo = el('p', 'pub__resumo', p.resumo); resumo.hidden = true;
@@ -248,4 +272,14 @@
   botoesFiltro();
   desenhar();
   $('pub-busca').addEventListener('input', desenhar);
+
+  if (Acessos.ativo) {
+    $('pub-estatisticas').hidden = false;
+    // Se a planilha não responder, a página segue normal, só sem os números.
+    Acessos.carregar().then((j) => {
+      totais = j.itens;
+      const porId = Object.fromEntries(dados.map((p) => [p.id, p]));
+      document.querySelectorAll('.pub__acessos').forEach((e) => { if (porId[e.dataset.id]) pintarContador(e, porId[e.dataset.id]); });
+    }).catch(() => {});
+  }
 })();

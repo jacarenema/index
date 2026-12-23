@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estatísticas de acesso · JACARENEMA · Ifes Vila Velha</title>
+  <meta name="description" content="Acessos, downloads e citações copiadas das publicações do Grupo de Pesquisa JACARENEMA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo__linha">
+      <a href="index.html" class="marca">
+        <img class="marca__simbolo" src="img/jacarenema-simbolo.png" alt="" width="40" height="43">
+        <span>
+          <strong>JACARENEMA</strong>
+          <small>Grupo de Pesquisa · Ifes Vila Velha</small>
+        </span>
+      </a>
+      <button class="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+      <nav id="menu" class="menu">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#laboratorios">Laboratórios</a>
+        <a href="index.html#linha-principal">Pesquisa</a>
+        <a href="index.html#projetos">Projetos</a>
+        <a href="publicacoes.html" aria-current="page">Publicações</a>
+        <a href="index.html#equipe">Equipe</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pub-topo">
+      <div class="container">
+        <p class="rotulo"><a class="est-voltar" href="publicacoes.html">← Publicações</a></p>
+        <h1>Estatísticas de acesso</h1>
+        <p class="pub-topo__texto" id="est-desde">Quanto cada publicação do grupo é procurada neste site.</p>
+        <ul class="pub-numeros" id="est-numeros" aria-label="Totais"></ul>
+      </div>
+    </section>
+
+    <section class="secao pub-lista-secao">
+      <div class="container">
+        <p class="est-estado" id="est-estado" role="status">Carregando os números…</p>
+        <div id="est-conteudo" hidden>
+          <h2>Por publicação</h2>
+          <div class="est-rolagem">
+            <table class="est-tabela">
+              <thead><tr><th scope="col">Publicação</th><th scope="col">Acessos</th><th scope="col">Downloads</th><th scope="col">Citações copiadas</th></tr></thead>
+              <tbody id="est-linhas"></tbody>
+            </table>
+          </div>
+
+          <h2 class="est-h2">Por mês</h2>
+          <p class="pub-materiais__texto">Acessos e downloads somados, nos últimos 12 meses.</p>
+          <ol class="est-meses" id="est-meses"></ol>
+        </div>
+
+        <div class="est-nota">
+          <h3>Como contamos</h3>
+          <p>
+            <strong>Acessos</strong> são cliques no título, na capa, no DOI ou no link da obra. <strong>Downloads</strong> são cliques nos arquivos.
+            <strong>Citações copiadas</strong> são usos dos botões ABNT e BibTeX, e não citações em outros trabalhos.
+            Cada navegador conta uma vez por dia em cada item. Não usamos cookies nem registramos quem acessou.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p class="rodape__lema">Conhecer. Modelar. Compreender. Transformar.</p>
+      <p><strong>JACARENEMA</strong> – Grupo de Pesquisa em Sistemas Complexos, Modelagem e Inteligência Aplicada</p>
+      <p><a class="rodape__link" href="index.html">Página inicial</a> · <a class="rodape__link" href="horarios/">Horários do Campus Vila Velha</a></p>
+      <p>© <span id="ano"></span> Instituto Federal do Espírito Santo · Campus Vila Velha</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/publicacoes-dados.js"></script>
+  <script src="js/acessos-config.js"></script>
+  <script src="js/acessos.js"></script>
+  <script src="js/estatisticas.js"></script>
+</body>
+</html>
