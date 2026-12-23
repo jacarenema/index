@@ -6,12 +6,16 @@ Os números ficam numa planilha Google, na aba **Acessos**: uma linha por dia, p
 ## Ativar (uma vez)
 
 1. Crie uma planilha em <https://sheets.new> com o nome "Acessos – Publicações JACARENEMA".
-2. Abra **Extensões > Apps Script**, apague o que houver e cole o conteúdo de `Code.gs`. Salve.
+2. Crie um projeto em <https://script.new>, apague o que houver e cole o conteúdo de `Code.gs`.
+   Em `PLANILHA_ID`, ponha o trecho do endereço da planilha entre `/d/` e `/edit`. Salve.
 3. Escolha a função `configurar`, clique em **Executar** e autorize.
 4. Clique em **Implantar > Nova implantação**, tipo **App da Web**:
    - Executar como: **Eu**
    - Quem pode acessar: **Qualquer pessoa**
 5. Copie o endereço que termina em `/exec` e cole em `ACESSOS_API`, no arquivo `js/acessos-config.js`.
+
+Se mudar o `Code.gs`, use **Implantar > Gerenciar implantações > Editar > Nova versão**, para manter o
+mesmo endereço.
 
 Enquanto `ACESSOS_API` estiver vazio, o site não mostra contador nem estatísticas.
 
