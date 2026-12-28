@@ -31,7 +31,7 @@ window.PUBLICACOES = [
     doi: "",
     capa: "a-ultima-casa-acesa/capa.jpg",
     link: "a-ultima-casa-acesa/",
-    rotuloLink: "Sobre o livro",
+    rotuloLink: "Adquirir livro",
     arquivos: [["Ficha de jogo", "a-ultima-casa-acesa/ficha/index.html"]],
     temas: ["Ensino de Física", "Ensino de Química", "Gamificação", "Livro-jogo"],
     resumo: "Faz quarenta e três anos que o mundo se apagou, e quase ninguém sabe ler. Quem joga aprendeu as letras em segredo e foge com um pedaço de livro, enquanto alguém de capa cinza segue os seus passos. Para devolver a luz às vilas, precisa reunir cinco cadernos e resolver problemas de energia, indução eletromagnética, transmissão elétrica, refrigeração e equilíbrio químico. São 408 seções, 20 desafios, 6 missões, combates com dados e 6 finais."
@@ -47,7 +47,7 @@ window.PUBLICACOES = [
     doi: "",
     capa: "the-last-lit-house/capa.jpg",
     link: "the-last-lit-house/",
-    rotuloLink: "About the book",
+    rotuloLink: "Get the book",
     arquivos: [["Game sheet", "the-last-lit-house/sheet/index.html"]],
     temas: ["Ensino de Física", "Ensino de Química", "Gamificação", "Livro-jogo", "Inglês"],
     resumo: "Forty-three years ago, the world went dark, and almost no one can read. You learned to read in secret, and now you’re on the run with a piece of a book. To bring back the light, you must gather five notebooks and solve problems on energy, electromagnetic induction, power transmission, refrigeration, and chemical equilibrium. 408 sections, 20 challenges, and 6 endings."
