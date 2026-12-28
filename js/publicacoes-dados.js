@@ -48,7 +48,7 @@ window.PUBLICACOES = [
     capa: "the-last-lit-house/capa.jpg",
     link: "the-last-lit-house/",
     rotuloLink: "Get the book",
-    arquivos: [["Game sheet", "the-last-lit-house/sheet/index.html"]],
+    arquivos: [["Play the beginning", "the-last-lit-house/play/index.html"], ["Game sheet", "the-last-lit-house/sheet/index.html"]],
     temas: ["Ensino de Física", "Ensino de Química", "Gamificação", "Livro-jogo", "Inglês"],
     resumo: "Forty-three years ago, the world went dark, and almost no one can read. You learned to read in secret, and now you’re on the run with a piece of a book. To bring back the light, you must gather five notebooks and solve problems on energy, electromagnetic induction, power transmission, refrigeration, and chemical equilibrium. 408 sections, 20 challenges, and 6 endings."
   },
