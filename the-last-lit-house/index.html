@@ -23,6 +23,7 @@ h1{font-size:2.1rem;line-height:1.15;font-weight:normal;margin:0}
 a#compra{background:#e9a13b;color:#1b1522;text-decoration:none}
 span#compra{border:1px solid #e9b872;color:#e9b872}
 .voltar{color:#e9b872}
+.jogar{display:inline-block;padding:.55em 1.2em;border-radius:6px;border:1px solid #fbf6ea;color:#fbf6ea;text-decoration:none;font-weight:bold}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:640px){main{grid-template-columns:1fr;gap:24px}img{max-width:240px;display:block;margin:auto}}
 </style>
@@ -37,14 +38,14 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <p>Forty-three years ago, the world went dark, and almost no one can read. You learned to read in secret, and now you’re on the run with a piece of a book, while someone in a gray cloak follows your footsteps. To bring back the light, you must gather five notebooks and solve problems in physics and chemistry.</p>
 <p class="dados">408 sections, 20 challenges, and 6 endings. For teens and for anyone who loves gamebooks.</p>
 <p><span id="compra">Coming soon to Amazon</span></p>
+<p><a class="jogar" href="play/">Play the beginning for free</a></p>
 <p><a class="voltar" href="sheet/">Open the game sheet</a></p>
 <p><a class="voltar" href="../a-ultima-casa-acesa/" lang="pt-BR" hreflang="pt-BR">Edição em português</a></p>
 <p><a class="voltar" href="../publicacoes.html#materiais">Grupo Jacarenema</a></p>
 </div>
 </main>
+<script src="amazon.js"></script>
 <script>
-// Quando o livro estiver à venda, cole aqui o endereço dele na Amazon. O aviso "Em breve" vira o botão de compra.
-const AMAZON = "";
 if (AMAZON) {
   const a = document.createElement("a");
   a.id = "compra"; a.href = AMAZON; a.textContent = "Buy on Amazon";
