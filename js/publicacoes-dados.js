@@ -33,7 +33,7 @@ window.PUBLICACOES = [
     link: "a-ultima-casa-acesa/",
     rotuloLink: "Sobre o livro",
     temas: ["Ensino de Física", "Ensino de Química", "Gamificação", "Livro-jogo"],
-    resumo: "Faz quarenta e três anos que o mundo se apagou, e quase ninguém sabe ler. Quem joga aprendeu as letras em segredo e foge com um pedaço de livro, enquanto alguém de capa cinza segue os seus passos. Para devolver a luz às vilas, precisa reunir cinco cadernos e resolver problemas de energia, indução eletromagnética, transmissão elétrica, refrigeração e equilíbrio químico. São 332 seções, 20 desafios, 6 missões, combates com dados e 6 finais."
+    resumo: "Faz quarenta e três anos que o mundo se apagou, e quase ninguém sabe ler. Quem joga aprendeu as letras em segredo e foge com um pedaço de livro, enquanto alguém de capa cinza segue os seus passos. Para devolver a luz às vilas, precisa reunir cinco cadernos e resolver problemas de energia, indução eletromagnética, transmissão elétrica, refrigeração e equilíbrio químico. São 408 seções, 20 desafios, 6 missões, combates com dados e 6 finais."
   },
   {
     id: "a-maquina",
