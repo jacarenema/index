@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Jogue o começo de A Última Casa Acesa</title>
+<meta name="description" content="Prévia gratuita do livro-jogo de Física e Química A Última Casa Acesa. Escolha caminhos, role os dados e resolva o primeiro desafio, direto no navegador."/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta property="og:title" content="Jogue o começo de A Última Casa Acesa"/>
+<meta property="og:description" content="Faz 43 anos que o mundo se apagou. Escolha o caminho, role os dados e fuja com o último pedaço de livro."/>
+<meta property="og:image" content="https://jacarenema.github.io/index/a-ultima-casa-acesa/capa.jpg"/>
+<meta property="og:url" content="https://jacarenema.github.io/index/a-ultima-casa-acesa/jogar/"/>
+<link rel="icon" href="../capa.jpg"/>
+<style>@font-face{font-family:'Crimson Pro';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/q5uUsoa5M_tv7IihmnkabC5XiXCAlXGks1WZzm18OA.ttf)}@font-face{font-family:'Crimson Pro';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/q5uUsoa5M_tv7IihmnkabC5XiXCAlXGks1WZKWp8OA.ttf)}@font-face{font-family:'Crimson Pro';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/q5uSsoa5M_tv7IihmnkabAReu49Y_Bo-HVKMBi6Ue5s7.ttf)}@font-face{font-family:'IM Fell English';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Ktk1ALSLW8zDe0rthJysWrnLsAz3Fw.ttf)}@font-face{font-family:'IM Fell English SC';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/a8IENpD3CDX-4zrWfr1VY879qFF05pZLOw.ttf)}
+:root{color-scheme:light;--papel:#fbf6ea;--tinta:#2e2014;--cor:#8a4b1c;--fundo:#2a1d12}
+body.cap1{--fundo:#1b1522}body.cap2{--fundo:#3b211b}body.cap3{--fundo:#12293a}body.cap4{--fundo:#8a3d1c}body.cap5{--fundo:#4a494c}body.cap6{--fundo:#0d1730}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:19px/1.5 'Crimson Pro',Georgia,serif;transition:background 1s;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #2b6c8f;outline-offset:2px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;max-width:1160px;margin:auto;padding:8px 16px;color:#fbf0d9}
+header b{font:400 25px 'IM Fell English SC',serif}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{background:none;border:1px solid #fbf0d966;border-radius:6px;padding:4px 12px;font-size:16px}
+nav button:disabled{opacity:.4}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;max-width:1160px;margin:0 auto 40px;padding:0 16px;align-items:start}
+#pagina,#ficha{background:var(--papel);border-radius:8px;padding:26px 40px 34px}
+#ficha{padding:18px 20px;font-size:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.cab{text-align:center;font:16px 'IM Fell English SC',serif;color:var(--cor)}
+.num{display:flex;align-items:center;justify-content:center;gap:16px;font:46px/1.2 'IM Fell English',serif;color:var(--cor);margin:2px 0 12px}
+.num::before,.num::after{content:'';flex:0 0 70px;border-top:1px solid #b8936a}
+p{margin:0 0 1em}
+.abre{width:calc(100% + 80px);margin:-26px -40px 18px;display:block;border-radius:8px 8px 0 0;aspect-ratio:740/470;object-fit:cover;object-position:50% 78%}
+.escolha{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin:9px 0;padding:10px 14px;background:#f1e4c8;border:0;border-left:5px solid #b8692e;border-radius:6px;text-align:left;font-style:italic}
+.escolha:hover:not(:disabled){background:#ead6ad}
+.escolha:disabled{opacity:.5;cursor:default}
+.en{font:22px 'IM Fell English',serif;color:var(--cor)}
+.badge{display:inline-block;font-weight:700;font-size:15px;padding:0 8px;border-radius:9px;color:#fff;white-space:nowrap}
+.pos{background:#2f7d4f}.neg{background:#a8362a}
+.cond{display:inline-block;font-style:normal;font-weight:700;font-size:14px;background:#6a4c93;color:#fff;border-radius:8px;padding:0 8px}
+.caixa,.desafio,.acerto{border-radius:8px;padding:10px 14px;border:1.5px solid}
+.desafio{background:#fff3cf;border-color:#e0a100}.acerto,.comp{background:#e5f3e7;border-color:#2f7d4f}
+.missao,.chave{background:#eee4f6;border-color:#6a4c93}.fimdia{background:#efe6d3;border-color:#8a6a46;border-style:dashed}
+.loja{background:#e4eef0;border-color:#2b6c8f}.luta{background:#f7ddd6;border-color:#a8362a}.queda{background:#e6e1e8;border-color:#55405e}.sorte{background:#f6ead8;border-color:#b8692e}
+.fim{background:#2e2014;color:#fbf6ea}
+.linha{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.linha input{flex:1 1 150px;min-height:44px;padding:4px 12px;border:1.5px solid #b8936a;border-radius:6px;background:#fff}
+.acao{background:#8a4b1c;color:#fff;border:0;border-radius:6px;padding:6px 16px;font-weight:700}
+.acao:disabled{opacity:.45;cursor:default}
+.dados{display:flex;gap:8px}.dados i{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--tinta);border-radius:10px;background:#fff;font:normal 30px 'IM Fell English',serif}
+blockquote{margin:.7em 0;padding:.6em .9em;border-left:4px solid #8a5a2b;background:#efe3c8;font-style:italic}
+blockquote input{width:8em;max-width:100%;border:0;border-bottom:2px solid #8a5a2b;background:#fffaf0;padding:0 6px;font-style:normal;font-size:18px}
+figure{margin:14px 0;text-align:center}figure img{max-width:100%;border-radius:8px}figcaption{font-size:16px;font-style:italic;color:#6b4a2b}
+#ficha h2{font:24px 'IM Fell English SC',serif;color:var(--cor);text-align:center;margin:0}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.grade div,.tres div{border:1.5px solid #b8936a;border-radius:6px;padding:4px 8px;background:#fffdf7;line-height:1.25}
+.grade b,.tres b{display:block;font:26px 'IM Fell English',serif}
+.bv{height:10px;border-radius:5px;background:#e3d6b9;overflow:hidden}.bv i{display:block;height:100%;background:#a8362a;transition:width .4s}
+#ficha ul{list-style:none;padding:0;margin:4px 0 10px}#ficha li.nao{color:#8a7a64}#ficha li.sim{font-weight:700;color:#2f7d4f}
+.chaves span{display:inline-block;background:#eee4f6;border-radius:9px;padding:0 9px;margin:2px 4px 2px 0}
+.trilha{font-size:14px;color:#6b4a2b;max-height:90px;overflow:auto}
+#barra{display:none}
+.modal{position:fixed;inset:0;background:#0a0602cc;display:grid;place-items:center;padding:14px;z-index:9;overflow:auto}
+.cartao{background:var(--papel);border-radius:10px;padding:24px 28px;max-width:470px;width:100%;max-height:94vh;overflow:auto}
+.cartao.texto{max-width:680px}.cartao h2,.cartao h3{font-family:'IM Fell English SC',serif;font-weight:400;color:var(--cor);margin:.6em 0 .3em}
+.cartao img{display:block;width:58%;max-width:230px;margin:0 auto 12px;border-radius:6px}
+.cartao label input{display:block;width:100%;min-height:44px;padding:4px 12px;border:1.5px solid #b8936a;border-radius:6px;background:#fff}
+.modal.cheia{background:#141826}.cartao.prologo{background:#141826;color:#f3e8d0;max-width:600px;max-height:none;margin:auto}.prologo h2{color:#ffd98a;font-size:34px;text-align:center;margin:0 0 .7em}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;text-align:center}
+.cheio{display:block;width:100%;margin:8px 0;padding:8px;border:0;border-radius:6px;background:#8a4b1c;color:#fff;font-weight:700}
+.cheio:disabled{opacity:.4}.cheio.claro{background:#e9d6b2;color:var(--tinta)}
+.mini{font-size:15px;color:#6b4a2b}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{border:1px solid #b8936a;padding:4px 7px;text-align:left}
+#avisos{position:fixed;right:14px;bottom:14px;display:grid;gap:6px;z-index:12;pointer-events:none}
+#avisos div{background:#2e2014;color:#fff;border-radius:6px;padding:7px 14px;font-size:17px}
+@media(max-width:860px){
+ main{grid-template-columns:minmax(0,1fr);padding:0 8px}
+ #pagina{padding:18px 18px 26px}.abre{width:calc(100% + 36px);margin:-18px -18px 14px}
+ #ficha{position:static;max-height:none}
+ #barra{display:flex;justify-content:space-around;gap:4px;position:sticky;top:0;z-index:5;background:#fbf0d9;padding:5px 8px;font-size:16px;margin-bottom:8px}
+ #barra b{font-weight:700}
+ #avisos{left:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,#barra,main,#mInicio,#mPrologo,#mConfirma,#avisos{display:none!important}.modal{position:static;background:none;padding:0}.cartao{max-height:none}#bFechar,.linha{display:none}body{background:#fff}}
+
+a.cheio{text-align:center;text-decoration:none;min-height:44px;line-height:1.5}
+.compra{background:#e9a13b;color:#1b1522}
+.leva{background:#f1e4c8;border-color:#b8692e;margin:16px 0}.leva p{margin:0 0 .6em}.leva .acao{margin-bottom:.6em}
+#topoCompra{max-width:1160px;margin:0 auto;padding:0 16px 24px}#topoCompra .cheio{max-width:420px;margin:0 auto 10px}
+#topoCompra p{color:#e8dcc4;text-align:center;font-size:16px;margin:0 0 8px}#topoCompra p a{color:#ffd98a}
+</style>
+</head>
+<body>
+<header>
+  <b>A Última Casa Acesa</b>
+  <nav><button id="bVoltar">Desfazer</button><button id="bRegras">Como jogar</button><button id="bNovo">Recomeçar</button></nav>
+</header>
+<div id="barra" aria-label="Resumo da ficha"></div>
+<main>
+  <article id="pagina" aria-live="polite"></article>
+  <aside id="ficha"></aside>
+</main>
+<footer id="topoCompra"><p>Você está na prévia gratuita, com o começo do livro de Márcio de Sousa Bolzan. <a href="../">Sobre o livro</a></p><p>© 2026 Márcio de Sousa Bolzan. Ilustrações geradas com inteligência artificial (Google Gemini), sob direção do autor.</p></footer>
+<div class="modal" id="mInicio" hidden><div class="cartao">
+  <img id="imgCapa" alt="Capa: alguém de capuz ergue um lampião diante de uma casa acesa no alto do vale, com uma figura de capa cinza atrás de uma árvore"/>
+  <p><strong>Prévia gratuita: o começo da aventura.</strong> Você é a última pessoa que Mestra Odila ensinou a ler. Esta noite, vieram queimar os livros.</p>
+  <label for="iNome">Seu nome<input id="iNome" maxlength="30" autocomplete="off"/></label>
+  <div class="tres"><div>Vida<b>12</b></div><div>Sal<b id="dSal">?</b></div><div>Sorte<b id="dSorte">?</b></div></div>
+  <button class="cheio" id="bRolar">Rolar os dados</button>
+  <button class="cheio" id="bComecar" disabled>Começar</button>
+  <p class="mini">O nome e o progresso ficam guardados só neste aparelho.</p>
+</div></div>
+<div class="modal" id="mPrologo" hidden><div class="cartao prologo"><h2>Depois da Queda</h2><div id="prologo"></div><button class="cheio" id="bAbrir">Ir para a seção 1</button></div></div>
+<div class="modal" id="mTexto" hidden><div class="cartao texto"><div id="texto"></div><button class="cheio" id="bFechar">Voltar ao jogo</button></div></div>
+<div class="modal" id="mConfirma" hidden><div class="cartao"><p>Recomeçar apaga a partida atual deste aparelho.</p><button class="cheio" id="bSim">Recomeçar</button><button class="cheio claro" id="bNao">Continuar a partida</button></div></div>
+<div id="avisos" role="status"></div>
+<script>window.LIVRO = {"secoes": {"1": {"n": 1, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Chove há três dias, e a água achou um caminho pelo telhado. Cai uma gota, depois outra, dentro da bacia que a Mestra Odila pôs no chão entre as estantes.<\/p>\n<figure class=\"ilu\"><img data-fig=\"cena_odila\" alt=\"Mestra Odila segura o lampião enquanto você lê\"/><\/figure>\n<p>Ela despeja o último óleo no lampião e tranca a porta com três voltas de chave. Em volta de vocês, trezentos livros esperam no escuro. São os últimos de que alguém tem notícia. Lá fora, quase ninguém sabe ler, e quem sabe não conta.<\/p>\n<p>— Leia — ela diz, e abre um deles na sua frente.<\/p>\n<p>Você tem um segredo queimando na língua. Na semana passada, levou água fervida, sal e mel a uma menina com febre na vila de baixo. Você leu a receita aqui. Ela melhorou. A Mestra não sabe.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Ler a página em voz alta.<\/span><span class=\"en\">12<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Perguntar como era o mundo antes.<\/span><span class=\"en\">37<\/span><\/button>\n<button class=\"escolha\" data-i=\"2\"><span class=\"et\">Contar sobre a menina.<\/span><span class=\"en\">34<\/span><\/button>", "escolhas": [{"c": null, "n": 12}, {"c": null, "n": 37}, {"c": null, "n": 34}], "ef": []}, "12": {"n": 12, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>— \"O que a água perde em altura, ganha em movimento\" — você lê, seguindo a linha com o dedo.<\/p>\n<p>— E o que isso quer dizer?<\/p>\n<p>Você olha para a goteira. A bacia encheu e transborda em silêncio, sem marcar nada. Mas ali ao lado, onde a gota caiu durante anos antes de alguém pôr a bacia, a pedra do chão tem um buraco do tamanho de uma noz.<\/p>\n<p>— Que cair... guarda alguma coisa?<\/p>\n<p>A Mestra Odila sorri de um jeito raro.<\/p>\n<p>— Não esqueça essa pergunta. Ela vale mais do que a resposta que eu daria.<\/p>\n<p class=\"caixa chave\">Anote a palavra-chave <strong>GOTEIRA<\/strong>.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Ouvir. Alguma coisa mudou lá fora.<\/span><span class=\"en\">25<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Fazer mais uma pergunta, apesar do barulho.<\/span><span class=\"en\">44<\/span><\/button>", "escolhas": [{"c": null, "n": 25}, {"c": null, "n": 44}], "ef": [["chave", "GOTEIRA"]]}, "37": {"n": 37, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>— Barulhento — ela responde. — E claro. Minha avó contava que, à noite, as cidades apagavam as estrelas.<\/p>\n<p>Você tenta imaginar uma luz capaz de esconder o céu e não consegue.<\/p>\n<p>— Se eles sabiam fazer isso, por que acabou?<\/p>\n<p>Odila demora. A chuva responde por ela durante um tempo.<\/p>\n<p>— Porque aprendemos a fazer tudo antes de perguntar para quê.<\/p>\n<p class=\"caixa chave\">Anote a palavra-chave <strong>PARA QUÊ<\/strong>.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Ouvir. Alguma coisa mudou lá fora.<\/span><span class=\"en\">25<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Fazer mais uma pergunta, apesar do barulho.<\/span><span class=\"en\">44<\/span><\/button>", "escolhas": [{"c": null, "n": 25}, {"c": null, "n": 44}], "ef": [["chave", "PARA QUÊ"]]}, "34": {"n": 34, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você conta tudo de uma vez, olhando para o chão: a menina, a febre, a mãe que chorava, a receita da página marcada.<\/p>\n<p>A Mestra Odila fecha o livro devagar.<\/p>\n<p>— Ela vai viver?<\/p>\n<p>— Vai.<\/p>\n<p>— Então você fez o que eu devia ter feito mais vezes. — Ela olha para a porta trancada. — Mas agora sabem que alguém aqui sabe.<\/p>\n<p class=\"caixa chave\">Anote a palavra-chave <strong>VERDADE<\/strong>.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Ouvir. Alguma coisa mudou lá fora.<\/span><span class=\"en\">25<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Fazer mais uma pergunta, apesar do barulho.<\/span><span class=\"en\">44<\/span><\/button>", "escolhas": [{"c": null, "n": 25}, {"c": null, "n": 44}], "ef": [["chave", "VERDADE"]]}, "25": {"n": 25, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Os cães da vila latem todos juntos. Depois param, todos juntos.<\/p>\n<p>A Mestra Odila apaga o lampião com dois dedos. No escuro, você sente um cheiro forte de óleo que não vem da lamparina. Vem das mangas dela.<\/p>\n<p>Ela tira do forno apagado um embrulho de pano, ainda morno, e o empurra contra o seu peito.<\/p>\n<p>— Isto é um pedaço de livro. Está incompleto porque eu mesma o cortei. São cinco cadernos, com cinco pessoas. Comece por Bento, no moinho de Vau. Siga o rio.<\/p>\n<p>— Por que a senhora cortou um livro?<\/p>\n<p>Alguém bate à porta. Três batidas calmas, de quem tem a noite inteira.<\/p>\n<p>— Pela janela — ela diz. — Agora.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Obedecer e pular a janela.<\/span><span class=\"en\">63<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Segurar a mão dela e puxar.<\/span><span class=\"en\">38<\/span><\/button>", "escolhas": [{"c": null, "n": 63}, {"c": null, "n": 38}], "ef": []}, "44": {"n": 44, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>— Só mais uma pergunta — você pede. — Por que a senhora só ensinou a mim?<\/p>\n<p>— Porque tive medo de escolher mal outra vez.<\/p>\n<p>Ela não explica o <em>outra vez<\/em>. Os cães da vila latem todos juntos e param todos juntos. O lampião ainda está aceso, e a janela é a única clara do vale. Uma pedra atravessa a vidraça e raspa a sua testa. <span class=\"badge neg\">−1 VIDA<\/span><\/p>\n<p>A Mestra sopra a chama. As mangas dela cheiram a óleo. Do forno apagado, tira um embrulho de pano, ainda morno.<\/p>\n<p>— Um pedaço de livro. Eu mesma o cortei. São cinco cadernos, com cinco pessoas. Comece por Bento, no moinho de Vau. Siga o rio.<\/p>\n<p>Três batidas calmas na porta.<\/p>\n<p>— Pela janela — ela diz. — Agora.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Obedecer e pular a janela.<\/span><span class=\"en\">63<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Segurar a mão dela e puxar.<\/span><span class=\"en\">38<\/span><\/button>", "escolhas": [{"c": null, "n": 63}, {"c": null, "n": 38}], "ef": [["vida", -1]]}, "63": {"n": 63, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você pula. A lama engole seus pés, a chuva cobre seus passos, e você corre como ela ensinou: sem olhar para trás.<\/p>\n<p>Só no fim do quintal percebe que a Mestra não disse adeus. E que você também não.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Subir a colina.<\/span><span class=\"en\">23<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Parar atrás do poço e olhar para trás.<\/span><span class=\"en\">66<\/span><\/button>", "escolhas": [{"c": null, "n": 23}, {"c": null, "n": 66}], "ef": []}, "38": {"n": 38, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>A mão dela é pequena e está gelada. Você puxa. Ela não vem.<\/p>\n<p>— Tenho setenta e quatro anos e um joelho ruim — diz. — Duas pessoas não passam por aquela janela a tempo. Uma passa.<\/p>\n<p>Ela tira os óculos do rosto e os fecha na sua mão.<\/p>\n<p>— Eu já li tudo o que precisava.<\/p>\n<p>A porta cede enquanto você ainda está no parapeito. Uma lasca de madeira abre um corte no seu braço. <span class=\"badge neg\">−2 VIDA<\/span><\/p>\n<p class=\"caixa chave\">Anote a palavra-chave <strong>ÓCULOS<\/strong>.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Subir a colina.<\/span><span class=\"en\">23<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Parar atrás do poço e olhar para trás.<\/span><span class=\"en\">66<\/span><\/button>", "escolhas": [{"c": null, "n": 23}, {"c": null, "n": 66}], "ef": [["vida", -2], ["chave", "ÓCULOS"]]}, "23": {"n": 23, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Do alto, você vê a casa dos livros pegar fogo. Começa por dentro, pelas estantes, e a chuva não dá conta.<\/p>\n<p>Homens de capuz andam em volta com tochas ainda acesas. Um deles grita alguma coisa. Parece surpreso.<\/p>\n<p>Só uma pessoa não olha para o incêndio. Usa capa cinza e uma máscara de couro. Está parada no quintal, de rosto erguido, olhando para a colina. Para você.<\/p>\n<p>Ela começa a andar. Não corre. Isso é o que mais assusta.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Descer pela estrada: é mais rápida, mas aberta.<\/span><span class=\"en\">55<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Descer pelo leito do rio: a água apaga rastros.<\/span><span class=\"en\">20<\/span><\/button>", "escolhas": [{"c": null, "n": 55}, {"c": null, "n": 20}], "ef": []}, "66": {"n": 66, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você se abaixa atrás do poço e olha por cima da borda.<\/p>\n<p>A casa dos livros pega fogo. As chamas nascem lá dentro, entre as estantes, e um dos homens de capuz grita, surpreso, com a tocha ainda acesa na mão.<\/p>\n<p>Uma figura de capa cinza e máscara de couro não olha para o incêndio. Está de joelhos na lama, com a luva aberta sobre uma pegada. A sua. Ela mede o tamanho do pé, a pressa do passo, o rumo.<\/p>\n<p>Depois se levanta e olha direto para o poço.<\/p>\n<p>Você recua até a escuridão. Ela vem andando. Não corre. Isso é o que mais assusta.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Fugir pela estrada: é mais rápida, mas aberta.<\/span><span class=\"en\">55<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Fugir pelo leito do rio: a água apaga rastros.<\/span><span class=\"en\">20<\/span><\/button>", "escolhas": [{"c": null, "n": 55}, {"c": null, "n": 20}], "ef": []}, "55": {"n": 55, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>A estrada de pedra brilha com a chuva. Você corre até o ar arder no peito.<\/p>\n<p>Numa curva, uma carroça de sal está atolada até o eixo. Um velho puxa a mula, que já desistiu. Ele vê você, vê o embrulho, vê o clarão no alto da colina. Não pergunta nada.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Parar e empurrar a carroça.<\/span><span class=\"en\">16<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Passar correndo.<\/span><span class=\"en\">43<\/span><\/button>", "escolhas": [{"c": null, "n": 16}, {"c": null, "n": 43}], "ef": []}, "20": {"n": 20, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>A água bate nos joelhos e não faz perguntas. Com a chuva, o rio engordou, e cada passo é uma aposta.<\/p>\n<p>Papel queimado desce a corrente ao seu lado, como folhas. Você pega um pedaço. Nele ainda se lê uma palavra só: <em>energia<\/em>.<\/p>\n<p>Adiante, o rio se aperta entre duas pedras e ruge.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Atravessar o aperto pela água.<\/span><span class=\"en\">15<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Sair pela margem de espinhos.<\/span><span class=\"en\">57<\/span><\/button>", "escolhas": [{"c": null, "n": 15}, {"c": null, "n": 57}], "ef": []}, "16": {"n": 16, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Vocês dois empurram. Nada. O velho enfia uma tábua comprida embaixo da roda, apoia a tábua numa pedra e manda você se pendurar na ponta. A carroça inteira sobe com o peso do seu corpo.<\/p>\n<p>— Nunca entendi por que funciona — ele diz. — Mas a ponta desce muito, e a roda sobe só um pouquinho. Deve ser esse o preço.<\/p>\n<p>Você guarda a frase. O velho cobre você com uma lona até o cruzamento e deixa um punhado de sal no seu bolso. <span class=\"badge pos\">+3 SAL<\/span><\/p>\n<p>Debaixo da lona, você ouve passos. Alguém caminha ao lado da carroça por um tempo, sem pressa, e depois fica para trás.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Seguir até o amanhecer.<\/span><span class=\"en\">54<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Procurar um abrigo e abrir logo o embrulho.<\/span><span class=\"en\">8<\/span><\/button>", "escolhas": [{"c": null, "n": 54}, {"c": null, "n": 8}], "ef": [["sal", 3]]}, "43": {"n": 43, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você não para. O velho entende, ou finge que entende, e você leva essa dúvida por alguns quilômetros.<\/p>\n<p>Perto do cruzamento, os cães se calam numa casa, depois na casa seguinte, depois numa terceira. O silêncio vem pela estrada atrás de você, casa por casa. Você se joga na vala e fica com o rosto na água suja até o silêncio passar. <span class=\"badge neg\">−1 VIDA<\/span><\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Seguir até o amanhecer.<\/span><span class=\"en\">54<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Procurar um abrigo e abrir logo o embrulho.<\/span><span class=\"en\">8<\/span><\/button>", "escolhas": [{"c": null, "n": 54}, {"c": null, "n": 8}], "ef": [["vida", -1]]}, "15": {"n": 15, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você se encosta na pedra e tenta passar de lado. A água empurra com uma força que não combina com a calma de cem metros atrás.<\/p>\n<p class=\"caixa sorte\"><strong>Teste a sua SORTE.<\/strong> Risque um uso de SORTE e role 1 dado.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Se tirar 4, 5 ou 6.<\/span><span class=\"en\">24<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Se tirar 1, 2 ou 3, ou se não tiver usos.<\/span><span class=\"en\">2<\/span><\/button>\n<button class=\"escolha\" data-i=\"2\"><span class=\"et\">Desistir da água e sair pela margem de espinhos.<\/span><span class=\"en\">57<\/span><\/button>", "escolhas": [{"c": null, "n": 24}, {"c": null, "n": 2}, {"c": null, "n": 57}], "ef": [], "sorte": 1}, "24": {"n": 24, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Seus dedos acham uma raiz. Você passa, com o embrulho seguro entre os dentes, e cai num remanso cheio de papéis boiando.<\/p>\n<p>Três folhas estão inteiras. Você as separa como quem recolhe filhotes e as põe entre as outras do embrulho. <span class=\"badge pos\">+1 PÁGINA<\/span><\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Seguir até o amanhecer.<\/span><span class=\"en\">54<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Procurar um abrigo e abrir logo o embrulho.<\/span><span class=\"en\">8<\/span><\/button>", "escolhas": [{"c": null, "n": 54}, {"c": null, "n": 8}], "ef": [["pagina", 1]]}, "2": {"n": 2, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>O rio decide por você. O mundo vira água, pedra, água. Você sai do outro lado com o ombro ralado e o embrulho apertado contra o corpo, molhado só por fora. <span class=\"badge neg\">−1 VIDA<\/span><\/p>\n<p>Foi a mesma água. Só que aqui ela desce.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Seguir até o amanhecer.<\/span><span class=\"en\">54<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Procurar um abrigo e abrir logo o embrulho.<\/span><span class=\"en\">8<\/span><\/button>", "escolhas": [{"c": null, "n": 54}, {"c": null, "n": 8}], "ef": [["vida", -1]]}, "57": {"n": 57, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Os espinhos cobram a passagem em pele. <span class=\"badge neg\">−1 VIDA<\/span> Mas lá do alto do barranco você vê o que não veria da água: um lampião parado na margem, bem onde você teria saído. Alguém esperava ali.<\/p>\n<p>Você dá a volta no escuro, sem respirar direito.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Seguir até o amanhecer.<\/span><span class=\"en\">54<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Procurar um abrigo e abrir logo o embrulho.<\/span><span class=\"en\">8<\/span><\/button>", "escolhas": [{"c": null, "n": 54}, {"c": null, "n": 8}], "ef": [["vida", -1]]}, "54": {"n": 54, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>A chuva para junto com a noite. Debaixo de uma árvore, você abre o embrulho.<\/p>\n<p>Há uma capa sem miolo, com cinco cortes limpos na lombada. Há algumas folhas soltas, tão finas que cada consulta pode ser a última: elas se desfazem nos dedos. E há um bilhete.<\/p>\n<blockquote>Quem ler isto está com fome de respostas. Bom. Não confie em ninguém que só queira as respostas. Os cinco sabem o suficiente para não querer me ver de novo. Peça assim mesmo. <strong>O.<\/strong><\/blockquote>\n<p>As folhas soltas são suas PÁGINAS. Quando um problema apertar, você poderá gastar uma delas para receber uma dica.<\/p>\n<p>Um barulho de água vem do vale. Junto dele, um telhado.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Descer até o moinho.<\/span><span class=\"en\">72<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Observar o moinho de longe, antes de aparecer.<\/span><span class=\"en\">60<\/span><\/button>", "escolhas": [{"c": null, "n": 72}, {"c": null, "n": 60}], "ef": []}, "8": {"n": 8, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Um forno de carvoeiro, abandonado, ainda guarda um resto de calor. Você entra de joelhos e espera a chuva passar. <span class=\"badge pos\">+1 VIDA<\/span><\/p>\n<p>Ali, com a luz fraca da manhã, abre o embrulho: uma capa sem miolo, com cinco cortes limpos na lombada, e algumas folhas soltas, tão finas que se desfazem nos dedos. Dentro da capa, um bilhete.<\/p>\n<blockquote>Quem ler isto está com fome de respostas. Bom. Não confie em ninguém que só queira as respostas. Os cinco sabem o suficiente para não querer me ver de novo. Peça assim mesmo. <strong>O.<\/strong><\/blockquote>\n<p>As folhas soltas são suas PÁGINAS. Quando um problema apertar, você poderá gastar uma delas para receber uma dica.<\/p>\n<p>Lá fora, junto do barulho do rio, há um telhado.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Descer até o moinho.<\/span><span class=\"en\">72<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Observar o moinho de longe, antes de aparecer.<\/span><span class=\"en\">60<\/span><\/button>", "escolhas": [{"c": null, "n": 72}, {"c": null, "n": 60}], "ef": [["vida", 1]]}, "72": {"n": 72, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>O moinho de Vau é uma casa alta encostada no rio. Ao lado dela, uma roda de madeira maior do que a casa. Está parada. O musgo já a tratou como parte da paisagem.<\/p>\n<p>Um homem grande sai com um forcado na mão. Tem farinha na barba e nenhum sorriso.<\/p>\n<p>— Quem anda molhado depois que a chuva acabou veio pelo lado errado — ele diz. — Fale.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Mostrar o embrulho.<\/span><span class=\"en\">48<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Dizer o nome de Odila.<\/span><span class=\"en\">59<\/span><\/button>\n<button class=\"escolha\" data-i=\"2\"><span class=\"et\">Oferecer trabalho em troca de pão.<\/span><span class=\"en\">71<\/span><\/button>", "escolhas": [{"c": null, "n": 48}, {"c": null, "n": 59}, {"c": null, "n": 71}], "ef": []}, "60": {"n": 60, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Do alto de uma pedra, você conta. Uma casa alta, encostada no rio. Uma roda de madeira maior do que a casa, parada, coberta de musgo. Seis pessoas que entram com sacos e saem com sacos menores. Nenhum capuz.<\/p>\n<p>— Quem olha muito antes de bater ou é ladrão ou tem educação — diz uma voz às suas costas.<\/p>\n<p>É um homem grande, com farinha na barba e um forcado na mão. Você nem ouviu os passos.<\/p>\n<p>— Bento — ele se apresenta, sem sorrir. — O moinho é meu. Agora fale.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Mostrar o embrulho.<\/span><span class=\"en\">48<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Dizer o nome de Odila.<\/span><span class=\"en\">59<\/span><\/button>\n<button class=\"escolha\" data-i=\"2\"><span class=\"et\">Oferecer trabalho em troca de pão.<\/span><span class=\"en\">71<\/span><\/button>", "escolhas": [{"c": null, "n": 48}, {"c": null, "n": 59}, {"c": null, "n": 71}], "ef": []}, "48": {"n": 48, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você abre o pano. Bento vê a capa cortada e dá um passo para trás, como se ela mordesse.<\/p>\n<p>— Eu disse a ela que não queria mais isso aqui.<\/p>\n<p>Mas ele abaixa o forcado. Quem carrega aquele pano não veio roubar.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Entrar.<\/span><span class=\"en\">10<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Antes, pôr a mão na roda parada.<\/span><span class=\"en\">69<\/span><\/button>", "escolhas": [{"c": null, "n": 10}, {"c": null, "n": 69}], "ef": []}, "59": {"n": 59, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>— Odila — ele repete. — Ela está viva?<\/p>\n<p>Você abre a boca e não sai nada. Bento olha para o alto do vale, onde ainda sobe um fio de fumaça, e tira o chapéu.<\/p>\n<p>— Entre. Quem traz notícia ruim também come.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Entrar.<\/span><span class=\"en\">10<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Antes, pôr a mão na roda parada.<\/span><span class=\"en\">69<\/span><\/button>", "escolhas": [{"c": null, "n": 10}, {"c": null, "n": 69}], "ef": []}, "71": {"n": 71, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>— Trabalho eu tenho. Braço é que falta — ele diz, medindo o seu. — Sabe carregar saco?<\/p>\n<p>— Sei aprender.<\/p>\n<p>Bento bufa, e aquilo talvez tenha sido um riso. Ele já ouviu essa frase antes, de outra pessoa.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Entrar.<\/span><span class=\"en\">10<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Antes, pôr a mão na roda parada.<\/span><span class=\"en\">69<\/span><\/button>", "escolhas": [{"c": null, "n": 10}, {"c": null, "n": 69}], "ef": []}, "10": {"n": 10, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Dentro, seis pessoas moem grão à mão, girando pedras pequenas. É lento. Uma mulher trabalha com um bebê amarrado às costas.<\/p>\n<p>— Vau tem quarenta famílias — diz Bento. — Moendo de sol a sol, sai farinha para trinta.<\/p>\n<p>— E a roda?<\/p>\n<p>As pedras param de girar. A mulher olha para o chão. Bento pega um saco de grão e o joga no ombro.<\/p>\n<p>— O grão fica no sótão, por causa dos ratos. São dois metros de altura e muitos sacos. Você queria trabalho.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Insistir: por que a roda está parada?<\/span><span class=\"en\">32<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Calar e pegar um saco.<\/span><span class=\"en\">22<\/span><\/button>", "escolhas": [{"c": null, "n": 32}, {"c": null, "n": 22}], "ef": []}, "69": {"n": 69, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você encosta a mão na roda. A madeira está fria e inteira. Alguém a engraxou há pouco tempo, embora ela não gire.<\/p>\n<p>— Largue isso — diz Bento, baixo demais para ser só uma ordem.<\/p>\n<p>Dentro da casa, seis pessoas moem grão à mão, girando pedras pequenas. Uma delas tem um bebê amarrado às costas.<\/p>\n<p>— Vau tem quarenta famílias — ele continua, como quem muda de assunto. — Moendo de sol a sol, sai farinha para trinta. E o grão fica no sótão, a dois metros de altura, por causa dos ratos. Quem come aqui carrega saco.<\/p>\n<p>As pedras param. Todos viram a sua mão na roda.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Insistir: por que a roda está parada?<\/span><span class=\"en\">32<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Calar e pegar um saco.<\/span><span class=\"en\">22<\/span><\/button>", "escolhas": [{"c": null, "n": 32}, {"c": null, "n": 22}], "ef": []}, "32": {"n": 32, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>— Porque eu parei — ele diz.<\/p>\n<p>Só isso. A resposta fica no ar como poeira de farinha. Você aprende uma coisa que não estava nos livros: há perguntas certas feitas cedo demais.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Pegar um saco.<\/span><span class=\"en\">14<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Não escolher muito: erguer o saco no braço e pronto.<\/span><span class=\"en\">17<\/span><\/button>", "escolhas": [{"c": null, "n": 14}, {"c": null, "n": 17}], "ef": []}, "22": {"n": 22, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você pega um saco. Ao passar, a mulher do bebê cochicha:<\/p>\n<p>— Ele teve um filho. Davi. Não fale da roda antes que ele fale.<\/p>\n<p class=\"caixa chave\">Anote a palavra-chave <strong>DAVI<\/strong>.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Subir com o saco.<\/span><span class=\"en\">14<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Aceitar a ponta da corda que alguém oferece e usar a roldana.<\/span><span class=\"en\">6<\/span><\/button>", "escolhas": [{"c": null, "n": 14}, {"c": null, "n": 6}], "ef": [["chave", "DAVI"]]}, "14": {"n": 14, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>O saco pesa quase o mesmo que você. Há três modos de levá-lo ao sótão, e as pessoas do moinho discutem há anos sobre qual cansa menos.<\/p>\n<p>— A rampa — diz uma. — A roldana — diz outra. — Direto, no braço, e acaba logo — diz Bento.<\/p>\n<p>Ninguém nunca mediu. Hoje você vai experimentar um deles com atenção.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Experimentar a rampa.<\/span><span class=\"en\">62<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Experimentar a roldana.<\/span><span class=\"en\">6<\/span><\/button>\n<button class=\"escolha\" data-i=\"2\"><span class=\"et\">Experimentar erguer direto.<\/span><span class=\"en\">17<\/span><\/button>", "escolhas": [{"c": null, "n": 62}, {"c": null, "n": 6}, {"c": null, "n": 17}], "ef": []}, "62": {"n": 62, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Na rampa, o saco parece mais leve. Você consegue empurrá-lo com metade da força. Mas a rampa tem quatro metros, para subir dois.<\/p>\n<p>Metade da força. O dobro do caminho.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Pensar no que isso quer dizer.<\/span><span class=\"en\">29<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Testar também a roldana.<\/span><span class=\"en\">6<\/span><\/button>", "escolhas": [{"c": null, "n": 29}, {"c": null, "n": 6}], "ef": []}, "6": {"n": 6, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>A corda passa por duas roldanas. Você puxa com metade da força, e o saco sobe manso. Mas, quando ele chega ao alto, há quatro metros de corda enrolados nos seus pés, e o saco só subiu dois.<\/p>\n<p>Metade da força. O dobro do caminho.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Pensar no que isso quer dizer.<\/span><span class=\"en\">29<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Testar também sem ajuda nenhuma, no braço.<\/span><span class=\"en\">17<\/span><\/button>", "escolhas": [{"c": null, "n": 29}, {"c": null, "n": 17}], "ef": []}, "17": {"n": 17, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você ergue o saco sem ajuda nenhuma. São só dois metros, mas os braços tremem o caminho inteiro. Ao lado, uma menina puxa outro saco igual pela rampa, com metade da força e o dobro do caminho. Vocês chegam com a mesma cara.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Pensar no que isso quer dizer.<\/span><span class=\"en\">29<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Testar também a rampa.<\/span><span class=\"en\">62<\/span><\/button>", "escolhas": [{"c": null, "n": 29}, {"c": null, "n": 62}], "ef": []}, "29": {"n": 29, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Nos degraus, você tira do embrulho uma das folhas soltas. As palavras antigas agora têm peso e suor.<\/p>\n<blockquote><strong>Trabalho<\/strong> é a força vezes o caminho na direção dela. Um corpo de 1 kg pesa cerca de 10 newtons. Erguer 1 kg por 1 metro custa 10 <strong>joules<\/strong>, por qualquer caminho.<\/blockquote>\n<figure class=\"diag\"><img data-fig=\"c1_trabalho\" alt=\"Pelo braço, pela rampa ou pela roldana, sem contar o atrito, o trabalho é o mesmo.\"/><figcaption>Pelo braço, pela rampa ou pela roldana, sem contar o atrito, o trabalho é o mesmo.<\/figcaption><\/figure>\n<p>— Então eu brigo com a rampa há vinte anos à toa — diz Bento, lendo por cima do seu ombro. Depois disfarça. Ele sabe ler.<\/p>\n<p>— O caminho muda a força. Não muda a conta — você diz. — Só dá para mudar a pressa.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Medir a pressa de Bento.<\/span><span class=\"en\">19<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Duvidar da folha e repetir a subida pela rampa.<\/span><span class=\"en\">62<\/span><\/button>", "escolhas": [{"c": null, "n": 19}, {"c": null, "n": 62}], "ef": []}, "19": {"n": 19, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>A folha continua: <strong>potência<\/strong> é o trabalho dividido pelo tempo. Mede-se em <strong>watts<\/strong>, que são joules por segundo.<\/p>\n<p>Bento, picado no orgulho, ergue um saco direto enquanto você conta em voz alta.<\/p>\n<p class=\"desafio\"><span class=\"raio\">⚡<\/span> <strong>DESAFIO: O BRAÇO DE BENTO.<\/strong> Ele ergue um saco de 45 kg a 2 metros de altura, em 12 segundos. Use 10 newtons para cada quilo. Qual foi a potência de Bento, em watts?  O braço de Bento\", vá para a seção <a class=\"ref\" href=\"#s47\">47<\/a>.<\/span><\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Gastar uma página para receber uma dica.<\/span><span class=\"en\">7<\/span><\/button>", "escolhas": [{"c": null, "n": 7}], "ef": [], "desafio": {"nome": "O braço de Bento", "certo": 75, "erro": 47}}, "7": {"n": 7, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "dica", "html": "<p>A folha se desfaz enquanto você a lê. <span class=\"badge neg\">−1 PÁGINA<\/span><\/p>\n<blockquote>Primeiro o peso, depois o trabalho, por último a pressa. Peso: quilos vezes 10. Trabalho: peso vezes altura. Potência: trabalho dividido pelos segundos.<\/blockquote>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Fazer a conta.<\/span><span class=\"en\">19<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Desistir da conta e pedir a explicação (vale como erro).<\/span><span class=\"en\">47<\/span><\/button>", "escolhas": [{"c": null, "n": 19}, {"c": null, "n": 47}], "ef": [["pagina", -1]]}, "75": {"n": 75, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p class=\"acerto\"><span class=\"raio\">⚡<\/span> <strong>O braço de Bento: resposta correta!<\/strong> O saco pesa 450 newtons. Subir 2 metros custa 900 joules. Em 12 segundos, são 75 watts. <span class=\"badge pos\">+1 MÉRITO<\/span> <span class=\"badge pos\">+5 SAL<\/span><\/p>\n<p>— Setenta e cinco — repete Bento, sem saber se é muito.<\/p>\n<p>Você também não sabe. Ainda não tem com o que comparar.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Descansar um pouco.<\/span><span class=\"en\">67<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Ajudar a mulher do bebê com a peneira.<\/span><span class=\"en\">50<\/span><\/button>", "escolhas": [{"c": null, "n": 67}, {"c": null, "n": 50}], "ef": [["merito", 1], ["sal", 5]], "preso": 1}, "47": {"n": 47, "cap": "cap1", "titulo": "Capítulo 1 · A queda", "tipo": "normal", "html": "<p>Você refaz a conta com calma, riscando na farinha.<\/p>\n<p>O peso é 45 vezes 10, ou seja, 450 newtons. O trabalho é 450 vezes 2, ou 900 joules. Dividido por 12 segundos, dá <strong>75 watts<\/strong>.<\/p>\n<p>— Errar em farinha é barato — diz Bento, passando a mão na mesa. — Apaga-se.<\/p>\n<button class=\"escolha\" data-i=\"0\"><span class=\"et\">Descansar um pouco.<\/span><span class=\"en\">67<\/span><\/button>\n<button class=\"escolha\" data-i=\"1\"><span class=\"et\">Ajudar a mulher do bebê com a peneira.<\/span><span class=\"en\">50<\/span><\/button>", "escolhas": [{"c": null, "n": 67}, {"c": null, "n": 50}], "ef": []}}, "quedaGeral": 390, "cadernos": ["A queda", "O movimento invisível", "O caminho", "O frio", "O ar"], "leis": [], "imagens": {"abertura_cap1": "figs/abertura_cap1.jpg", "c1_trabalho": "figs/c1_trabalho.jpg", "capa": "figs/capa.jpg", "cena_odila": "figs/cena_odila.jpg"}, "regras": "<h2>Como jogar<\/h2>\n<p>Leia a seção, escolha uma opção e siga. A ficha, os dados e as contas são automáticos: você decide e calcula.<\/p>\n<ul><li><strong>Vida<\/strong> começa em 12. <strong>Sal<\/strong> é o dinheiro. <strong>Mérito<\/strong> é a sua fama.<\/li>\n<li><strong>Sorte:<\/strong> quando a história pedir, gaste um uso e role um dado. Com 4, 5 ou 6, dá certo.<\/li>\n<li><strong>Páginas:<\/strong> cada uma vale uma dica nos desafios.<\/li>\n<li><strong>Desafios:<\/strong> faça a conta, escreva só o número e toque em Conferir.<\/li><\/ul>\n<p>No livro há também combates, missões, remédios, armas e o fim de cada dia.<\/p>", "migra": {}, "prologo": "<p>Ninguém sabe dizer em que dia o mundo acabou. Não houve um dia. Primeiro faltou luz numa cidade, depois em outra. As máquinas pararam, e quem sabia consertá-las já era velho. Os filhos aprenderam a viver sem elas. Os netos aprenderam a ter medo.<\/p><p>Chamam aquilo de Queda. Faz quarenta e três anos.<\/p><p>Hoje as torres de ferro servem de poleiro para os urubus. Os fios viraram varal. O sal vale como dinheiro, porque conserva a carne, e um inverno sem carne mata mais do que a febre. Quando o sol se põe, a noite é inteira, e as pessoas fecham a porta.<\/p><p>O que se perdeu primeiro não foi a luz. Foi o porquê. Ninguém mais sabe por que a água move, por que o ferro puxa, por que o frio guarda. Quem pergunta é visto como bruxo. E há homens de capuz, os Cinzas, que vão de vila em vila queimando todo livro que encontram. Dizem que foram os livros que derrubaram o mundo.<\/p><p>Talvez tenham um pouco de razão. Ninguém que pudesse responder continua vivo.<\/p><p>Quase ninguém.<\/p><p>No alto de um vale, uma última casa continua acesa. Atrás de uma porta com três voltas de chave, uma mulher velha guarda trezentos livros. Há muitos anos, ela encontrou uma criança dormindo na sua soleira, com fome e sem nome. Deu-lhe pão, um nome e, em segredo, as letras.<\/p><p>A criança cresceu. É você.<\/p><p>Esta noite chove. E alguém, lá embaixo, está acendendo uma tocha.<\/p>"};</script>
+<script src="../amazon.js"></script>
+<script src="../../js/acessos-config.js"></script>
+<script src="../../js/acessos.js"></script>
+<script>// Fim da prévia: convite para a Amazon, ficha guardada para continuar no livro e contagem anônima.
+(() => {
+'use strict';
+const FICHA = 'casa-acesa-ficha-v1', $ = s => document.querySelector(s);
+const conta = passo => window.Acessos && Acessos.registrar('casa-acesa-previa' + (passo && '-' + passo), 'acesso');
+const amazon = () => typeof AMAZON === 'string' ? AMAZON : '';
+
+function compra(rotulo) {
+  const a = document.createElement('a'); a.className = 'cheio compra';
+  if (amazon()) { a.href = amazon(); a.textContent = rotulo; a.onclick = () => { conta('amazon'); }; }
+  else { a.href = '../'; a.textContent = 'Em breve na Amazon. Conheça o livro'; }
+  return a;
+}
+
+// Passa a partida para a ficha de jogo do livro (../ficha/), no formato que ela usa
+function guardaFicha(E) {
+  const cad = [1, 2, 3, 4, 5].map(i => E.cadernos.includes(i));
+  const f = {nome: E.nome, vida: E.vida, sal: E.sal, merito: E.merito, sorte: E.sorte, sorteMax: E.sorte, paginas: E.paginas, paginasMax: Math.max(6, E.paginas), dia: E.dia, quedas: E.quedas, arma: E.arma,
+    cad, chaves: E.chaves, secoes: [...E.trilha, E.livro], hSal: [['prévia', E.sal]], hMerito: [['prévia', E.merito]], passos: ['Partida trazida da prévia, até a seção ' + E.livro]};
+  localStorage.setItem(FICHA, JSON.stringify({E: f, antes: []}));
+}
+
+function fim(p, E, botao) {
+  p.innerHTML = `<div class="cab">Fim da prévia</div><div class="num">${E.livro}</div>
+    <p>A prévia termina aqui, e a sua história continua no livro, na <strong>seção ${E.livro}</strong>.</p>
+    <p>Você ainda não sabe por que a roda do moinho parou, quem segue os seus passos nem onde estão os cinco cadernos. No livro são 408 seções, 20 desafios e 6 finais.</p>`;
+  p.append(compra('Continuar no livro, na Amazon'));
+  const d = document.createElement('div'); d.className = 'caixa leva';
+  d.innerHTML = `<p><strong>Leve a sua ficha.</strong> Os números das seções são os mesmos. Guarde a ficha neste aparelho, abra o livro em "Ir para a seção" e toque no ${E.livro}.</p><p class="mini" id="recado" role="status"></p>`;
+  const b = document.createElement('button'); b.className = 'acao';
+  let tem = false; try { tem = !!localStorage.getItem(FICHA); } catch (e) {}
+  b.textContent = tem ? 'Trocar a ficha guardada pela desta partida' : 'Guardar a minha ficha';
+  b.onclick = () => {
+    try { guardaFicha(E); $('#recado').innerHTML = 'Ficha guardada. <a href="../ficha/">Abrir a ficha de jogo</a>'; b.remove(); }
+    catch (e) { $('#recado').textContent = 'Este navegador não deixou guardar. Anote os números da ficha num papel.'; }
+  };
+  d.insertBefore(b, d.lastChild); p.append(d);
+  const url = location.href.split(/[?#]/)[0], convite = 'Joguei o começo de A Última Casa Acesa. Veja até onde você chega:';
+  const c = botao('Mandar a prévia para alguém', async () => {
+    if (navigator.share) { try { await navigator.share({title: 'A Última Casa Acesa', text: convite, url}); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(convite + ' ' + url); c.textContent = 'Convite copiado'; } catch (e) { c.textContent = url; }
+  }); c.classList.add('claro'); p.append(c);
+}
+
+window.LIVRO.previa = {fim, conta};
+$('#topoCompra').append(compra('Comprar na Amazon'));
+})();
+</script>
+<script>(() => {
+'use strict';
+const L = window.LIVRO, PREVIA = L.previa, SALVA = PREVIA ? 'casa-acesa-previa-v1' : 'livro-cortado-v1';
+const $ = s => document.querySelector(s);
+const d6 = () => 1 + Math.floor(Math.random() * 6);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const FAMA = [[16, 'Quem sabe', 14], [12, 'Quem conserta', 12], [8, 'Aprendiz', 10], [-99, 'Estranho', 8]];
+const fama = m => FAMA.find(f => m >= f[0]);
+const limita = (v, a, b) => Math.max(a, Math.min(b, v));
+let E = null, hist = [];
+
+const novo = (nome, sal, sorte) => ({nome, vida: 12, sal, merito: 7, sorte, paginas: 6, dia: 1, quedas: 0, arma: false, cadernos: [], chaves: [],
+  atual: 1, trilha: [1], luta: null, volta: null, sorteada: null, tentou: {}, leis: {}, missoes: {}, alvo: 0, versao: 2, inicio: new Date().toLocaleDateString('pt-BR')});
+const estado = () => ({E, hist: hist.slice(-30)});
+function salvar() { try { localStorage.setItem(SALVA, JSON.stringify(estado())); } catch (e) {} }
+function avisa(t) { const d = document.createElement('div'); d.textContent = t; $('#avisos').append(d); setTimeout(() => d.remove(), 2600); }
+
+const NOMES = {vida: 'Vida', sal: 'Sal', merito: 'Mérito', pagina: 'Página', dia: 'Dia'};
+function muda(k, v) {
+  if (k === 'vida') E.vida = limita(E.vida + v, 0, 12);
+  else if (k === 'sal') E.sal = Math.max(0, E.sal + v);
+  else if (k === 'pagina') E.paginas = Math.max(0, E.paginas + v);
+  else E[k] += v;
+  avisa(`${v > 0 ? '+' : '−'}${Math.abs(v)} ${NOMES[k]}`);
+}
+function caiu() { E.vida = 6; E.sal = Math.max(0, E.sal - 10); E.dia += 2; E.quedas += 1; avisa('Queda ' + E.quedas + ' de 3'); }
+
+function aplicar(s) {
+  E.luta = null; E.sorteada = null;
+  for (const [k, v] of s.ef) {
+    if (k in NOMES) muda(k, v);
+    else if (k === 'chave') { if (!E.chaves.includes(v)) { E.chaves.push(v); avisa('Palavra-chave: ' + v); } }
+    else if (k === 'componente') { if (!E.cadernos.includes(v)) { E.cadernos.push(v); avisa('Caderno ' + v + ' conquistado'); } }
+    else if (k === 'queda') caiu();
+    else if (k === 'fimdia') {
+      const g = fama(E.merito)[2]; E.sal += g; E.dia += 1;
+      if (E.sal >= 10) { E.sal -= 10; E.vida = Math.min(12, E.vida + 3); avisa(`Dia ${E.dia}: recebeu ${g}, pagou 10, descansou`); }
+      else { E.vida = Math.max(0, E.vida - 1); avisa(`Dia ${E.dia}: sem sal para o abrigo`); }
+    }
+    else if (k === 'luta' || k === 'ultimo') { if (v) E.alvo = v; E.luta = {alvo: E.alvo, meta: v ? 2 : 1, acertos: 0, dados: null, fim: null}; }
+  }
+}
+
+function ir(n) {
+  const s = L.secoes[n]; if (!s && !PREVIA) return;
+  hist.push(JSON.stringify(E)); if (hist.length > 30) hist.shift();
+  if (!s) { E.livro = n; PREVIA.conta('fim'); desenha(); salvar(); window.scrollTo(0, 0); return; }   // a prévia acaba, e o livro continua na seção n
+  E.atual = n; E.trilha.push(n);
+  aplicar(s);
+  if (E.vida <= 0 && !E.luta && s.tipo !== 'fim' && s.tipo !== 'queda') {   // caiu longe de uma luta
+    E.volta = n; const g = L.secoes[L.quedaGeral]; E.atual = g.n; E.trilha.push(g.n); aplicar(g);
+  }
+  if (E.luta && E.vida <= 0) E.luta.fim = 'caiu';
+  desenha(); salvar(); window.scrollTo(0, 0);
+}
+function voltarDaQueda() { E.atual = E.volta; E.trilha.push(E.volta); E.volta = null; desenha(); salvar(); window.scrollTo(0, 0); }
+
+function vale(c) {
+  if (!c) return true;
+  const [t, a, b] = c;
+  if (t === 'CHAVE') return E.chaves.includes(a);
+  if (t === 'SEM CHAVE') return !E.chaves.includes(a);
+  const v = {'MÉRITO': E.merito, SAL: E.sal, COMPONENTES: E.cadernos.length, DIA: E.dia, QUEDA: E.quedas}[t];
+  return a <= v && v <= b;
+}
+
+function desenha() {
+  const s = L.secoes[E.atual], p = $('#pagina');
+  document.body.className = s.cap;
+  if (E.livro) { PREVIA.fim(p, E, botao); ficha(); return; }
+  const capAntes = E.trilha.length > 1 ? L.secoes[E.trilha[E.trilha.length - 2]].cap : null;
+  const abre = s.cap !== capAntes && !s.preso ? `<img class="abre" src="${L.imagens['abertura_' + s.cap]}" alt=""/>` : '';
+  p.innerHTML = abre + `<div class="cab">${s.titulo}</div><div class="num">${s.n}</div>` + s.html.replace(/data-fig="([^"]+)"/g, (_, f) => `src="${L.imagens[f]}"`);
+  p.querySelectorAll('.escolha').forEach(b => {
+    const o = s.escolhas[+b.dataset.i];
+    let ok = vale(o.c);
+    if (L.secoes[o.n] && L.secoes[o.n].tipo === 'dica' && E.paginas < 1) { ok = false; b.querySelector('.et').append(' (sem páginas)'); }
+    b.disabled = !ok; b.onclick = () => ir(o.n);
+  });
+  if (E.luta) luta(p, s);
+  else if (s.sorte) sorte(p, s);
+  if (s.desafio) desafio(p, s);
+  if (s.missao) missao(p, s);
+  if (s.loja) loja(p);
+  p.querySelectorAll('blockquote input').forEach(i => { const k = i.dataset.lei; i.value = E.leis[k] || ''; i.oninput = () => { E.leis[k] = i.value; salvar(); }; });
+  if (E.atual === L.quedaGeral && E.quedas < 3 && E.volta) p.append(botao('Voltar para onde você estava', voltarDaQueda));
+  if (s.tipo === 'fim') { p.append(botao('Ver o relatório da partida', relatorio)); p.append(botao('Recomeçar com outra ficha', abrirInicio)); }
+  ficha();
+}
+function botao(t, f) { const b = document.createElement('button'); b.className = 'cheio'; b.textContent = t; b.onclick = f; return b; }
+
+function linha(p, antes, html) { const d = document.createElement('div'); d.className = 'linha'; d.innerHTML = html; antes ? antes.after(d) : p.append(d); return d; }
+
+function luta(p, s) {
+  const caixa = p.querySelector('.luta'), bts = p.querySelectorAll('.escolha'), l = E.luta;
+  bts.forEach((b, i) => b.disabled = l.fim !== (i === 0 ? 'venceu' : 'caiu'));
+  if (l.fim) return;
+  const bonus = E.arma ? 1 : 0, soma = l.dados ? l.dados[0] + l.dados[1] + bonus : 0, ruim = l.pendente;
+  const d = linha(p, caixa, `<div class="dados"><i>${l.dados ? l.dados[0] : '?'}</i><i>${l.dados ? l.dados[1] : '?'}</i></div>
+    <span>${l.dados ? `Total ${soma}${bonus ? ' com a arma' : ''}. ${ruim ? 'Não alcançou.' : 'Acertou!'} ` : ''}${l.meta === 1 ? 'Falta 1 acerto.' : `Acertos: ${l.acertos} de 2.`} Número: ${l.alvo}. Vida: ${E.vida}.</span>
+    ${ruim ? `<button class="acao" id="aceita">Perder 3 de Vida</button><button class="acao" id="denovo"${E.sorte ? '' : ' disabled'}>Usar Sorte e rolar de novo (${E.sorte})</button>` : '<button class="acao" id="rola">Rolar os 2 dados</button>'}`);
+  const rola = () => {
+    l.dados = [d6(), d6()];
+    if (l.dados[0] + l.dados[1] + bonus >= l.alvo) { l.pendente = false; l.acertos += 1; if (l.acertos === l.meta) { l.fim = 'venceu'; avisa(l.meta === 1 ? 'Você venceu a luta' : 'A luta para'); } }
+    else l.pendente = true;
+    desenha(); salvar();
+  };
+  const q = i => d.querySelector(i);
+  if (ruim) {
+    q('#aceita').onclick = () => { l.pendente = false; l.dados = null; muda('vida', -3); if (E.vida <= 0) { l.fim = 'caiu'; } desenha(); salvar(); };
+    q('#denovo').onclick = () => { E.sorte -= 1; rola(); };
+  } else q('#rola').onclick = rola;
+}
+
+function sorte(p, s) {
+  const bts = [...p.querySelectorAll('.escolha')], r = E.sorteada;
+  bts.forEach((b, i) => b.disabled = r === null || (i === 0) !== (r >= 4));
+  const d = linha(p, p.querySelector('.sorte'), `<div class="dados"><i>${r === null ? '?' : r || '–'}</i></div>` + (r === null ? `<button class="acao">${E.sorte ? `Usar Sorte e rolar (${E.sorte})` : 'Seguir sem Sorte'}</button>` : ''));
+  if (r === null) d.querySelector('button').onclick = () => { if (E.sorte) { E.sorte -= 1; E.sorteada = d6(); } else E.sorteada = 0; desenha(); salvar(); };
+}
+
+function desafio(p, s) {
+  const o = s.desafio;
+  const d = linha(p, p.querySelector('.desafio'), '<input id="resp" inputmode="decimal" autocomplete="off" aria-label="Sua resposta, só o número" placeholder="só o número"/><button class="acao">Conferir</button>');
+  const i = d.querySelector('input');
+  const vai = () => {
+    const v = parseFloat(i.value.replace(',', '.')); if (isNaN(v)) { i.focus(); return; }
+    const ok = v === o.certo; hist.push(JSON.stringify(E)); E.tentou[o.nome] = ok; ir(ok ? o.certo : o.erro); hist.splice(-2, 1);
+  };
+  d.querySelector('button').onclick = vai; i.onkeydown = e => { if (e.key === 'Enter') vai(); };
+}
+
+function missao(p, s) {
+  const lista = p.querySelector('.missao + ol') || p.querySelector('.missao');
+  const d = linha(p, lista, '<input id="soma" inputmode="numeric" autocomplete="off" aria-label="Soma das respostas" placeholder="soma das respostas"/><button class="acao">Conferir a soma</button>');
+  const i = d.querySelector('input');
+  if (!(s.missao in E.missoes)) E.missoes[s.missao] = false;
+  const vai = () => { if (parseInt(i.value, 10) === s.missao) { E.missoes[s.missao] = true; ir(s.missao); } else avisa('A soma não confere. Releia o documento.'); };
+  d.querySelector('button').onclick = vai; i.onkeydown = e => { if (e.key === 'Enter') vai(); };
+}
+
+function loja(p) {
+  const d = linha(p, p.querySelector('.loja'), `<button class="acao" id="rem"${E.sal >= 8 && E.vida < 12 ? '' : ' disabled'}>Remédio: 8 de Sal</button><button class="acao" id="arm"${E.sal >= 20 && !E.arma ? '' : ' disabled'}>${E.arma ? 'Você já tem arma' : 'Arma: 20 de Sal'}</button>`);
+  d.querySelector('#rem').onclick = () => { muda('sal', -8); muda('vida', 6); desenha(); salvar(); };
+  d.querySelector('#arm').onclick = () => { muda('sal', -20); E.arma = true; desenha(); salvar(); };
+}
+
+function ficha() {
+  const f = fama(E.merito);
+  $('#ficha').innerHTML = `<h2>${esc(E.nome)}</h2><div class="grade">
+    <div>Vida<b>${E.vida}</b><div class="bv" style="border:0;padding:0"><i style="width:${E.vida / 12 * 100}%"></i></div></div><div>Sal<b>${E.sal}</b></div><div>Dia<b>${E.dia}</b></div>
+    <div>Mérito<b>${E.merito}</b></div><div>Sorte<b>${E.sorte}</b></div><div>Páginas<b>${E.paginas}</b></div></div>
+    <p>${f[1]}: recebe ${f[2]} de Sal por dia. ${E.arma ? 'Tem arma.' : 'Sem arma.'} Quedas: ${E.quedas} de 3.</p>
+    <strong>Cadernos</strong><ul>${L.cadernos.map((c, i) => `<li class="${E.cadernos.includes(i + 1) ? 'sim' : 'nao'}">${E.cadernos.includes(i + 1) ? '✓' : '○'} ${i + 1}. ${c}</li>`).join('')}</ul>
+    <strong>Palavras-chave</strong><p class="chaves">${E.chaves.map(k => `<span>${esc(k)}</span>`).join('') || 'nenhuma ainda'}</p>
+    <strong>Caminho</strong><p class="trilha">${E.trilha.join(', ')}</p>`;
+  $('#barra').innerHTML = [['Vida', E.vida], ['Sal', E.sal], ['Sorte', E.sorte], ['Págs.', E.paginas], ['Dia', E.dia]].map(([a, b]) => `<span>${a} <b>${b}</b></span>`).join('');
+  $('#bVoltar').disabled = !hist.length;
+}
+
+function relatorio() {
+  const s = L.secoes[E.atual], nomes = Object.keys(E.tentou), certos = nomes.filter(n => E.tentou[n]).length;
+  const mis = Object.values(E.missoes), feitas = mis.filter(Boolean).length;
+  const leis = L.leis.map((l, i) => l.replace(/_{4,}/g, (() => { let k = 0; return () => { const v = E.leis[i + '-' + k++]; return v ? `<b>${esc(v)}</b>` : '______'; }; })()));
+  const linhas = [`A Última Casa Acesa: ${E.nome}, partida iniciada em ${E.inicio}`, s.tipo === 'fim' ? `Terminou na seção ${s.n}` : `Em andamento, seção ${s.n}`,
+    `Desafios certos: ${certos} de ${nomes.length}`, `Missões cumpridas: ${feitas} de ${mis.length}`, `Cadernos: ${E.cadernos.length} de 5`,
+    ...nomes.map(n => `- ${n}: ${E.tentou[n] ? 'certo' : 'errado'}`), ...leis.map((l, i) => `Lei ${i + 1}: ${l.replace(/<\/?b>/g, '')}`), `Caminho: ${E.trilha.join(', ')}`];
+  $('#texto').innerHTML = `<h2>Relatório da partida</h2><p>${esc(linhas[0])}. ${esc(linhas[1])}.</p>
+    <table><tr><th>Desafio</th><th>Resultado</th></tr>${nomes.map(n => `<tr><td>${esc(n)}</td><td>${E.tentou[n] ? 'certo' : 'errado'}</td></tr>`).join('') || '<tr><td colspan="2">nenhum ainda</td></tr>'}</table>
+    <p><b>Desafios certos:</b> ${certos} de ${nomes.length}. <b>Missões:</b> ${feitas} de ${mis.length}. <b>Cadernos:</b> ${E.cadernos.length} de 5.</p>
+    <h3>Meu caderno</h3>${leis.map((l, i) => `<p>${i + 1}. ${l}</p>`).join('')}
+    <div class="linha"><button class="acao" id="copia">Copiar o relatório</button></div>`;
+  $('#mTexto').hidden = false;
+  $('#copia').onclick = () => navigator.clipboard.writeText(linhas.join('\n').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')).then(() => avisa('Relatório copiado'), () => avisa('Não foi possível copiar aqui'));
+}
+
+let dados = null;
+function abrirInicio() { dados = null; $('#dSal').textContent = $('#dSorte').textContent = '?'; $('#bRolar').disabled = false; $('#bComecar').disabled = true; $('#mTexto').hidden = true; $('#mInicio').hidden = false; }
+$('#bRolar').onclick = () => { dados = [d6() + d6() + 30, d6() + 2]; $('#dSal').textContent = dados[0]; $('#dSorte').textContent = dados[1]; $('#bRolar').disabled = true; $('#bComecar').disabled = false; $('#bComecar').focus(); };
+$('#bComecar').onclick = () => { E = novo($('#iNome').value.trim() || 'Aprendiz', ...dados); hist = []; if (PREVIA) PREVIA.conta(''); $('#mInicio').hidden = true; desenha(); salvar(); window.scrollTo(0, 0); $('#mPrologo').hidden = false; $('#mPrologo').scrollTop = 0; };
+$('#bAbrir').onclick = () => { $('#mPrologo').hidden = true; window.scrollTo(0, 0); };
+$('#bVoltar').onclick = () => { if (hist.length) { const leis = E.leis; E = JSON.parse(hist.pop()); E.leis = leis; desenha(); salvar(); avisa('Escolha desfeita'); } };
+$('#bRegras').onclick = () => { $('#texto').innerHTML = L.regras; $('#mTexto').hidden = false; };
+if ($('#bRelatorio')) $('#bRelatorio').onclick = () => E && relatorio();
+$('#bFechar').onclick = () => $('#mTexto').hidden = true;
+$('#bNovo').onclick = () => $('#mConfirma').hidden = false;
+$('#bNao').onclick = () => $('#mConfirma').hidden = true;
+$('#bSim').onclick = () => { $('#mConfirma').hidden = true; abrirInicio(); };
+$('#prologo').innerHTML = L.prologo; $('#mPrologo').classList.add('cheia');
+$('#imgCapa').src = L.imagens.capa;
+
+function migra(d) {   // partidas da primeira versão: os números das seções mudaram
+  const e = d.E, m = n => L.migra[n] || 1;
+  e.atual = m(e.atual); e.trilha = e.trilha.map(m); if (e.volta) e.volta = m(e.volta);
+  if (e.luta) { const v = (L.secoes[e.atual].ef.find(x => x[0] === 'luta') || [0, e.luta.alvo])[1]; e.alvo = v; e.luta = {alvo: v, meta: 2, acertos: Math.min(1, e.luta.acertos), dados: null, fim: e.luta.fim === 'caiu' ? 'caiu' : null}; }
+  e.versao = 2; return {E: e, hist: []};
+}
+function comeca(d) {
+  try { d = d && d.E ? d : JSON.parse(localStorage.getItem(SALVA)); if (d && d.E && !d.E.versao) d = migra(d); } catch (e) { d = null; }
+  if (d && d.E && L.secoes[d.E.atual]) { E = d.E; hist = d.hist || []; desenha(); } else { document.body.className = 'cap1'; abrirInicio(); }
+}
+const h = window.claude && window.claude.hot;
+if (h && h.snapshot) h.snapshot(estado);
+if (h && h.ready) h.ready(comeca); else comeca(h && h.data);
+})();
+</script>
+</body>
+</html>
