@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Adventure Sheet · Chronicles of the Wide: The Torn Prophecy (A Gamebook)</title>
+<meta name="description" content="Adventure sheet for the gamebook The Torn Prophecy, with dice and automatic math.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../capa.jpg">
+<style>
+@font-face{font-family:'Crimson Pro';src:url(fontes/q5uUsoa5M_tv7IihmnkabC5XiXCAlXGks1WZzm18OA.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:'Crimson Pro';src:url(fontes/q5uUsoa5M_tv7IihmnkabC5XiXCAlXGks1WZKWp8OA.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:'IM Fell English';src:url(fontes/Ktk3ALSLW8zDe0rthJysWrnLsAzHFaOd.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:'IM Fell English SC';src:url(fontes/a8IENpD3CDX-4zrWfr1VY879qFF05pZLOw.ttf);font-display:swap}
+:root{color-scheme:light;--tinta:#2e2014;--marrom:#6b4a2b;--ocre:#8a4b1c;--papel:#fbf6ea;--caixa:#fffdf7;--linha:#d6c3a3;--verde:#2f7d4f;--ver:#a8362a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#1b1522;color:var(--tinta);font:18px/1.35 'Crimson Pro',Georgia,serif;padding:20px 12px 60px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b8692e;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,640px) minmax(0,360px);gap:20px;justify-content:center;align-items:start;max-width:1040px;margin:auto}
+/* folha: o mesmo desenho da ficha do livro */
+.folha{background:var(--papel);border-radius:4px;padding:26px 24px 22px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+h1{font:400 32px/1.1 'IM Fell English SC',serif;letter-spacing:3px;text-align:center;color:#0d2747;margin:0 0 4px}
+.sub{text-align:center;font-family:'IM Fell English',serif;font-style:italic;color:var(--ocre);margin-bottom:14px}
+.linha{display:flex;gap:10px;margin-bottom:10px}
+.cx{flex:1;min-width:0;border:1.5px solid var(--marrom);border-radius:6px;padding:7px 10px 9px;background:var(--caixa)}
+.rot{font:400 16.5px/1.2 'IM Fell English SC',serif;color:var(--ocre);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rot b{font:700 24px/1 'Crimson Pro',serif;color:var(--tinta)}
+.ini{font-size:14.5px;color:#755634}
+.quad,.bolas,.dias{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.quad button,.bolas button,.dias button{width:32px;height:32px;padding:0;border:1.5px solid var(--marrom);background:#fff;color:#7d5c36;font-size:15px;line-height:1;position:relative}
+.bolas button{border-radius:50%}
+.dias button{width:30px;height:30px}
+.on{background:#efd9ae!important;color:var(--tinta)!important;font-weight:700}
+.risca::after{content:'';position:absolute;left:3px;right:3px;top:50%;border-top:2.5px solid var(--ver);transform:rotate(-45deg)}
+.hoje{background:var(--ocre)!important;color:#fff!important;font-weight:700}
+.pauta{list-style:none;margin:4px 0 0;padding:0;min-height:125px}
+.pauta li{border-bottom:1px solid var(--linha);height:25px;font-size:16px;line-height:25px;display:flex;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden}
+.pauta li span:last-child{font-weight:700}
+.nome{width:100%;border:0;border-bottom:1px solid var(--linha);background:none;font-size:19px;padding:3px 0;border-radius:0}
+.comp label{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}
+.comp input{appearance:none;width:22px;height:22px;flex:none;margin:0;border:1.5px solid var(--verde);background:#fff;display:grid;place-items:center}
+.comp input:checked::after{content:'✓';color:var(--verde);font-weight:700;font-size:20px;line-height:1}
+.junta{display:flex;gap:6px;margin-top:6px}
+.junta input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--marrom);background:none;padding:4px 2px;border-radius:0}
+.junta button,.bt{border:1.5px solid var(--marrom);background:#f1e4c8;border-radius:6px;padding:6px 11px}
+.bt:disabled{opacity:.45;cursor:not-allowed}
+.etq{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;font-size:16px}
+.etq button{border:0;background:#6a4c93;color:#fff;border-radius:10px;padding:3px 10px;font-weight:700}
+.trilha{margin-top:6px;font-size:17px;min-height:50px;overflow-wrap:anywhere}
+#quedas button{width:28px;height:28px}
+#barra{display:none}
+/* painel */
+.painel{color:#fbf6ea;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:2px}
+.painel h2{font:400 21px/1.2 'IM Fell English SC',serif;color:#e9b872;margin:0 0 8px}
+.bloco{background:#2a2133;border-radius:8px;padding:13px 14px;margin-bottom:12px}
+.bloco p{margin:0 0 9px;font-size:16.5px}
+.painel .bt{background:#3a2f45;border-color:#7a6a88;color:#fbf6ea;min-height:42px}
+.painel .bt.forte{background:#e9a13b;border-color:#e9a13b;color:#1b1522;font-weight:700}
+.lin{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.lin+.lin{margin-top:8px}
+.marcas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.marcas .bt{padding:6px 2px}
+.marcas .bt[aria-pressed=true],.sinal .bt[aria-pressed=true]{background:#fbf6ea;color:#1b1522;border-color:#fbf6ea;font-weight:700}
+.painel input{background:#fbf6ea;color:#1b1522;border:1.5px solid #7a6a88;border-radius:6px;padding:6px 8px;width:76px;min-height:42px;text-align:center}
+.fala{min-height:26px;font-weight:700;color:#ffd98a}
+#aviso{background:#f7ddd6;border:2px solid var(--ver);border-radius:6px;padding:10px 12px;margin-bottom:12px}
+#aviso .bt{margin:8px 6px 0 0}
+details{font-size:16.5px}summary{cursor:pointer;color:#e9b872}
+#passos{margin:8px 0 0;padding-left:20px;max-height:260px;overflow:auto}
+.pe{max-width:1040px;margin:18px auto 0;color:#cfc3b4;font-size:16px;text-align:center}.pe a{color:#e9b872}
+dialog{border:0;border-radius:8px;background:var(--papel);color:var(--tinta);max-width:440px;width:calc(100% - 32px);padding:22px}
+dialog::backdrop{background:rgba(10,6,16,.75)}
+dialog h2{font:400 24px/1.2 'IM Fell English SC',serif;color:var(--ocre);margin:0 0 8px}
+dialog p{margin:0 0 12px}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+dialog input{width:84px;border:1.5px solid var(--marrom);border-radius:6px;padding:7px;text-align:center;background:#fff}
+@media(max-width:900px){main{grid-template-columns:minmax(0,640px)}.painel{position:static;max-height:none}body{padding-bottom:90px}#barra{display:flex;position:fixed;left:0;right:0;bottom:0;gap:10px;align-items:center;justify-content:space-between;background:#2a2133;color:#fbf6ea;border-top:1px solid #7a6a88;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:16px;z-index:2}#barra a{background:#e9a13b;color:#1b1522;font-weight:700;text-decoration:none;border-radius:6px;padding:9px 13px;white-space:nowrap}}
+@media(max-width:520px){body{padding:8px 6px 90px}.folha{padding:18px 10px 14px}.linha.quebra{flex-wrap:wrap}.linha.quebra .cx{flex-basis:100%}.linha.quebra .cx.meia{flex-basis:0}.cx{padding:7px 8px 9px}}
+@media print{body{background:none;padding:0}.painel,.pe,#aviso,.junta,#barra{display:none!important}main{display:block}.folha{box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* o que só esta ficha tem */
+.tri{display:grid;grid-template-columns:repeat(12,32px);gap:5px;margin-top:6px}.tri button{width:32px;height:32px;padding:0;border:1.5px solid var(--marrom);background:#fff;color:#7d5c36;font-size:14px;position:relative}
+.nomes{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:6px}.nomes th{font:italic 14.5px/1.1 'IM Fell English',serif;color:#755634;padding:2px;text-align:left}.nomes td{border:1.5px solid var(--marrom);background:#fff;padding:0;vertical-align:middle}.nomes td.q{width:auto;background:none;border:0;padding:4px 6px 4px 0;font-size:15.5px;line-height:1.15}.nomes td.x{background:#ded3c0}.nomes td.soma{font-weight:700;text-align:center;font-size:20px;background:#efd9ae}
+.par{display:flex}.par input{min-width:0;border:0;background:none;padding:7px 5px;font-size:15.5px;border-radius:0}.par input:first-child{flex:1;width:0;text-transform:uppercase}.par input:last-child{width:34px;border-left:1px solid var(--linha);text-align:center;font-weight:700;padding:7px 1px}
+.hab{width:100%;border-collapse:collapse;margin-top:4px}.hab td,.hab th{padding:3px 2px;border-bottom:1px solid var(--linha);font-size:16px;text-align:left;font-weight:400}.hab th button{border:0;background:none;padding:2px 6px;min-width:32px;border-radius:5px;color:#755634}.hab .c{width:36px;text-align:center}.hab .c button{width:28px;height:28px;padding:0;border:1.5px solid var(--marrom);background:#fff;line-height:1}
+.painel label{font-size:16.5px}.painel input[type=checkbox]{width:24px;min-height:24px;height:24px;margin:0;accent-color:#e9a13b}
+.nota{font-size:15px;color:#cfc3b4;margin:8px 0 0!important}
+@media(max-width:520px){.tri{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}.tri button{width:100%;height:28px;font-size:12px}.nomes th{font-size:13px}.nomes td.q{font-size:14.5px}.par{flex-direction:column}.par input:first-child{width:100%;font-size:13.5px;padding:5px 3px}.par input:last-child{width:100%;border-left:0;border-top:1px solid var(--linha)}.hab .c{width:31px}.hab .c button{width:26px;height:26px}.hab th button{min-width:26px;padding:2px}}
+</style>
+</head>
+<body>
+<main>
+<section class="folha" id="folha" aria-label="Adventure Sheet">
+<h1>Adventure Sheet</h1>
+<div class="sub">Ivo Lavra Retalho, age thirteen</div>
+<div id="aviso" role="alert" hidden></div>
+<div class="linha"><div class="cx"><div class="rot"><span>Life</span><b id="nVida"></b></div><div class="quad" id="vida"></div><div class="ini">starts at 12, maximum 12</div></div></div>
+<div class="linha quebra"><div class="cx"><div class="rot"><span>Luck</span><b id="nSorte"></b></div><div class="bolas" id="sorte"></div><div class="ini">one die + 2</div></div>
+<div class="cx"><div class="rot"><span>Bread</span><b id="nPao"></b></div><div class="quad" id="pao"></div><div class="ini">starts at 2 loaves, each worth 4 Life</div></div></div>
+<div class="linha"><div class="cx"><div class="rot"><span>Trust</span><b id="nConf"></b></div><div class="quad" id="conf"></div><div class="ini">starts at 7, maximum 12</div></div></div>
+<div class="linha"><div class="cx"><div class="rot"><span>Shadow</span><b id="nSom"></b></div><div class="tri" id="som"></div><div class="ini">starts at 0; above 36, go by the number</div></div></div>
+<div class="linha quebra"><div class="cx" style="flex:1.7"><div class="rot"><span>Hands</span><b id="nMaos"></b></div><div class="quad" id="maos"></div><div class="ini">starts at 1, plus 1 per friend</div></div>
+<div class="cx meia"><div class="rot">Falls</div><div class="quad" id="quedas"></div><div class="ini">on the third, it’s over</div></div><div class="cx meia"><div class="rot">Debts</div><div class="quad" id="div"></div><div class="ini">favors from Orvane</div></div></div>
+<div class="linha quebra"><div class="cx"><div class="rot"><span>Names returned</span><b id="nNomes"></b></div><div class="quad" id="nomes"></div></div>
+<div class="cx" style="flex:1.6"><table class="hab" id="hab"></table></div></div>
+<div class="linha"><div class="cx"><div class="rot">Names</div><table class="nomes" id="tNomes"></table></div></div>
+<div class="linha"><div class="cx"><div class="rot">Clues</div><table class="nomes" id="tPistas"></table></div></div>
+<div class="linha"><div class="cx"><div class="rot">Words</div><div class="etq" id="chaves"></div><form class="junta" id="fChave"><input aria-label="New word" placeholder="write the word" autocomplete="off" maxlength="30"><button>Record</button></form></div></div>
+<div class="linha" style="margin-bottom:0"><div class="cx"><div class="rot">Sections visited</div><div class="trilha" id="trilha"></div><form class="junta" id="fSec"><input aria-label="Section number" inputmode="numeric" placeholder="section number" autocomplete="off" maxlength="3"><button>Record</button></form></div></div>
+</section>
+
+<aside class="painel" id="painel" aria-label="Record a change">
+<div class="bloco"><h2>Record a change</h2>
+<p>Did the book tell you to lose, add, or get back something? Choose it here, and the sheet does the math.</p>
+<div class="lin sinal"><button class="bt" id="sMenos" aria-pressed="true" aria-label="Lose">−</button><button class="bt" id="sMais" aria-pressed="false" aria-label="Gain">+</button><input id="quanto" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Amount"></div>
+<div class="marcas" id="marcas"></div>
+<button class="bt forte" id="anotar"></button></div>
+<div class="bloco"><h2>Shortcuts</h2>
+<div class="lin"><button class="bt" id="comer">Eat 1 loaf</button><button class="bt" id="descanso">Rest (+3 Life)</button><button class="bt" id="devolver">Name returned</button></div>
+<div class="lin"><button class="bt" id="queda">Hold tight (fall)</button><button class="bt" id="favor">Accept the favor (debt)</button></div>
+<p class="fala" id="falaAt" aria-live="polite" style="margin:9px 0 0"></p></div>
+<div class="bloco"><h2>Dice</h2>
+<div class="lin"><button class="bt" id="d1">1 die</button><button class="bt" id="d2">2 dice</button><button class="bt" id="tSorte">Test your luck</button></div>
+<p class="fala" id="falaD" aria-live="polite" style="margin:9px 0 0"></p></div>
+<div class="bloco"><h2>Fight</h2>
+<div class="lin"><label for="inimigo">Enemy’s number</label><input id="inimigo" type="number" min="2" max="12" inputmode="numeric"></div>
+<div class="lin"><label class="lin" for="fraco"><input id="fraco" type="checkbox"> I have its weak point (−3)</label></div>
+<div class="lin"><button class="bt forte" id="golpe">Roll the round</button><button class="bt" id="nova">New fight</button></div>
+<p class="fala" id="falaC" aria-live="polite" style="margin:9px 0 0"></p>
+<div class="lin" style="margin-top:8px"><button class="bt" id="denovo">Roll again (1 Luck)</button><button class="bt" id="hQuita">Quita: roll again</button><button class="bt" id="hDito">Dito: lose no Life</button><button class="bt" id="hSanna">Sanna: miss into hit</button></div>
+<p class="nota">Each ability works once per part, and only if that friend is with you. Mark on the sheet which part you’re in.</p></div>
+<div class="bloco"><h2>Spell</h2>
+<div class="lin"><label for="preco">Price</label><input id="preco" type="number" min="1" max="99" inputmode="numeric"></div>
+<div class="lin"><label for="extra">Extra Hands, if the book says to add them</label><input id="extra" type="number" min="0" max="20" value="0" inputmode="numeric"></div>
+<div class="lin"><button class="bt forte" id="pagar">Pay the price</button><button class="bt" id="hDito2">Dito: don’t pay</button></div>
+<p class="fala" id="falaF" aria-live="polite" style="margin:9px 0 0"></p></div>
+<div class="bloco"><div class="lin"><button class="bt" id="desfazer">Undo</button><button class="bt" id="imprimir">Print</button><button class="bt" id="novo">New game</button></div>
+<details style="margin-top:11px"><summary>Recorded steps</summary><ol id="passos" reversed></ol></details></div>
+</aside>
+</main>
+<p class="pe">Your sheet is saved only on this device. <a href="../">The Torn Prophecy, a gamebook</a>, by Márcio de Sousa Bolzan.</p>
+
+<div id="barra"><span id="resumo"></span><a href="#painel" id="pula">Record</a></div>
+
+<dialog id="comeco"><h2>Start your sheet</h2>
+<p>Almost everything is already filled in. Only Luck is missing: roll one die and write down the result.</p>
+<p><button class="bt" id="rolaTudo">Roll for me</button></p>
+<label>1 die for Luck<input id="iSorte" type="number" min="1" max="6" inputmode="numeric"></label>
+<p class="ini" id="conta" aria-live="polite"></p>
+<div class="lin"><button class="bt" id="ok" disabled>Start</button><button class="bt" id="voltar" hidden>Continue the current game</button></div></dialog>
+
+<script>
+"use strict";
+const $ = i => document.getElementById(i), K = "torn-prophecy-sheet-v1", T = {"marcas": {"vida": "Life", "sorte": "Luck", "conf": "Trust", "som": "Shadow", "pao": "Bread", "maos": "Hands"}, "brasa": "EMBER", "brasaMostra": "EMBER", "espada": "SWORD", "quem": [["Who waits in the fire", 3], ["Who waits under the stones", 3], ["Who waits on the ship", 3], ["Who waits in the garden", 2], ["Who waits at the window", 3]], "hab": ["Quita: roll again", "Dito: lose no Life", "Sanna: miss into hit"], "inicio": "Start: Luck {n}", "secao": "Section", "parte": "Part", "pista": "Clue", "pedaco": "piece", "numero": "number", "no": "no.", "escreveu": "Wrote", "quedas": "Falls", "dividas": "Debts", "devolvidos": "Names returned", "gasta": "used", "pn": "piece and number", "pn2": "clue and number", "soma": "sum", "toque": "Tap to cross out", "apagar": "Cross out the word", "riscou": "Crossed out", "anotar": "Record", "terceira": "Third fall: the adventure ends here, and the story is left for someone else to tell. Start another sheet to play again.", "zero": "Your Life has reached zero. If you can still use Luck or a friend in this round, do it now. If not, choose:", "bQueda": "Hold tight (fall)", "bFavor": "Accept the favor (debt)", "pQueda": "Fall: +2 Shadow, −1 Bread, Life 6", "fQueda": "Fall marked: Life 6, 2 more Shadow, and 1 loaf less, if you had any.", "fQueda3": "Third fall.", "pFavor": "Orvane’s favor: Life 12, 1 debt", "fFavor": "Life 12. Debts: {n}.", "semEfeito": "no effect", "pComer": "Ate 1 loaf", "fComer": "You got back {n} Life.", "fDescanso": "You got back {n} Life.", "fDevolver": "Names returned: {n}.", "saiu": "You rolled {a}.", "sairam": "You rolled {a} and {b}: total {t}.", "semSorte": "No uses of Luck left: it didn’t work.", "pSorte": "Luck test: {a}, {r}", "fSorte": "You rolled {a}: {r}. One use of Luck crossed out.", "certo": "it worked", "errado": "it didn’t work", "contra": "against {n}", "rodada": "Round", "acertou": "Hit.", "errouP": "Miss, −3 Life.", "errou": "Miss: −3 Life.", "errouZero": "Miss, and your Life has reached zero.", "a1": "First hit.", "a2": "Second hit: the fight stops. Choose A or B in the book, write it down, and come back.", "a3": "Third hit: you’ve won!", "semNum": "First write the enemy’s number.", "hDito": "Dito: lose no Life", "hSanna": "Sanna: miss into hit", "hDito2": "Dito: don’t pay for the spell", "fDito": "Dito heard it first: your Life is back.", "fSanna": "The secret is the foot: the round is now a hit.", "fDito2": "Dito heard it first: the price wasn’t paid.", "semPreco": "First write the price of the spell.", "pFeitico": "Spell: {p} divided by {m} = −{c} Life", "fFeitico": "{p} divided by {m}: you lost {c} Life.", "fEspada": "The sword takes up one of your hands.", "palavra": "Word", "contaSorte": "Luck {b} + 2 = {t} uses.", "verFicha": "See the sheet"};
+const NOMES = T.marcas, LIM = {vida: [0, 12], conf: [0, 12], sorte: [0, 99], som: [0, 999], pao: [0, 99], maos: [1, 99]};
+let E = null, antes = [], marca = "vida", sinal = -1;
+const dado = () => 1 + Math.floor(Math.random() * 6), sg = n => (n < 0 ? "−" : "+") + Math.abs(n);
+const f = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+const liso = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
+const tem = p => E.chaves.some(x => liso(x) === p);
+const semLuta = () => ({acertos: 0, falhou: false, perdeu: 0}), semFeitico = () => ({custo: 0});
+const novo = sorte => ({vida: 12, sorte, sorteMax: sorte, conf: 7, som: 0, pao: 2, maos: 1, quedas: 0, div: 0, nomes: 0, parte: 1, hab: [0, 1, 2].map(() => Array(6).fill(false)),
+  ped: T.quem.map(([, n]) => Array.from({length: n}, () => ["", ""])), pistas: Array.from({length: 3}, () => ["", ""]), chaves: [], secoes: [], luta: semLuta(), feit: semFeitico(), passos: [f(T.inicio, {n: sorte})]});
+function guardar() { try { localStorage.setItem(K, JSON.stringify({E, antes: antes.slice(-30)})); } catch (e) {} }
+function muda(passo, faz) { antes.push(JSON.stringify(E)); faz(); const p = typeof passo === "function" ? passo() : passo; if (p) E.passos.push((E.secoes.length ? T.secao + " " + E.secoes[E.secoes.length - 1] + ": " : "") + p); guardar(); ver(); }
+// soma sem sair dos limites da regra; devolve o que mudou de verdade
+function soma(k, n) { const a = E[k], v = Math.max(LIM[k][0], Math.min(LIM[k][1], a + n)); E[k] = v; if (k === "sorte" && v > E.sorteMax) E.sorteMax = v; return v - a; }
+function botoes(el, n, faz) { while (el.children.length > n) el.lastChild.remove(); while (el.children.length < n) { const b = document.createElement("button"); b.type = "button"; el.append(b); } [...el.children].forEach((b, i) => { b.className = ""; faz(b, i); }); }
+function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+function pares(tab, cab, linhas) {
+  const h = el("tr"); cab.forEach(t => h.append(el("th", "", t))); const corpo = [h];
+  for (const [nome, lista, max] of linhas) {
+    const tr = el("tr"); if (nome) tr.append(el("td", "q", nome));
+    for (let i = 0; i < max; i++) {
+      if (i >= lista.length) { tr.append(el("td", "x")); continue; }
+      const td = el("td"), d = el("div", "par"), a = el("input"), b = el("input"); a.value = lista[i][0]; b.value = lista[i][1]; a.maxLength = 20; b.maxLength = 2; b.inputMode = "numeric"; a.autocomplete = b.autocomplete = "off"; b.placeholder = T.no;
+      const rot = (nome || T.pista) + ", " + (i + 1); a.setAttribute("aria-label", rot + ": " + T.pedaco); b.setAttribute("aria-label", rot + ": " + T.numero);
+      a.onchange = () => muda(a.value.trim() ? T.escreveu + " " + a.value.trim().toUpperCase() : "", () => { lista[i][0] = a.value.trim().toUpperCase(); });
+      b.onchange = () => muda("", () => { lista[i][1] = b.value.replace(/\D/g, ""); }); d.append(a, b); td.append(d); tr.append(td);
+    }
+    const ok = lista.every(x => x[1] !== ""); tr.append(el("td", "soma", ok ? lista.reduce((s, x) => s + +x[1], 0) : "")); corpo.push(tr);
+  }
+  const foco = document.activeElement, campos = [...tab.querySelectorAll("input")], onde = campos.indexOf(foco); tab.replaceChildren(...corpo);
+  if (onde >= 0) tab.querySelectorAll("input")[onde].focus();
+}
+function ver() {
+  for (const [i, k] of [["nVida", "vida"], ["nSorte", "sorte"], ["nPao", "pao"], ["nConf", "conf"], ["nSom", "som"], ["nMaos", "maos"], ["nNomes", "nomes"]]) $(i).textContent = E[k];
+  const caixas = (id, max, k, nome) => botoes($(id), max, (b, i) => { b.textContent = i + 1; b.classList.toggle("on", i < E[k]); b.setAttribute("aria-label", nome + " " + (i + 1)); b.setAttribute("aria-pressed", i < E[k]);
+    b.onclick = () => { const v = Math.max(k === "maos" ? 1 : 0, i + 1 === E[k] ? i : i + 1), d = v - E[k]; if (d) muda(sg(d) + " " + nome, () => { E[k] = v; }); }; });
+  caixas("vida", 12, "vida", NOMES.vida); caixas("conf", 12, "conf", NOMES.conf); caixas("som", 36, "som", NOMES.som); caixas("pao", Math.max(8, E.pao), "pao", NOMES.pao); caixas("maos", Math.max(8, E.maos), "maos", NOMES.maos);
+  caixas("quedas", 3, "quedas", T.quedas); caixas("div", Math.max(3, E.div), "div", T.dividas); caixas("nomes", 5, "nomes", T.devolvidos);
+  botoes($("sorte"), E.sorteMax, (b, i) => { const gasto = i < E.sorteMax - E.sorte; b.classList.toggle("on", !gasto); b.classList.toggle("risca", gasto); b.setAttribute("aria-label", NOMES.sorte + " " + (i + 1) + (gasto ? ", " + T.gasta : "")); b.onclick = () => muda((gasto ? "+1 " : "−1 ") + NOMES.sorte, () => { E.sorte += gasto ? 1 : -1; }); });
+  const cab = el("tr"); cab.append(el("th", "", T.parte)); for (let p = 1; p <= 6; p++) { const th = el("th", "c"), b = el("button", p === E.parte ? "hoje" : "", p); b.type = "button"; b.setAttribute("aria-label", T.parte + " " + p); b.setAttribute("aria-pressed", p === E.parte); b.onclick = () => muda(T.parte + " " + p, () => { E.parte = p; }); th.append(b); cab.append(th); }
+  $("hab").replaceChildren(cab, ...T.hab.map((n, h) => { const tr = el("tr"); tr.append(el("td", "", n)); for (let p = 0; p < 6; p++) { const td = el("td", "c"), b = el("button", E.hab[h][p] ? "on" : "", E.hab[h][p] ? "✕" : ""); b.type = "button"; b.setAttribute("aria-label", n + ", " + T.parte + " " + (p + 1)); b.setAttribute("aria-pressed", E.hab[h][p]); b.onclick = () => muda(n + ", " + T.parte + " " + (p + 1), () => { E.hab[h][p] = !E.hab[h][p]; }); td.append(b); tr.append(td); } return tr; }));
+  pares($("tNomes"), ["", T.pn, T.pn, T.pn, T.soma], T.quem.map(([n], i) => [n, E.ped[i], 3])); pares($("tPistas"), [T.pn2, T.pn2, T.pn2, T.soma], [["", E.pistas, 3]]);
+  $("chaves").replaceChildren(...E.chaves.map(p => { const b = el("button", "", p); b.type = "button"; b.title = T.toque; b.setAttribute("aria-label", T.apagar + " " + p); b.onclick = () => muda(T.riscou + " " + p, () => { E.chaves = E.chaves.filter(x => x !== p); }); return b; }));
+  $("trilha").textContent = E.secoes.join(" · "); $("passos").replaceChildren(...E.passos.slice().reverse().map(p => el("li", "", p)));
+  $("comer").disabled = !E.pao || E.vida >= 12; $("descanso").disabled = E.vida >= 12; $("devolver").disabled = E.nomes >= 5; $("desfazer").disabled = !antes.length;
+  const livre = h => !E.hab[h][E.parte - 1], fl = E.luta.falhou;
+  $("denovo").disabled = !fl || E.sorte < 1; $("hQuita").disabled = !fl || !livre(0); $("hDito").disabled = !fl || !livre(1); $("hSanna").disabled = !fl || !livre(2); $("hDito2").disabled = !E.feit.custo || !livre(1);
+  const n = +$("quanto").value || 0;
+  for (const b of $("marcas").children) b.setAttribute("aria-pressed", b.dataset.k === marca);
+  $("sMenos").setAttribute("aria-pressed", sinal < 0); $("sMais").setAttribute("aria-pressed", sinal > 0);
+  $("anotar").textContent = T.anotar + " " + sg(sinal * n) + " " + NOMES[marca]; $("anotar").disabled = n < 1;
+  $("resumo").textContent = NOMES.vida + " " + E.vida + " · " + NOMES.sorte + " " + E.sorte + " · " + NOMES.som + " " + E.som; avisar();
+}
+function avisar() {
+  const a = $("aviso"); a.replaceChildren(); const p = el("div"); a.append(p);
+  if (E.quedas >= 3) { p.textContent = T.terceira; a.hidden = false; return; }
+  if (E.vida > 0) { a.hidden = true; return; }
+  p.textContent = T.zero; for (const [t, faz] of [[T.bQueda, cair], [T.bFavor, favor]]) { const b = el("button", "bt", t); b.type = "button"; b.onclick = faz; a.append(b); } a.hidden = false;
+}
+// depois da queda a luta continua, com os acertos que já tinha
+function parar() { E.luta.falhou = false; E.luta.perdeu = 0; E.feit = semFeitico(); }
+function cair() { muda(T.pQueda, () => { E.quedas = Math.min(3, E.quedas + 1); soma("som", 2); soma("pao", -1); E.vida = 6; parar(); }); $("falaAt").textContent = E.quedas >= 3 ? T.fQueda3 : T.fQueda; }
+function favor() { muda(T.pFavor, () => { E.div++; E.vida = 12; parar(); }); $("falaAt").textContent = f(T.fFavor, {n: E.div}); }
+for (const k in NOMES) { const b = el("button", "bt", NOMES[k]); b.type = "button"; b.dataset.k = k; b.onclick = () => { marca = k; ver(); }; $("marcas").append(b); }
+$("sMenos").onclick = () => { sinal = -1; ver(); }; $("sMais").onclick = () => { sinal = 1; ver(); }; $("quanto").oninput = ver;
+$("anotar").onclick = () => { const n = sinal * Math.min(99, Math.round(+$("quanto").value)); let d; muda(() => sg(d === 0 ? n : d) + " " + NOMES[marca] + (d === 0 ? " (" + T.semEfeito + ")" : ""), () => { d = soma(marca, n); }); $("quanto").value = 1; ver(); };
+$("comer").onclick = () => { let v; muda(T.pComer, () => { soma("pao", -1); v = soma("vida", 4); }); $("falaAt").textContent = f(T.fComer, {n: v}); };
+$("descanso").onclick = () => { let v; muda(T.descanso, () => { v = soma("vida", 3); }); $("falaAt").textContent = f(T.fDescanso, {n: v}); };
+$("devolver").onclick = () => { muda(T.devolver, () => { E.nomes++; }); $("falaAt").textContent = f(T.fDevolver, {n: E.nomes}); };
+$("queda").onclick = cair; $("favor").onclick = favor;
+$("d1").onclick = () => { $("falaD").textContent = f(T.saiu, {a: dado()}); };
+$("d2").onclick = () => { const a = dado(), b = dado(); $("falaD").textContent = f(T.sairam, {a, b, t: a + b}); };
+$("tSorte").onclick = () => { if (E.sorte < 1) { $("falaD").textContent = T.semSorte; return; } const a = dado(), ok = a >= 4; muda(f(T.pSorte, {a, r: ok ? T.certo : T.errado}), () => soma("sorte", -1)); $("falaD").textContent = f(T.fSorte, {a, r: ok ? T.certo : T.errado}); };
+const fala = conta => { $("falaC").textContent = conta + " " + (E.luta.falhou ? (E.vida ? T.errou : T.errouZero) : E.luta.acertos >= 3 ? T.a3 : E.luta.acertos === 2 ? T.a2 : T.a1); if (E.luta.acertos >= 3) { E.luta = semLuta(); guardar(); ver(); } };
+function golpe(como) {
+  const base = +$("inimigo").value; if (!(base >= 2)) { $("falaC").textContent = T.semNum; $("inimigo").focus(); return; }
+  const n = Math.min(12, base) - ($("fraco").checked ? 3 : 0), a = dado(), b = dado(), bonus = tem(T.brasa) ? 1 : 0, t = a + b + bonus, ok = t >= n;
+  const conta = a + " + " + b + (bonus ? " + 1 (" + T.brasaMostra + ")" : "") + " = " + t + ", " + f(T.contra, {n}) + ".";
+  muda(T.rodada + ": " + conta + " " + (ok ? T.acertou : T.errouP), () => { if (como) { soma("vida", E.luta.perdeu); if (como === "sorte") soma("sorte", -1); else E.hab[0][E.parte - 1] = true; } if (ok) { E.luta.acertos++; E.luta.perdeu = 0; } else E.luta.perdeu = -soma("vida", -3); E.luta.falhou = !ok; });
+  fala(conta);
+}
+$("golpe").onclick = () => golpe(""); $("denovo").onclick = () => golpe("sorte"); $("hQuita").onclick = () => golpe("quita");
+$("hDito").onclick = () => { muda(T.hDito, () => { soma("vida", E.luta.perdeu); E.hab[1][E.parte - 1] = true; E.luta.falhou = false; E.luta.perdeu = 0; }); $("falaC").textContent = T.fDito; };
+$("hSanna").onclick = () => { muda(T.hSanna, () => { soma("vida", E.luta.perdeu); E.hab[2][E.parte - 1] = true; E.luta.falhou = false; E.luta.perdeu = 0; E.luta.acertos++; }); fala(T.fSanna); };
+$("nova").onclick = () => { muda("", () => { E.luta = semLuta(); }); $("inimigo").value = ""; $("fraco").checked = false; $("falaC").textContent = ""; };
+$("pagar").onclick = () => { const p = Math.round(+$("preco").value), x = Math.max(0, Math.round(+$("extra").value) || 0); if (!(p > 0)) { $("falaF").textContent = T.semPreco; $("preco").focus(); return; }
+  const esp = tem(T.espada), m = Math.max(1, E.maos - (esp ? 1 : 0)) + x, c = Math.ceil(p / m); muda(f(T.pFeitico, {p, m, c}), () => { E.luta.falhou = false; E.feit = {custo: -soma("vida", -c)}; }); $("falaF").textContent = f(T.fFeitico, {p, m, c}) + (esp ? " " + T.fEspada : ""); $("extra").value = 0; };
+$("hDito2").onclick = () => { muda(T.hDito2, () => { soma("vida", E.feit.custo); E.hab[1][E.parte - 1] = true; E.feit = semFeitico(); }); $("falaF").textContent = T.fDito2; };
+$("fChave").onsubmit = e => { e.preventDefault(); const i = e.target.querySelector("input"), p = i.value.trim().toLocaleUpperCase(); if (p && !tem(liso(p))) muda(T.palavra + " " + p, () => E.chaves.push(p)); i.value = ""; };
+$("fSec").onsubmit = e => { e.preventDefault(); const i = e.target.querySelector("input"), n = parseInt(i.value, 10); if (n > 0) muda("", () => { E.secoes.push(n); }); i.value = ""; i.focus(); };
+const limpa = () => { for (const i of ["falaAt", "falaD", "falaC", "falaF"]) $(i).textContent = ""; };
+$("desfazer").onclick = () => { E = JSON.parse(antes.pop()); limpa(); guardar(); ver(); };
+$("imprimir").onclick = () => print();
+const conta = () => { const b = +$("iSorte").value, ok = Number.isInteger(b) && b >= 1 && b <= 6; $("ok").disabled = !ok; $("conta").textContent = ok ? f(T.contaSorte, {b, t: b + 2}) : ""; };
+$("iSorte").oninput = conta; $("rolaTudo").onclick = () => { $("iSorte").value = dado(); conta(); };
+$("ok").onclick = () => { E = novo(+$("iSorte").value + 2); antes = []; limpa(); $("inimigo").value = $("preco").value = ""; $("fraco").checked = false; guardar(); $("comeco").close(); ver(); };
+$("voltar").onclick = () => $("comeco").close(); $("comeco").oncancel = e => { if (!E) e.preventDefault(); };
+$("novo").onclick = () => { $("voltar").hidden = false; $("iSorte").value = ""; conta(); $("comeco").showModal(); };
+new IntersectionObserver(([e]) => { const p = $("pula"); p.textContent = e.isIntersecting ? T.verFicha : T.anotar; p.href = e.isIntersecting ? "#folha" : "#painel"; }, {rootMargin: "-40% 0px -40% 0px"}).observe($("painel"));
+try { const g = JSON.parse(localStorage.getItem(K)); if (g && g.E) { E = g.E; antes = g.antes || []; } } catch (e) {}
+if (E) ver(); else $("comeco").showModal();
+</script>
+</body>
+</html>

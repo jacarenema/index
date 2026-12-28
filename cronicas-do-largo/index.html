@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Crônicas do Largo: A Profecia Rasgada, de Márcio de Sousa Bolzan</title>
+<meta name="description" content="Um romance de fantasia. Um homem que não morre há trezentos anos, uma profecia bordada num pano rasgado e um menino que só sabe ouvir.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Crônicas do Largo: A Profecia Rasgada">
+<meta property="og:description" content="Um romance de fantasia sobre amizade, coragem e a diferença entre amar e confiar.">
+<meta property="og:image" content="https://jacarenema.github.io/index/cronicas-do-largo/capa.jpg">
+<link rel="icon" href="capa.jpg">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1b1522;color:#fbf6ea;font:18px/1.6 Georgia,serif;display:grid;place-items:center;padding:32px 20px}
+main{max-width:880px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center}
+img{width:100%;height:auto;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+h1{font-size:2.1rem;line-height:1.15;font-weight:normal;margin:0}
+.sub{font-style:italic;color:#e9b872;margin:.3em 0 0}
+.autor{margin:.6em 0 1.2em}
+.dados{font-size:.9rem;color:#cfc3b4}
+#compra{display:inline-block;margin:.6em 0;padding:.65em 1.3em;border-radius:6px;font-weight:bold}
+a#compra{background:#e9a13b;color:#1b1522;text-decoration:none}
+span#compra{border:1px solid #e9b872;color:#e9b872}
+.voltar{color:#e9b872}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){main{grid-template-columns:1fr;gap:24px}img{max-width:240px;display:block;margin:auto}}
+</style>
+</head>
+<body>
+<main>
+<img src="capa.jpg" width="900" height="1277" alt="Capa de Crônicas do Largo: um poço de pedra visto de cima, à noite, com luz dourada no fundo">
+<div>
+<h1>Crônicas do Largo</h1>
+<p class="sub">A Profecia Rasgada</p>
+<p class="autor">Márcio de Sousa Bolzan</p>
+<p>Dália tinha nove anos quando um homem saiu do poço da vila e pediu, com toda a educação, que ninguém se mexesse. O nome dele é Orvane, e faz trezentos anos que ele não morre.</p>
+<p>Trinta e um anos depois, o filho de Dália foge de noite com uma cabra, uma profecia bordada num pano rasgado e nenhum talento para lutar. Ivo tropeça nas próprias botas. Só sabe ouvir.</p>
+<p class="dados">Romance de fantasia, com mapa, árvores genealógicas e 50 ilustrações. Para jovens a partir de 13 anos e para adultos.</p>
+<p><span id="compra">Em breve na Amazon</span></p>
+<p><a class="voltar" href="../chronicles-of-the-wide/" lang="en" hreflang="en">English edition: Chronicles of the Wide</a></p>
+<p><a class="voltar" href="../a-profecia-rasgada/">O livro-jogo: A Profecia Rasgada</a></p>
+<p><a class="voltar" href="../publicacoes.html#materiais">Publicações do Grupo Jacarenema</a></p>
+</div>
+</main>
+<script>
+// Quando o livro estiver à venda, cole aqui o endereço dele na Amazon. O aviso "Em breve" vira o botão de compra.
+const AMAZON = "";
+if (AMAZON) {
+  const a = document.createElement("a");
+  a.id = "compra"; a.href = AMAZON; a.textContent = "Comprar na Amazon";
+  document.getElementById("compra").replaceWith(a);
+}
+</script>
+</body>
+</html>

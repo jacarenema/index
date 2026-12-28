@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A Profecia Rasgada, livro-jogo, de Márcio de Sousa Bolzan</title>
+<meta name="description" content="O livro-jogo de Crônicas do Largo. Você é Ivo, tem treze anos e vai contra um homem que não morre há trezentos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="A Profecia Rasgada, livro-jogo">
+<meta property="og:description" content="O livro-jogo de Crônicas do Largo. Desta vez, quem vai é você.">
+<meta property="og:image" content="https://jacarenema.github.io/index/a-profecia-rasgada/capa.jpg">
+<link rel="icon" href="capa.jpg">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1b1522;color:#fbf6ea;font:18px/1.6 Georgia,serif;display:grid;place-items:center;padding:32px 20px}
+main{max-width:880px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center}
+img{width:100%;height:auto;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+h1{font-size:2.1rem;line-height:1.15;font-weight:normal;margin:0}
+.sub{font-style:italic;color:#e9b872;margin:.3em 0 0}
+.autor{margin:.6em 0 1.2em}
+.dados{font-size:.9rem;color:#cfc3b4}
+#compra{display:inline-block;margin:.6em 0;padding:.65em 1.3em;border-radius:6px;font-weight:bold}
+a#compra{background:#e9a13b;color:#1b1522;text-decoration:none}
+span#compra{border:1px solid #e9b872;color:#e9b872}
+.voltar{color:#e9b872}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){main{grid-template-columns:1fr;gap:24px}img{max-width:240px;display:block;margin:auto}}
+</style>
+</head>
+<body>
+<main>
+<img src="capa.jpg" width="900" height="1277" alt="Capa de A Profecia Rasgada, livro-jogo: um navio parado num mar vermelho e imóvel">
+<div>
+<h1>A Profecia Rasgada</h1>
+<p class="sub">Crônicas do Largo, o livro-jogo</p>
+<p class="autor">Márcio de Sousa Bolzan</p>
+<p>Desta vez, quem vai é você. Você é Ivo, tem treze anos e vai contra um homem que não morre há trezentos.</p>
+<p>Escolha o caminho, role os dados, reúna amigos e junte os pedaços dos nomes que Orvane escondeu. Todo feitiço tem um preço, e ele fica menor quando há mais mãos para dividir.</p>
+<p class="dados">368 seções e 30 finais. Para jogar, você precisa de dois dados e da ficha, que também faz as contas no celular. Para jovens a partir de 13 anos.</p>
+<p><span id="compra">Em breve na Amazon</span></p>
+<p><a class="voltar" href="ficha/">Abrir a ficha de aventura</a></p>
+<p><a class="voltar" href="../the-torn-prophecy/" lang="en" hreflang="en">English edition: The Torn Prophecy</a></p>
+<p><a class="voltar" href="../cronicas-do-largo/">O romance: Crônicas do Largo</a></p>
+<p><a class="voltar" href="../publicacoes.html#materiais">Publicações do Grupo Jacarenema</a></p>
+</div>
+</main>
+<script>
+// Quando o livro estiver à venda, cole aqui o endereço dele na Amazon. O aviso "Em breve" vira o botão de compra.
+const AMAZON = "";
+if (AMAZON) {
+  const a = document.createElement("a");
+  a.id = "compra"; a.href = AMAZON; a.textContent = "Comprar na Amazon";
+  document.getElementById("compra").replaceWith(a);
+}
+</script>
+</body>
+</html>
