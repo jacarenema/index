@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Game Sheet · The Last Lit House</title>
+<meta name="description" content="Game sheet for the gamebook The Last Lit House, with dice and automatic math.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="capa.jpg">
+<style>
+@font-face{font-family:'Crimson Pro';src:url(fontes/q5uUsoa5M_tv7IihmnkabC5XiXCAlXGks1WZzm18OA.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:'Crimson Pro';src:url(fontes/q5uUsoa5M_tv7IihmnkabC5XiXCAlXGks1WZKWp8OA.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:'IM Fell English';src:url(fontes/Ktk3ALSLW8zDe0rthJysWrnLsAzHFaOd.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:'IM Fell English SC';src:url(fontes/a8IENpD3CDX-4zrWfr1VY879qFF05pZLOw.ttf);font-display:swap}
+:root{color-scheme:light;--tinta:#2e2014;--marrom:#6b4a2b;--ocre:#8a4b1c;--papel:#fbf6ea;--caixa:#fffdf7;--linha:#d6c3a3;--verde:#2f7d4f;--ver:#a8362a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#1b1522;color:var(--tinta);font:18px/1.35 'Crimson Pro',Georgia,serif;padding:20px 12px 60px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b8692e;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,640px) minmax(0,360px);gap:20px;justify-content:center;align-items:start;max-width:1040px;margin:auto}
+/* folha: o mesmo desenho da ficha do livro */
+.folha{background:var(--papel);border-radius:4px;padding:26px 24px 22px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+h1{font:400 32px/1.1 'IM Fell English SC',serif;letter-spacing:3px;text-align:center;color:#0d2747;margin:0 0 4px}
+.sub{text-align:center;font-family:'IM Fell English',serif;font-style:italic;color:var(--ocre);margin-bottom:14px}
+.linha{display:flex;gap:10px;margin-bottom:10px}
+.cx{flex:1;min-width:0;border:1.5px solid var(--marrom);border-radius:6px;padding:7px 10px 9px;background:var(--caixa)}
+.rot{font:400 16.5px/1.2 'IM Fell English SC',serif;color:var(--ocre);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rot b{font:700 24px/1 'Crimson Pro',serif;color:var(--tinta)}
+.ini{font-size:14.5px;color:#755634}
+.quad,.bolas,.dias{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.quad button,.bolas button,.dias button{width:32px;height:32px;padding:0;border:1.5px solid var(--marrom);background:#fff;color:#7d5c36;font-size:15px;line-height:1;position:relative}
+.bolas button{border-radius:50%}
+.dias button{width:30px;height:30px}
+.on{background:#efd9ae!important;color:var(--tinta)!important;font-weight:700}
+.risca::after{content:'';position:absolute;left:3px;right:3px;top:50%;border-top:2.5px solid var(--ver);transform:rotate(-45deg)}
+.hoje{background:var(--ocre)!important;color:#fff!important;font-weight:700}
+.pauta{list-style:none;margin:4px 0 0;padding:0;min-height:125px}
+.pauta li{border-bottom:1px solid var(--linha);height:25px;font-size:16px;line-height:25px;display:flex;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden}
+.pauta li span:last-child{font-weight:700}
+.nome{width:100%;border:0;border-bottom:1px solid var(--linha);background:none;font-size:19px;padding:3px 0;border-radius:0}
+.comp label{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}
+.comp input{appearance:none;width:22px;height:22px;flex:none;margin:0;border:1.5px solid var(--verde);background:#fff;display:grid;place-items:center}
+.comp input:checked::after{content:'✓';color:var(--verde);font-weight:700;font-size:20px;line-height:1}
+.junta{display:flex;gap:6px;margin-top:6px}
+.junta input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--marrom);background:none;padding:4px 2px;border-radius:0}
+.junta button,.bt{border:1.5px solid var(--marrom);background:#f1e4c8;border-radius:6px;padding:6px 11px}
+.bt:disabled{opacity:.45;cursor:not-allowed}
+.etq{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;font-size:16px}
+.etq button{border:0;background:#6a4c93;color:#fff;border-radius:10px;padding:3px 10px;font-weight:700}
+.trilha{margin-top:6px;font-size:17px;min-height:50px;overflow-wrap:anywhere}
+#quedas button{width:28px;height:28px}
+#barra{display:none}
+/* painel */
+.painel{color:#fbf6ea;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:2px}
+.painel h2{font:400 21px/1.2 'IM Fell English SC',serif;color:#e9b872;margin:0 0 8px}
+.bloco{background:#2a2133;border-radius:8px;padding:13px 14px;margin-bottom:12px}
+.bloco p{margin:0 0 9px;font-size:16.5px}
+.painel .bt{background:#3a2f45;border-color:#7a6a88;color:#fbf6ea;min-height:42px}
+.painel .bt.forte{background:#e9a13b;border-color:#e9a13b;color:#1b1522;font-weight:700}
+.lin{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.lin+.lin{margin-top:8px}
+.marcas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.marcas .bt{padding:6px 2px}
+.marcas .bt[aria-pressed=true],.sinal .bt[aria-pressed=true]{background:#fbf6ea;color:#1b1522;border-color:#fbf6ea;font-weight:700}
+.painel input{background:#fbf6ea;color:#1b1522;border:1.5px solid #7a6a88;border-radius:6px;padding:6px 8px;width:76px;min-height:42px;text-align:center}
+.fala{min-height:26px;font-weight:700;color:#ffd98a}
+#aviso{background:#f7ddd6;border:2px solid var(--ver);border-radius:6px;padding:10px 12px;margin-bottom:12px}
+#aviso .bt{margin:8px 6px 0 0}
+details{font-size:16.5px}summary{cursor:pointer;color:#e9b872}
+#passos{margin:8px 0 0;padding-left:20px;max-height:260px;overflow:auto}
+.pe{max-width:1040px;margin:18px auto 0;color:#cfc3b4;font-size:16px;text-align:center}.pe a{color:#e9b872}
+dialog{border:0;border-radius:8px;background:var(--papel);color:var(--tinta);max-width:440px;width:calc(100% - 32px);padding:22px}
+dialog::backdrop{background:rgba(10,6,16,.75)}
+dialog h2{font:400 24px/1.2 'IM Fell English SC',serif;color:var(--ocre);margin:0 0 8px}
+dialog p{margin:0 0 12px}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+dialog input{width:84px;border:1.5px solid var(--marrom);border-radius:6px;padding:7px;text-align:center;background:#fff}
+@media(max-width:900px){main{grid-template-columns:minmax(0,640px)}.painel{position:static;max-height:none}body{padding-bottom:90px}#barra{display:flex;position:fixed;left:0;right:0;bottom:0;gap:10px;align-items:center;justify-content:space-between;background:#2a2133;color:#fbf6ea;border-top:1px solid #7a6a88;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:16px;z-index:2}#barra a{background:#e9a13b;color:#1b1522;font-weight:700;text-decoration:none;border-radius:6px;padding:9px 13px;white-space:nowrap}}
+@media(max-width:520px){body{padding:8px 6px 90px}.folha{padding:18px 10px 14px}.linha.quebra{flex-wrap:wrap}.linha.quebra .cx{flex-basis:100%}.linha.quebra .cx.meia{flex-basis:0}.cx{padding:7px 8px 9px}}
+@media print{body{background:none;padding:0}.painel,.pe,#aviso,.junta,#barra{display:none!important}main{display:block}.folha{box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<section class="folha" id="folha" aria-label="Game sheet">
+<h1>Game Sheet</h1>
+<div class="sub">Year 43 after the Fall</div>
+<div id="aviso" role="alert" hidden></div>
+<div class="linha quebra"><div class="cx" style="flex:3"><label class="rot" for="nome">Name</label><input class="nome" id="nome" autocomplete="off" maxlength="60"></div>
+<div class="cx meia"><div class="rot">Falls</div><div class="quad" id="quedas"></div></div><div class="cx meia"><div class="rot">Weapon (+1)</div><div class="quad" id="arma"></div></div></div>
+<div class="linha"><div class="cx"><div class="rot"><span>Life (maximum 12)</span><b id="nVida"></b></div><div class="quad" id="vida"></div></div></div>
+<div class="linha"><div class="cx"><div class="rot"><span>Salt</span><b id="nSal"></b></div><div class="ini">starts at 2 dice + 30</div><ul class="pauta" id="lSal"></ul></div>
+<div class="cx"><div class="rot"><span>Merit</span><b id="nMerito"></b></div><div class="ini" id="fama"></div><ul class="pauta" id="lMerito"></ul></div></div>
+<div class="linha quebra"><div class="cx"><div class="rot"><span>Luck: 1 die + 2 uses</span><b id="nSorte"></b></div><div class="bolas" id="sorte"></div></div>
+<div class="cx"><div class="rot"><span>Pages: cross off one per hint</span><b id="nPaginas"></b></div><div class="quad" id="paginas"></div></div></div>
+<div class="linha"><div class="cx"><div class="rot"><span>Day</span><b id="nDia"></b></div><div class="dias" id="dias"></div></div></div>
+<div class="linha quebra"><div class="cx comp"><div class="rot"><span>Notebooks</span><b id="nCad"></b></div><div id="cadernos"></div></div>
+<div class="cx" style="flex:1.4"><div class="rot">Keywords</div><div class="etq" id="chaves"></div><form class="junta" id="fChave"><input aria-label="New keyword" placeholder="type the word" autocomplete="off" maxlength="30"><button>Add</button></form></div></div>
+<div class="linha" style="margin-bottom:0"><div class="cx"><div class="rot">Sections visited</div><div class="trilha" id="trilha"></div><form class="junta" id="fSec"><input aria-label="Section number" inputmode="numeric" placeholder="section number" autocomplete="off" maxlength="3"><button>Add</button></form></div></div>
+</section>
+
+<aside class="painel" id="painel" aria-label="Record changes">
+<div class="bloco"><h2>Record a Change</h2>
+<p>Did the book show a mark, like −2 LIFE or +5 SALT? Choose it here, and the sheet does the math.</p>
+<div class="lin sinal"><button class="bt" id="sMenos" aria-pressed="true" aria-label="Lose">−</button><button class="bt" id="sMais" aria-pressed="false" aria-label="Gain">+</button><input id="quanto" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Amount"></div>
+<div class="marcas" id="marcas"></div>
+<button class="bt forte" id="anotar"></button></div>
+<div class="bloco"><h2>Shortcuts</h2>
+<div class="lin"><button class="bt" id="fimdia">End of the day</button><button class="bt" id="remedio">Medicine (8 SALT)</button><button class="bt" id="bArma">Weapon (20 SALT)</button><button class="bt" id="queda">Fall</button></div>
+<p class="fala" id="falaAt" aria-live="polite" style="margin:9px 0 0"></p></div>
+<div class="bloco"><h2>Dice</h2>
+<div class="lin"><button class="bt" id="d1">1 die</button><button class="bt" id="d2">2 dice</button><button class="bt" id="tSorte">Test your LUCK</button></div>
+<p class="fala" id="falaD" aria-live="polite" style="margin:9px 0 0"></p></div>
+<div class="bloco"><h2>Combat</h2>
+<div class="lin"><label for="inimigo">Enemy’s number</label><input id="inimigo" type="number" min="2" max="13" inputmode="numeric"></div>
+<div class="lin"><button class="bt forte" id="golpe">Roll to hit</button><button class="bt" id="denovo" disabled>Roll again (1 LUCK)</button><button class="bt" id="nova">New fight</button></div>
+<p class="fala" id="falaC" aria-live="polite" style="margin:9px 0 0"></p></div>
+<div class="bloco"><div class="lin"><button class="bt" id="desfazer">Undo</button><button class="bt" id="imprimir">Print</button><button class="bt" id="novo">New game</button></div>
+<details style="margin-top:11px"><summary>Steps recorded</summary><ol id="passos" reversed></ol></details></div>
+</aside>
+</main>
+<p class="pe">The sheet is saved only on this device. <em>The Last Lit House</em>, by Márcio de Sousa Bolzan.</p>
+
+<div id="barra"><span id="resumo"></span><a href="#painel" id="pula">Record</a></div>
+
+<dialog id="comeco"><h2>Start Your Sheet</h2>
+<p>LIFE, MERIT, PAGES, and DAY are already filled in. SALT and LUCK depend on the dice.</p>
+<p><button class="bt" id="rolaTudo">Roll for me</button></p>
+<p>Or roll your own dice and type what you got:</p>
+<label>Total of the 2 dice for SALT<input id="iSal" type="number" min="2" max="12" inputmode="numeric"></label>
+<label>1 die for LUCK<input id="iSorte" type="number" min="1" max="6" inputmode="numeric"></label>
+<p class="ini" id="conta" aria-live="polite"></p>
+<div class="lin"><button class="bt" id="ok" disabled>Start</button><button class="bt" id="voltar" hidden>Continue current game</button></div></dialog>
+
+<script>
+"use strict";
+const SECAO_QUEDA = 390, CADERNOS = ["The Fall", "The Invisible Motion", "The Path", "The Cold", "The Air"];
+const $ = i => document.getElementById(i), K = "last-lit-house-sheet-v1";
+const NOMES = {vida: "LIFE", sal: "SALT", merito: "MERIT", sorte: "LUCK", paginas: "PAGE", dia: "DAY"};
+let E = null, antes = [], marca = "vida", sinal = -1, luta = {acertos: 0, falhou: false, perdeu: 0};
+const dado = () => 1 + Math.floor(Math.random() * 6);
+const sg = n => (n < 0 ? "−" : "+") + Math.abs(n);
+const fama = m => m <= 7 ? ["Stranger", 8] : m <= 11 ? ["Apprentice", 10] : m <= 15 ? ["The One Who Mends", 12] : ["The One Who Knows", 14];
+const novo = (sal, sorte) => ({nome: "", vida: 12, sal, merito: 7, sorte, sorteMax: sorte, paginas: 6, paginasMax: 6, dia: 1, quedas: 0, arma: false,
+  cad: [false, false, false, false, false], chaves: [], secoes: [], hSal: [["start", sal]], hMerito: [["start", 7]], passos: ["Start: SALT " + sal + ", LUCK " + sorte]});
+
+function guardar() { try { localStorage.setItem(K, JSON.stringify({E, antes: antes.slice(-30)})); } catch (e) {} }
+function muda(passo, f) { antes.push(JSON.stringify(E)); f(); if (passo) E.passos.push((E.secoes.length ? "Section " + E.secoes[E.secoes.length - 1] + ": " : "") + (typeof passo === "function" ? passo() : passo)); guardar(); ver(); }
+// soma sem sair dos limites da regra; devolve o que mudou de verdade
+function soma(k, n, motivo) {
+  const a = E[k]; let v = a + n;
+  if (k === "vida") v = Math.min(12, v);
+  if (k !== "merito") v = Math.max(k === "dia" ? 1 : 0, v);
+  E[k] = v;
+  if (k === "sorte" && v > E.sorteMax) E.sorteMax = v;
+  if (k === "paginas" && v > a) E.paginasMax += v - a;
+  if (k === "sal" && v !== a) E.hSal.push([(motivo ? motivo + " " : "") + sg(v - a), v]);
+  if (k === "merito" && v !== a) E.hMerito.push([(motivo ? motivo + " " : "") + sg(v - a), v]);
+  return v - a;
+}
+function botoes(el, n, faz) { while (el.children.length > n) el.lastChild.remove(); while (el.children.length < n) { const b = document.createElement("button"); b.type = "button"; el.append(b); } [...el.children].forEach((b, i) => { b.className = ""; faz(b, i); }); }
+function ver() {
+  $("nome").value = E.nome;
+  for (const [i, k] of [["nVida", "vida"], ["nSal", "sal"], ["nMerito", "merito"], ["nSorte", "sorte"], ["nPaginas", "paginas"], ["nDia", "dia"]]) $(i).textContent = E[k];
+  $("nCad").textContent = E.cad.filter(Boolean).length + " of 5";
+  const [t, paga] = fama(E.merito); $("fama").textContent = t + ": " + paga + " SALT per day";
+  botoes($("vida"), 12, (b, i) => { b.textContent = i + 1; b.classList.toggle("on", i < E.vida); b.setAttribute("aria-label", "LIFE " + (i + 1)); b.onclick = () => { const v = i + 1 === E.vida ? i : i + 1, d = v - E.vida; muda(sg(d) + " LIFE", () => soma("vida", d)); }; });
+  botoes($("quedas"), 3, (b, i) => { b.textContent = i < E.quedas ? "✕" : ""; b.classList.toggle("on", i < E.quedas); b.setAttribute("aria-label", "Fall " + (i + 1)); b.onclick = () => muda("Falls marked by hand", () => { E.quedas = i + 1 === E.quedas ? i : i + 1; }); });
+  botoes($("arma"), 1, b => { b.textContent = E.arma ? "✕" : ""; b.classList.toggle("on", E.arma); b.setAttribute("aria-label", "Weapon"); b.setAttribute("aria-pressed", E.arma); b.onclick = () => muda(E.arma ? "No weapon" : "Weapon", () => { E.arma = !E.arma; }); });
+  const usos = (el, max, k, txt) => botoes(el, max, (b, i) => { const gasto = i < max - E[k]; b.textContent = txt ? i + 1 : ""; b.classList.toggle("on", !gasto); b.classList.toggle("risca", gasto); b.setAttribute("aria-label", NOMES[k] + " " + (i + 1) + (gasto ? ", used" : ""));
+    b.onclick = () => muda((gasto ? "+1 " : "−1 ") + NOMES[k], () => { E[k] += gasto ? 1 : -1; }); });
+  usos($("sorte"), E.sorteMax, "sorte"); usos($("paginas"), E.paginasMax, "paginas", true);
+  botoes($("dias"), Math.max(24, E.dia), (b, i) => { b.textContent = i + 1; b.classList.toggle("on", i + 1 < E.dia); b.classList.toggle("hoje", i + 1 === E.dia); b.setAttribute("aria-label", "DAY " + (i + 1)); b.onclick = () => muda("DAY " + (i + 1), () => { E.dia = i + 1; }); });
+  for (const [i, h] of [["lSal", E.hSal], ["lMerito", E.hMerito]]) $(i).replaceChildren(...[...h.slice(-5), ...Array(Math.max(0, 5 - h.length)).fill(["", ""])].map(([a, v]) => { const li = document.createElement("li"), x = document.createElement("span"), y = document.createElement("span"); x.textContent = a; y.textContent = v; li.append(x, y); return li; }));
+  $("cadernos").replaceChildren(...CADERNOS.map((n, i) => { const l = document.createElement("label"), c = document.createElement("input"); c.type = "checkbox"; c.checked = E.cad[i]; c.onchange = () => muda((c.checked ? "Notebook " : "Removed notebook ") + (i + 1), () => { E.cad[i] = c.checked; }); l.append(c, (i + 1) + ". " + n); return l; }));
+  $("chaves").replaceChildren(...E.chaves.map(p => { const b = document.createElement("button"); b.type = "button"; b.textContent = p; b.title = "Tap to delete"; b.setAttribute("aria-label", "Delete the keyword " + p); b.onclick = () => muda("Deleted " + p, () => { E.chaves = E.chaves.filter(x => x !== p); }); return b; }));
+  $("trilha").textContent = E.secoes.join(" · ");
+  $("passos").replaceChildren(...E.passos.slice().reverse().map(p => { const li = document.createElement("li"); li.textContent = p; return li; }));
+  $("remedio").disabled = E.sal < 8 || E.vida >= 12; $("bArma").disabled = E.sal < 20 || E.arma; $("tSorte").disabled = false;
+  $("denovo").disabled = !luta.falhou || E.sorte < 1; $("desfazer").disabled = !antes.length;
+  const n = +$("quanto").value || 0;
+  for (const b of $("marcas").children) b.setAttribute("aria-pressed", b.dataset.k === marca);
+  $("sMenos").setAttribute("aria-pressed", sinal < 0); $("sMais").setAttribute("aria-pressed", sinal > 0);
+  $("anotar").textContent = "Record " + sg(sinal * n) + " " + NOMES[marca]; $("anotar").disabled = n < 1;
+  $("resumo").textContent = "LIFE " + E.vida + " · SALT " + E.sal + " · LUCK " + E.sorte + " · DAY " + E.dia;
+  avisar();
+}
+function avisar() {
+  const a = $("aviso"); a.replaceChildren();
+  const p = document.createElement("div"); a.append(p);
+  if (E.quedas >= 3) { p.textContent = "Third fall: the adventure ends here. Start another sheet to play again."; a.hidden = false; return; }
+  if (E.vida > 0) { a.hidden = true; return; }
+  p.textContent = "Your LIFE has reached zero. In combat, follow the option shown in the book. Anywhere else, go to section " + SECAO_QUEDA + ".";
+  const b = document.createElement("button"); b.type = "button"; b.className = "bt"; b.textContent = "Mark the fall"; b.onclick = cair; a.append(b); a.hidden = false;
+}
+function cair() { muda("Fall: LIFE 6, up to −10 SALT, +2 DAY", () => { E.quedas = Math.min(3, E.quedas + 1); E.vida = 6; soma("sal", -10, "fall"); E.dia += 2; zerarLuta(); }); $("falaAt").textContent = E.quedas >= 3 ? "Third fall." : "Fall marked: LIFE 6, DAY " + E.dia + "."; }
+function zerarLuta() { luta = {acertos: 0, falhou: false, perdeu: 0}; }
+
+for (const k in NOMES) { const b = document.createElement("button"); b.type = "button"; b.className = "bt"; b.dataset.k = k; b.textContent = k === "paginas" ? "PAGES" : NOMES[k]; b.onclick = () => { marca = k; ver(); }; $("marcas").append(b); }
+$("sMenos").onclick = () => { sinal = -1; ver(); }; $("sMais").onclick = () => { sinal = 1; ver(); }; $("quanto").oninput = ver;
+$("anotar").onclick = () => { const n = sinal * Math.min(99, Math.round(+$("quanto").value)); let d; muda(() => sg(d === 0 ? n : d) + " " + NOMES[marca] + (d === 0 ? " (no effect)" : ""), () => { d = soma(marca, n); }); $("quanto").value = 1; ver(); };
+$("fimdia").onclick = () => { let t; muda(() => "End of the day. " + t, () => {
+    const ganha = fama(E.merito)[1]; soma("sal", ganha, "day"); E.dia++;
+    if (E.sal >= 10) { soma("sal", -10, "day"); const v = soma("vida", 3); t = "Collected " + ganha + ", paid 10, and recovered " + v + " LIFE."; }
+    else { soma("vida", -1); t = "Collected " + ganha + ", but couldn’t pay 10. Lost 1 LIFE."; } });
+  $("falaAt").textContent = t + " It’s now DAY " + E.dia + "."; };
+$("remedio").onclick = () => { let v; muda("Medicine", () => { soma("sal", -8, "medicine"); v = soma("vida", 6); }); $("falaAt").textContent = "Paid 8 SALT and recovered " + v + " LIFE."; };
+$("bArma").onclick = () => { muda("Weapon", () => { soma("sal", -20, "weapon"); E.arma = true; }); $("falaAt").textContent = "Paid 20 SALT. The weapon adds 1 to your combat rolls."; };
+$("queda").onclick = cair;
+$("d1").onclick = () => { $("falaD").textContent = "You rolled " + dado() + "."; };
+$("d2").onclick = () => { const a = dado(), b = dado(); $("falaD").textContent = "You rolled " + a + " and " + b + ": total " + (a + b) + "."; };
+$("tSorte").onclick = () => { if (E.sorte < 1) { $("falaD").textContent = "No uses of LUCK left: it didn’t work."; return; }
+  const a = dado(), ok = a >= 4; muda("LUCK test: " + a + (ok ? ", it worked" : ", it didn’t work"), () => soma("sorte", -1)); $("falaD").textContent = "You rolled " + a + ": " + (ok ? "it worked." : "it didn’t work.") + " One use of LUCK crossed off."; };
+function golpe(refaz) {
+  const n = +$("inimigo").value; if (!(n >= 2)) { $("falaC").textContent = "Type the enemy’s number first."; $("inimigo").focus(); return; }
+  const a = dado(), b = dado(), t = a + b + (E.arma ? 1 : 0), ok = t >= n, conta = a + " + " + b + (E.arma ? " + 1 for the weapon" : "") + " = " + t;
+  muda("Attack: " + conta + (ok ? ", hit" : ", missed, −3 LIFE"), () => { if (refaz) { soma("sorte", -1); soma("vida", luta.perdeu); } if (ok) luta.acertos++; else luta.perdeu = -soma("vida", -3); luta.falhou = !ok; });
+  $("falaC").textContent = conta + ". " + (!ok ? (E.vida ? "You missed: −3 LIFE." : "You missed, and your LIFE has reached zero.") : luta.acertos >= 3 ? "Third hit: you win!" : luta.acertos === 2 ? "Second hit: the fight pauses. Make your choice in the book, then come back for the last hit." : "First hit.");
+  if (luta.acertos >= 3) zerarLuta(), ver();
+}
+$("golpe").onclick = () => golpe(false); $("denovo").onclick = () => golpe(true);
+$("nova").onclick = () => { zerarLuta(); $("inimigo").value = ""; $("falaC").textContent = ""; ver(); };
+$("fChave").onsubmit = e => { e.preventDefault(); const i = e.target.querySelector("input"), p = i.value.trim().toLocaleUpperCase("en-US"); if (p && !E.chaves.includes(p)) muda("Keyword " + p, () => E.chaves.push(p)); i.value = ""; };
+$("fSec").onsubmit = e => { e.preventDefault(); const i = e.target.querySelector("input"), n = parseInt(i.value, 10); if (n > 0) muda("", () => { E.secoes.push(n); }); i.value = ""; i.focus(); };
+$("nome").onchange = () => { E.nome = $("nome").value; guardar(); };
+$("desfazer").onclick = () => { const nome = E.nome; E = JSON.parse(antes.pop()); E.nome = nome; zerarLuta(); for (const i of ["falaAt", "falaD", "falaC"]) $(i).textContent = ""; guardar(); ver(); };
+$("imprimir").onclick = () => print();
+const conta = () => { const a = +$("iSal").value, b = +$("iSorte").value, ok = a >= 2 && a <= 12 && b >= 1 && b <= 6; $("ok").disabled = !ok; $("conta").textContent = ok ? "SALT " + a + " + 30 = " + (a + 30) + ". LUCK " + b + " + 2 = " + (b + 2) + " uses." : ""; };
+$("iSal").oninput = $("iSorte").oninput = conta;
+$("rolaTudo").onclick = () => { $("iSal").value = dado() + dado(); $("iSorte").value = dado(); conta(); };
+$("ok").onclick = () => { E = novo(+$("iSal").value + 30, +$("iSorte").value + 2); antes = []; zerarLuta(); for (const i of ["falaAt", "falaD", "falaC"]) $(i).textContent = ""; guardar(); $("comeco").close(); ver(); };
+$("voltar").onclick = () => $("comeco").close();
+$("comeco").oncancel = e => { if (!E) e.preventDefault(); };
+$("novo").onclick = () => { $("voltar").hidden = false; $("iSal").value = $("iSorte").value = ""; conta(); $("comeco").showModal(); };
+new IntersectionObserver(([e]) => { const p = $("pula"); p.textContent = e.isIntersecting ? "See the sheet" : "Record"; p.href = e.isIntersecting ? "#folha" : "#painel"; }, {rootMargin: "-40% 0px -40% 0px"}).observe($("painel"));
+try { const g = JSON.parse(localStorage.getItem(K)); if (g && g.E) { E = g.E; antes = g.antes || []; } } catch (e) {}
+if (E) ver(); else $("comeco").showModal();
+</script>
+</body>
+</html>
