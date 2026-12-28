@@ -23,6 +23,7 @@ h1{font-size:2.1rem;line-height:1.15;font-weight:normal;margin:0}
 a#compra{background:#e9a13b;color:#1b1522;text-decoration:none}
 span#compra{border:1px solid #e9b872;color:#e9b872}
 .voltar{color:#e9b872}
+.jogar{display:inline-block;padding:.55em 1.2em;border-radius:6px;border:1px solid #fbf6ea;color:#fbf6ea;text-decoration:none;font-weight:bold}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:640px){main{grid-template-columns:1fr;gap:24px}img{max-width:240px;display:block;margin:auto}}
 </style>
@@ -37,14 +38,14 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <p>Faz quarenta e três anos que o mundo se apagou, e quase ninguém sabe ler. Você aprendeu as letras em segredo e foge com um pedaço de livro, enquanto alguém de capa cinza segue os seus passos. Para devolver a luz às vilas, precisa reunir cinco cadernos e resolver problemas de Física e Química.</p>
 <p class="dados">408 seções, 20 desafios e 6 finais. Para o Ensino Médio e para quem gosta de livros-jogos.</p>
 <p><span id="compra">Em breve na Amazon</span></p>
+<p><a class="jogar" href="jogar/">Jogar o começo de graça</a></p>
 <p><a class="voltar" href="ficha/">Abrir a ficha de jogo</a></p>
 <p><a class="voltar" href="../the-last-lit-house/" lang="en" hreflang="en">English edition: The Last Lit House</a></p>
 <p><a class="voltar" href="../publicacoes.html#materiais">Publicações do Grupo Jacarenema</a></p>
 </div>
 </main>
+<script src="amazon.js"></script>
 <script>
-// Quando o livro estiver à venda, cole aqui o endereço dele na Amazon. O aviso "Em breve" vira o botão de compra.
-const AMAZON = "";
 if (AMAZON) {
   const a = document.createElement("a");
   a.id = "compra"; a.href = AMAZON; a.textContent = "Comprar na Amazon";
