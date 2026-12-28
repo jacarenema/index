@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>The Torn Prophecy, a gamebook, by Márcio de Sousa Bolzan</title>
+<meta name="description" content="The Chronicles of the Wide gamebook. You are Ivo, you’re thirteen, and you’re up against a man who hasn’t died in three hundred years.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="The Torn Prophecy, a gamebook">
+<meta property="og:description" content="The Chronicles of the Wide gamebook. This time, the one who goes is you.">
+<meta property="og:image" content="https://jacarenema.github.io/index/the-torn-prophecy/capa.jpg">
+<link rel="icon" href="capa.jpg">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1b1522;color:#fbf6ea;font:18px/1.6 Georgia,serif;display:grid;place-items:center;padding:32px 20px}
+main{max-width:880px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center}
+img{width:100%;height:auto;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+h1{font-size:2.1rem;line-height:1.15;font-weight:normal;margin:0}
+.sub{font-style:italic;color:#e9b872;margin:.3em 0 0}
+.autor{margin:.6em 0 1.2em}
+.dados{font-size:.9rem;color:#cfc3b4}
+#compra{display:inline-block;margin:.6em 0;padding:.65em 1.3em;border-radius:6px;font-weight:bold}
+a#compra{background:#e9a13b;color:#1b1522;text-decoration:none}
+span#compra{border:1px solid #e9b872;color:#e9b872}
+.voltar{color:#e9b872}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){main{grid-template-columns:1fr;gap:24px}img{max-width:240px;display:block;margin:auto}}
+</style>
+</head>
+<body>
+<main>
+<img src="capa.jpg" width="900" height="1277" alt="Cover of The Torn Prophecy, a gamebook: a ship standing still on a red, motionless ocean">
+<div>
+<h1>The Torn Prophecy</h1>
+<p class="sub">Chronicles of the Wide, the gamebook</p>
+<p class="autor">Márcio de Sousa Bolzan</p>
+<p>This time, the one who goes is you. You are Ivo, you’re thirteen, and you’re up against a man who hasn’t died in three hundred years.</p>
+<p>Choose your path, roll the dice, gather friends, and put together the pieces of the names Orvane has hidden. Every spell has a price, and the price gets smaller when there are more hands to share it.</p>
+<p class="dados">368 sections and 30 endings. To play, you need two dice and the adventure sheet, which also does the math on your phone. For readers 13 and up.</p>
+<p><span id="compra">Coming soon to Amazon</span></p>
+<p><a class="voltar" href="sheet/">Open the adventure sheet</a></p>
+<p><a class="voltar" href="../a-profecia-rasgada/" lang="pt-BR" hreflang="pt-BR">Edição em português: A Profecia Rasgada</a></p>
+<p><a class="voltar" href="../chronicles-of-the-wide/">The novel: Chronicles of the Wide</a></p>
+<p><a class="voltar" href="../publicacoes.html#materiais">Grupo Jacarenema</a></p>
+</div>
+</main>
+<script>
+// Quando o livro estiver à venda, cole aqui o endereço dele na Amazon. O aviso "Em breve" vira o botão de compra.
+const AMAZON = "";
+if (AMAZON) {
+  const a = document.createElement("a");
+  a.id = "compra"; a.href = AMAZON; a.textContent = "Buy on Amazon";
+  document.getElementById("compra").replaceWith(a);
+}
+</script>
+</body>
+</html>
