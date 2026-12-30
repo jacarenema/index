@@ -66,7 +66,7 @@ window.PUBLICACOES = [
     rotuloLink: "Adquirir livro",
     arquivos: [],
     temas: ["Literatura", "Fantasia", "Romance"],
-    resumo: "Dália tinha nove anos quando um homem saiu do poço da vila e pediu, com toda a educação, que ninguém se mexesse. O nome dele é Orvane, e faz trezentos anos que ele não morre. Trinta e um anos depois, o filho de Dália foge de noite com uma cabra, uma profecia bordada num pano rasgado e nenhum talento para lutar. Ivo tropeça nas próprias botas. Só sabe ouvir. Romance de fantasia, com mapa, árvores genealógicas e 50 ilustrações. Para jovens a partir de 13 anos e para adultos."
+    resumo: "Dália tinha nove anos quando um homem saiu do poço da vila e pediu, com toda a educação, que ninguém se mexesse. O nome dele é Orvane, e faz trezentos anos que ele não morre. Trinta e um anos depois, o filho de Dália foge de noite com uma cabra, uma profecia bordada num pano rasgado e nenhum talento para lutar. Ivo tropeça nas próprias botas. Só sabe ouvir. Romance de fantasia, com mapa, árvores genealógicas e 13 ilustrações. Para jovens a partir de 13 anos e para adultos."
   },
   {
     id: "chronicles-of-the-wide",
@@ -82,7 +82,7 @@ window.PUBLICACOES = [
     rotuloLink: "Get the book",
     arquivos: [],
     temas: ["Literatura", "Fantasia", "Romance", "Inglês"],
-    resumo: "Dália was nine years old when a man came up out of the village well and asked, with perfect courtesy, that nobody move. His name is Orvane, and for three hundred years he hasn’t died. Thirty-one years later, Dália’s son runs away in the night with a goat, a prophecy embroidered on a torn cloth, and no talent for fighting. Ivo trips over his own boots. All he knows how to do is listen. A fantasy novel with a map, family trees, and 50 illustrations. For readers 13 and up."
+    resumo: "Dália was nine years old when a man came up out of the village well and asked, with perfect courtesy, that nobody move. His name is Orvane, and for three hundred years he hasn’t died. Thirty-one years later, Dália’s son runs away in the night with a goat, a prophecy embroidered on a torn cloth, and no talent for fighting. Ivo trips over his own boots. All he knows how to do is listen. A fantasy novel with a map, family trees, and 13 illustrations. For readers 13 and up."
   },
   {
     id: "a-profecia-rasgada",
